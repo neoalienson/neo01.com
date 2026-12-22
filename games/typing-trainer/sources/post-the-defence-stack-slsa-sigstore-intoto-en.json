@@ -1,0 +1,1812 @@
+{
+  "sourceId": "post-the-defence-stack-slsa-sigstore-intoto-en",
+  "locale": "en",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-defence-stack-slsa-sigstore-intoto"
+  },
+  "sentences": [
+    {
+      "text": "↵In the previous post I walked six supply chain attack surfaces and found one thing in common: every single attack found a place where trust was **assumed** rather than verified.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The obvious next question is the uncomfortable one — *verified by what?*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "And the answer, in most organisations I have looked at, is a word that means three different things depending on who says it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "\"Provenance.\"",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It might mean an SLSA Build Level 3 attestation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It might mean a Sigstore signature on a container image.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It might mean an SBOM some scanner generated.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It might mean \"we run npm audit signatures and it did not complain.\" These are four different claims, with four different guarantees, and none of them implies any of the others.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "This post is the teardown.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Not a product list — a **layer map**, so you can tell which guarantee you actually have and which one you are hoping for.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The stack is easier to hold in your head if you sort it by the question each layer answers.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| Layer | The question it answers | What it is |↵|---|---|---|↵| **in-toto** | *What shape is a signed statement about an artifact?* | The attestation **framework** — the envelope |↵| **SLSA** | *What must a build system guarantee before it may issue one?* | A **predicate type** plus Build/Source tracks of requirements |↵| **Sigstore** | *Where does the signature live so anyone can check it?* | Fulcio, Rekor, and the transparency log |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Here is the correction that unlocks the rest, and it is the one most people get wrong:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**SLSA provenance is an in-toto *predicate type*.** Its URI is https://slsa.dev/provenance/v1 .",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It is the *content* of the statement.↵**Sigstore is the *signing and transparency substrate*.** It is how the statement gets a signature, and where the record of that signature is published.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "So when someone says \"Sigstore verifies your package,\" they have compressed three layers into one sentence and lost the distinction that matters.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "What Sigstore verifies is an **attestation**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The attestation makes a **claim**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The claim says the build was legitimate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Whether the code is safe is a different question, and the answer to it is not in the envelope.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The one-sentence version\" icon=\"🧱\"}↵**in-toto** is the envelope.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**SLSA** is what you write inside it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Sigstore** is who signs it and where the receipt is published.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "An in-toto statement without SLSA is a signed claim about *something*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "An SLSA provenance without Sigstore is a well-formed claim that nobody can check.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A Sigstore signature without a SLSA predicate is a signature over an assertion you have to read to understand.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The practical consequence: these are composable, and you can mix and match.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "SLSA provenance can be wrapped in a DSSE envelope signed by Sigstore in one pipeline and by a different key-management system in another.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The predicate body does not change.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That is the point of separating them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "SLSA v1.2's Build track has four levels, and the specification's own summary table is the clearest thing I have found in this entire field:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| Level | Summary | Focus |↵|---|---|---|↵| **Build L0** | No requirements — the lack of SLSA | *(none)* |↵| **Build L1** | Provenance exists | Mistakes, documentation |↵| **Build L2** | Signed provenance, generated by a hosted build platform | Tampering **after** the build |↵| **Build L3** | Hardened build platform | Tampering **during** the build |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Read that \"Focus\" column slowly.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It is doing more work than the requirements are.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**L1** is about **mistakes**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Provenance that says \"this artifact was built from commit abc123 by GitHub Actions\" catches the human errors — the release built from the wrong branch, the tag pointing at an unexpected revision, the artifact nobody can reproduce.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It is explicitly *\"trivial to bypass or forge\"* in the spec's own words.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That is not a criticism; it is a statement of scope.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L1 is not trying to stop attackers.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**L2** is where the first real adversary appears.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The build moves to a **hosted platform** that generates and signs the provenance itself, and consumers validate it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The spec's summary is precise: *\"Forging the provenance or evading verification requires an explicit 'attack', though this may be easy to perform.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Deters unsophisticated adversaries or those who face legal or financial risk.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That last clause is the honest framing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L2 deters the person who would lose their job.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**L3** is where the build platform itself is hardened.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Two specific controls:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Prevent runs from influencing one another**, even within the same project — this is the cache-poisoning defence↵**Prevent secret material used to sign the provenance from being accessible to the user-defined build steps** — this is the OIDC-extraction defence",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "And the benefits list names the attacks directly: *\"Prevents tampering during the build — by insider threats, compromised credentials, or other tenants\"* and *\"Greatly reduces the impact of compromised package upload credentials.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L2 and L3 differ by **when** the tampering happens.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L2 stops someone altering the artifact *after* it was built.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L3 stops someone altering it *during* the build.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Now look at the taxonomy from the previous post:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| Case | When the tampering happened | Stopped by L2?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| Stopped by L3?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "|↵|---|---|---|---|↵| SolarWinds | During the build (compiler injector) | **No** | Yes, if the platform is hardened |↵| xz-utils | During the build (release-tarball machinery) | **No** | Partially |↵| 3CX | During the build (compromised build server) | **No** | Yes |↵| Shai-Hulud / TanStack | During the build (cache poisoning) | **No** | Yes, if cache-isolated |↵| Codecov | In the uploader script, outside the build | No | No |↵| Event-Stream | In the dependency, outside the build | No | No |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Build L2 does not defend against a single one of the build-system compromises in this post.** It was never designed to.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It defends the boundary between \"built\" and \"shipped\", which is a real boundary, and it is not the boundary that broke.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"The most common misreading of SLSA I have seen\"}↵\"SLSA Level 3\" is routinely described as *\"the package is verified\"*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "What Build L3 actually means is: **the provenance attestation about this package is trustworthy.** It says the package came from a trusted builder, built from a named source, in an isolated environment, with signing keys the build steps could not touch.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That is a genuinely strong guarantee.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It is about **the build**, not about **the code**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A package can be built perfectly by a trusted isolated builder, in an isolated environment, with protected signing keys — and still be malware in the source.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The TanStack campaign did not defeat SLSA.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It satisfied it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That is worse.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Until v1.2, SLSA had no Source track.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "v1.0 deliberately removed source concerns to focus on the build, and v1.2 put them back — because the build cannot be trusted if the source is not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| Level | Summary | Focus |↵|---|---|---|↵| **Source L1** | Use a version control system | Generation of discrete Source Revisions |↵| **Source L2** | Preserve change history and generate Source Provenance | Reliable history through enforced controls |↵| **Source L3** | Enforce the organisation's technical controls | Evidence that controls were applied |↵| **Source L4** | Require code review | Resistance to unilateral changes |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Source L1** is trivially low — most projects already have it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It exists so the track has an entry point and so a verifier can say \"this repository has no source guarantees at all\" rather than \"unknown.\"",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Source L2** is where it starts to matter.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Branch history must be **continuous, immutable, and retained**, and the source control system issues **Source Provenance Attestations** for each revision — contemporaneous, tamper-resistant evidence of *when* changes were made, *who* made them, and *which technical controls were enforced*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The requirements include that the system must record all changes to named references, that force-push be prohibited, and that **tags must be prevented from being moved**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That last one is a supply chain control that nobody thinks about.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A mutable tag is a mutable pointer into your release history.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "If an attacker can move v1.2.3 , then v1.2.3 becomes a supply chain attack surface — and every consumer who pinned to the tag is now consuming whatever it points at.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Source L3** requires that the controls be enforced *continuously*, and this is the requirement I find most interesting in the whole specification:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "*\"Control continuity reflects an organisation's ongoing commitment to a technical control… If there is a lapse in continuity for a specific control, the continuity of that control MUST be re-established from a new revision.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Any revisions added to main while a control t is disabled will reset the continuity of t .\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "So if you disable your protected-branch rule for one afternoon to land an urgent fix, you have **reset the continuity of that control for the entire branch**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The evidence does not say \"there was a gap.\" It says \"from this revision onward, the control holds\" — and it starts over.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Source L4** is two-party review: changes to protected branches must be agreed to by **two or more trusted persons**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The spec is careful about what counts, and there is one exception worth reading twice:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "*\"An organisation MAY choose to grant a Trusted Robot a perpetual exception to a policy (e.g.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "a bot may be able to merge a change that has not been reviewed by two parties).",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Examples: Import and migration bots… Dependabot.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That exception is a **supply chain risk**, stated politely in a specification.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A bot that merges without review can merge anything.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "If the bot's credentials are stolen — and they are, in the Shai-Hulud campaign, where the OIDC token is read straight out of runner memory — then the bot becomes an unauthenticated write channel that no human ever sees.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The honest summary of Source L4\" icon=\"👥\"}↵Two-party review is a **supply chain** control, not a code quality control, and it is the only thing in this entire stack that would have caught the xz-utils attack.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Not the build.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Not the signature.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Not the scanner.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**A second person who has not seen the change before.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That is expensive.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It is also the reason the xz attacker spent two years building a reputation instead of pushing a malicious commit — because a two-year history of clean contributions is what makes a person *able* to merge, and a second reviewer is what would have made the malicious one visible.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Sigstore is the piece most often skipped, and it is the piece that answers the question provenance alone cannot: **how do I verify this without trusting whoever gave me the signature?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The architecture has three parts:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Fulcio** is the certificate authority.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It issues short-lived certificates to an identity, based on an OIDC token — your GitHub Actions OIDC token, your GitLab CI token, your cloud provider's workload identity.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "No long-lived signing key exists anywhere.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Rekor** is the transparency log.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Every certificate issuance and every signature is recorded in an append-only public log.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "This is the part that matters, and it is the part that makes Sigstore more than a fancy signature.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**The client** ( cosign ) is what verifies.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A signature proves *someone with this key signed this*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It does not prove *this is the only signature*, and it does not prove *the key existed at a particular time* except by trusting the certificate's own timestamps.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A transparency log gives you three things a signature does not:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Absence is detectable.** You can ask Rekor \"was an attestation ever issued for this artifact?\" If the answer is no, then nobody claimed SLSA provenance for it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That is a query you can make — and it is a check you can automate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Deletion is detectable.** If a log entry is removed, the log's own consistency check fails and anyone verifying can see it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The log is append-only and publicly mirrored.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Ordering is public.** You can ask when a signature was issued relative to other events.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Which is how you can tell that a package was published *before* the attestation was issued, which is a strong smell.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "In the TanStack campaign, Sigstore did its job perfectly.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The attestations were valid.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The signatures were valid.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The Rekor entries were there.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The builder identity was genuinely TanStack's pipeline.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Sigstore proved the builder's identity, and the builder really was TanStack's pipeline.** That was true.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The malware came out of the pipeline, through the pipeline, signed by the pipeline, and logged in the transparency log as having come from the pipeline.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"What a transparency log cannot tell you\" icon=\"📋\"}↵A transparency log tells you **what was claimed, and that the claim was made**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It does not tell you the claim was **true**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It does not tell you the code was reviewed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It does not tell you the source was not itself compromised.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It does not tell you the person who made the change was who they said they were.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Sigstore and SLSA together answer: *who built this, and can I check that claim independently of them?*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "They do not answer: *is this safe?*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That question needs a different set of controls entirely — code review, testing, static analysis, behavioural analysis, and the boring one: **knowing what you actually depend on.**↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That is why the industry needs both.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Sigstore's contribution is *independent verifiability*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "SLSA's contribution is *what the build guarantees*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Neither is a safety analysis, and no amount of provenance will ever be one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The in-toto Attestation Framework defines the outer structure.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It is small enough to state completely:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Three things worth understanding:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "** subject must carry a digest.** Every subject must include a cryptographic digest, so a statement is about **exact bytes**, not a filename or a version string.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "This is why \"verify by digest, not by tag\" is the rule — a tag is a mutable pointer, a digest is not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "** predicateType is a URI.** Whoever defines it publishes what the predicate means.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "This is the extension point, and it is where the ecosystem's coverage comes from.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The SLSA source spec names several existing predicate types:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Vuln Scan** — the results of a vulnerability scan over a revision↵**Test Results** — what tests ran against a revision↵**SPDX** — a software bill of materials↵**SCAI** — source quality tools that were run↵**Release** — and notably, this one *\"does not depend on SLSA Provenance, but they are better together\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**The envelope is independent of the predicate.** The same predicate body can be verified with different signing schemes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That is what lets SLSA provenance work with Sigstore in one pipeline and with something else in another.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"The practical consequence, and the trap\"}↵Because predicateType is a URI, the ecosystem grows by adding predicates rather than by replacing frameworks.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A single in-toto statement can carry SLSA provenance, a test result, and a vuln scan side by side, and a verifier can consume the ones it understands and ignore the rest.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**The trap:** npm audit signatures checks attestations for **installed versions**, not the installed files.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "If a package has no attestation, the check passes for that package rather than failing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Absence of an attestation is not the same as a failed attestation, and tooling that blurs that distinction will give you false confidence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "That distinction is the same one as Part A's \"process integrity versus code integrity,\" and it is the same one as SBOM-versus-attestation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It keeps showing up because it is genuinely hard.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Your own 2024-11 post on attestation-centric DevSecOps made this argument, and it holds up better than it did then:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "*\"Traditional approaches often rely on Software Bills of Materials (SBOMs), but these are static snapshots that don't capture the dynamic nature of modern software development.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The two are not competitors.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "They answer different questions:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| | SBOM | Attestation |↵|---|---|---|↵| **What is it** | A list of components | A signed statement about an event |↵| **When** | Generated at a moment | Created contemporaneously with the thing |↵| **Signed?** | Usually not | Yes, by default |↵| **Answers** | \"What is in this?\" | \"How was this made, by whom, from what?\" |↵| **Goes stale** | Immediately | Only if the underlying fact changes |↵| **Detects removal** | No | Yes, via the transparency log |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "An SBOM tells you the dependency graph at the moment it was generated.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It says nothing about whether any of those components were trustworthy, and it does not update itself when the lockfile changes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "An attestation tells you a specific fact — this artifact was built from this revision by this builder — and the fact cannot be quietly rewritten, because the signature and the log entry are public.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The correct relationship: **an SBOM is a snapshot of the inventory.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "An attestation is evidence about the provenance of a specific artifact.** You want both, and you want to know which one you are holding when someone says \"we have supply chain visibility.\"",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "You have limited time.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "You have not been breached.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Here is what I would do, in order.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Disable install scripts by default.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "On npm v12 this is the default behaviour.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "On npm 11, set --ignore-scripts in CI and allowlist explicitly.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Then run npm approve-scripts --allow-scripts-pending and commit the result.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Rationale: this is the cheapest possible attack to stop, and the Shai-Hulud family is *entirely* built on install-time execution.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The preinstall hook that downloads Bun and runs an obfuscated harvester does nothing if scripts do not run.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Commit a lockfile and verify it in CI.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "npm ci installs from the lockfile and fails if it and package.json disagree.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It does not re-resolve.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "It is a different command from npm install for a reason.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Pin GitHub Actions to commit SHAs, not tags.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A tag is a mutable pointer.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "A SHA is not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Move publishing to trusted publishing (OIDC).**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Long-lived npm publish tokens are the single most valuable credential in the ecosystem — they are what the worm harvests and what it uses to propagate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Trusted publishing removes them entirely: the pipeline authenticates with a short-lived OIDC token, and npm attaches provenance automatically.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "This is also the fix for the 2FA-bypass granular access tokens that npm is phasing out of direct publishing by January 2027.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**5.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Replace pull_request_target with pull_request .**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "If you genuinely need the base repository's context, isolate the build cache between fork-originated and maintainer-originated workflows.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "The TanStack attack was a pull_request_target problem before it was a malware problem.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**6.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Enforce two-party review on protected branches.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Source L4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+        "url": "/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    }
+  ],
+  "hasMore": true,
+  "totalCount": 235
+}

@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>The Free Computer: What I Built on Meta&#39;s Muse VM - Decoding Digital Anomalies</title><meta name="description" content="Meta's Muse gives every user a dedicated Linux VM in the cloud — and almost everybody noticed the agent instead of the machine. Here is what I found on the box: 2 vCPUs, 8GB of RAM, a 100GB encrypted home volume, no GPU. I built three Space apps on it (OpenCode, VM Terminal, File Browser), put a Cloudflare named tunnel in front of SSH and the OpenCode web UI, and ended up running OpenCode inside Meta's agent sandbox. The reason was not to use it — it was to read the source of the Spaces runtime, and to stop paying Meta's token meter for my own typing."><meta property="og:title" content="The Free Computer: What I Built on Meta's Muse VM - Decoding Digital Anomalies"><meta property="og:description" content="Meta's Muse gives every user a dedicated Linux VM in the cloud — and almost everybody noticed the agent instead of the machine. Here is what I found on the box: 2 vCPUs, 8GB of RAM, a 100GB encrypted home volume, no GPU. I built three Space apps on it (OpenCode, VM Terminal, File Browser), put a Cloudflare named tunnel in front of SSH and the OpenCode web UI, and ended up running OpenCode inside Meta's agent sandbox. The reason was not to use it — it was to read the source of the Spaces runtime, and to stop paying Meta's token meter for my own typing."><meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-02T00:00:00.000Z"><meta property="article:modified_time" content="2026-10-02T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/"><meta property="og:image" content="https://neo01.com/og/posts/2026/10/the-free-computer-muse-and-the-agentic-vm.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Free Computer: What I Built on Meta's Muse VM - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The Free Computer: What I Built on Meta's Muse VM","name":"The Free Computer: What I Built on Meta's Muse VM","url":"https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"Meta's Muse gives every user a dedicated Linux VM in the cloud — and almost everybody noticed the agent instead of the machine. Here is what I found on the box: 2 vCPUs, 8GB of RAM, a 100GB encrypted home volume, no GPU. I built three Space apps on it (OpenCode, VM Terminal, File Browser), put a Cloudflare named tunnel in front of SSH and the OpenCode web UI, and ended up running OpenCode inside Meta's agent sandbox. The reason was not to use it — it was to read the source of the Spaces runtime, and to stop paying Meta's token meter for my own typing.","datePublished":"2026-10-02T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/10/the-free-computer-muse-and-the-agentic-vm.jpg"],"keywords":["Agentic AI","Meta","Cloud","OpenCode","Self-Hosting"],"articleSection":["AI"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/l/"},{"@type":"ListItem","position":3,"name":"AI","item":"https://neo01.com/categories/ai/"},{"@type":"ListItem","position":4,"name":"The Free Computer: What I Built on Meta's Muse VM","item":"https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Free Computer: What I Built on Meta's Muse VM - Decoding Digital Anomalies"><meta name="twitter:description" content="Meta's Muse gives every user a dedicated Linux VM in the cloud — and almost everybody noticed the agent instead of the machine. Here is what I found on the box: 2 vCPUs, 8GB of RAM, a 100GB encrypted home volume, no GPU. I built three Space apps on it (OpenCode, VM Terminal, File Browser), put a Cloudflare named tunnel in front of SSH and the OpenCode web UI, and ended up running OpenCode inside Meta's agent sandbox. The reason was not to use it — it was to read the source of the Spaces runtime, and to stop paying Meta's token meter for my own typing."><meta name="twitter:image" content="https://neo01.com/og/posts/2026/10/the-free-computer-muse-and-the-agentic-vm.jpg"><meta name="twitter:image:alt" content="The Free Computer: What I Built on Meta's Muse VM - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>Decoding Digital Anomalies</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Tools</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>About</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="Search" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm/" class="lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/10/the-free-computer-muse-and-the-agentic-vm/" class="lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="header-category-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="header-category-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="header-category-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="header-category-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Blog</a><a href="/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Tools</a><a href="/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>About</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>Categories</div><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="drawer-nav-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="drawer-nav-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="drawer-nav-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="drawer-nav-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm/" class="drawer-lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/10/the-free-computer-muse-and-the-agentic-vm/" class="drawer-lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">The Free Computer: What I Built on Meta&#39;s Muse VM</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-10-02T00:00:00.000Z">10/2/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/ai" class="_categoryTag_yeftz_37">AI</a></div><div class="_tags_yeftz_51"><a href="/tags/agentic-ai/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Agentic AI</a><a href="/tags/meta/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Meta</a><a href="/tags/cloud/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-purple-100 text-purple-700 border-purple-300 dark:bg-purple-900/70 dark:text-purple-300 dark:border-purple-500/40">#Cloud</a><a href="/tags/opencode/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#OpenCode</a><a href="/tags/self-hosting/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Self-Hosting</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1 _singleTab_qdbud_57 _active_qdbud_51" data-tab="toc" aria-pressed="true">Contents</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-muse-actually-is" data-toc-link="what-muse-actually-is">What Muse Actually Is</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#the-machine-as-measured" data-toc-link="the-machine-as-measured">The machine, as measured</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#verify-it-yourself" data-toc-link="verify-it-yourself">Verify it yourself</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#the-isolation-stack" data-toc-link="the-isolation-stack">The isolation stack</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#the-rule-that-will-bite-you" data-toc-link="the-rule-that-will-bite-you">The rule that will bite you</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#two-ways-in" data-toc-link="two-ways-in">Two Ways In</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#way-a-the-space--no-tunnel-no-login-no-ceremony" data-toc-link="way-a-the-space--no-tunnel-no-login-no-ceremony">Way A: The Space — no tunnel, no login, no ceremony</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#way-b-the-terminal--and-why-you-probably-dont-need-it" data-toc-link="way-b-the-terminal--and-why-you-probably-dont-need-it">Way B: The terminal — and why you probably don’t need it</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#the-tunnel--briefly-because-it-is-not-the-point" data-toc-link="the-tunnel--briefly-because-it-is-not-the-point">The tunnel — briefly, because it is not the point</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-i-actually-built" data-toc-link="what-i-actually-built">What I Actually Built</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#1-opencode" data-toc-link="1-opencode">1. OpenCode</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#2-vm-terminal" data-toc-link="2-vm-terminal">2. VM Terminal</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#3-file-browser" data-toc-link="3-file-browser">3. File Browser</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-boring-part-is-the-whole-part" data-toc-link="the-boring-part-is-the-whole-part">The Boring Part Is the Whole Part</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-this-box-is-actually-good-for" data-toc-link="what-this-box-is-actually-good-for">What This Box Is Actually Good For</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#whats-similar" data-toc-link="whats-similar">What’s Similar</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-id-actually-tell-you" data-toc-link="what-id-actually-tell-you">What I’d Actually Tell You</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-free-computer-is-the-point" data-toc-link="the-free-computer-is-the-point">The Free Computer Is the Point</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>On the 8th of September 2026, Meta released Muse: a personal AI agent that lives on your phone, keeps working after you close the app, and — this is the part that got buried under a week of launch coverage — <strong>gives every user a dedicated Linux computer in the cloud.</strong></p>
+<p>I watched the reaction threads roll in, and they went roughly like this:</p>
+<ul>
+<li><em>“I’ll set up an investment portfolio on it.”</em></li>
+<li><em>“I’ll run a trading bot.”</em></li>
+<li><em>“Can it run my inference server?”</em></li>
+</ul>
+<p>And then, from the people who had actually read the launch post, a quieter and much more important observation: <em>“hold on, this is a real computer, isn’t it?”</em></p>
+<p>That was the thread I pulled on. Because if it is a real computer — with a filesystem, a shell, a cron daemon, and a hundred gigabytes of persistent disk — then the interesting question is not <em>what can I prompt it to do</em>. The interesting question is <strong>what is this machine, and what should I build on it?</strong></p>
+<p>The portfolio answers were the right instinct aimed at the wrong object. “Where does my capital live?” is a genuinely good question. It’s just that in 2026, for a lot of people, the answer turned out to be a free Ubuntu box that Meta pays for.</p>
+<p>This post is what I found, what I built on it, and what I’d tell you to do with one.</p>
+<hr>
+<h2 id="what-muse-actually-is">What Muse Actually Is</h2>
+<p>Muse is Meta’s personal agent — model family Muse Spark — available on iOS, Android, macOS, Windows, the web at muse.ai, and WhatsApp. It launched free on 8 September 2026, passed half a million daily active users within about three weeks, and had crossed five million downloads by early October. It talks to you, it browses the web, it runs on a schedule while you sleep, and it spawns subagents.</p>
+<p>But the sentence that mattered in the launch post was this one:</p>
+<blockquote>
+<p><em>“You and your Muse share your own dedicated computer in the cloud.”</em></p>
+</blockquote>
+<p>That is not a metaphor. It is a <strong>Cloud Hypervisor virtual machine</strong>, one per user, and you can find out what is on it by asking.</p>
+<h3 id="the-machine-as-measured">The machine, as measured</h3>
+<p>Meta publishes no hardware specifications, so people did the only sensible thing: they asked their own agents to describe their own machines. Several published teardowns agree closely:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>CPU</strong></td><td>2 vCPUs, ~1.5GHz, on an AMD EPYC 9D25 — whether those are two cores or one core’s two SMT threads is worth measuring yourself</td></tr><tr><td><strong>RAM</strong></td><td>~7.7GB, no swap</td></tr><tr><td><strong>Home volume</strong></td><td>100GB, LUKS2-encrypted btrfs, mounted at <code>/home/hatch</code></td></tr><tr><td><strong>Root</strong></td><td>7.5GB writable overlay on top of a read-only base image</td></tr><tr><td><strong>Disk</strong></td><td>~644MB/s read, ~177MB/s write, SSD-backed</td></tr><tr><td><strong>OS</strong></td><td>Ubuntu 24.04, Linux kernel 7.0</td></tr><tr><td><strong>GPU</strong></td><td><strong>None.</strong> <code>nvidia-smi</code> is not even installed</td></tr></tbody></table>
+<p>Read that table again, because the two most important rows are the last two and the first one.</p>
+<p><strong>There is no GPU.</strong> Inference does not happen on your machine — it happens on separate Meta servers, behind a proxy, and which model answers is decided entirely server-side. Your agent reaches out to think.</p>
+<p><strong>Your “2 vCPUs” might not be two cores.</strong> This is the number every article about Muse quotes, and almost none of them explain what it means. Whether you are getting two real cores or the two SMT siblings of a single core is measurable, and the answer changes how you size work on the box — I show you how to check in the next section. Another reviewer ran a worker loop for over an hour and found no burst throttling and no CPU steal, so whatever you got, it is not being quietly rationed. The machine is small, but it is honestly small.</p>
+<p>This is the shape of the whole 2026 agent market, and it is worth stating plainly: <strong>the GPU thinks, the CPU does.</strong> The model is somewhere else. The box you got is for <em>work</em>.</p>
+<h3 id="verify-it-yourself">Verify it yourself</h3>
+<p>That table is not a spec sheet. It is a set of questions, and the machine answers them — if you ask it the right way.</p>
+<p>Meta publishes no hardware specifications, and the box gets rebuilt underneath you every couple of hours, so a spec you read somewhere else may describe a VM that no longer exists. But the machine is yours, and <code>/sys</code> and <code>/proc</code> are readable from inside it. Here is how to check the claims above, with the output that actually comes back.</p>
+<p><strong>First: what am I running on?</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">systemd-detect-virt</span></span>
+<span class="line"><span style="color:#B392F0">cat</span><span style="color:#9ECBFF"> /sys/class/dmi/id/product_name</span></span>
+<span class="line"><span style="color:#B392F0">uname</span><span style="color:#79B8FF"> -r</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>systemd-nspawn</span></span>
+<span class="line"><span>cloud-hypervisor</span></span>
+<span class="line"><span>7.0.0-26-generic</span></span></code></pre>
+<p>Read those three lines together, because they appear to contradict each other. <code>systemd-detect-virt</code> says <strong>container</strong>. The DMI table says <strong>VM</strong>. Both are right: you are a shell inside a <code>systemd-nspawn</code> container, which is itself running inside a Cloud Hypervisor virtual machine. And the kernel is a stock Ubuntu <code>-generic</code> build, not a custom one — because the container shares the VM’s kernel rather than having its own.</p>
+<p><strong>Second: how much is actually mine?</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">nproc</span></span>
+<span class="line"><span style="color:#B392F0">free</span><span style="color:#79B8FF"> -h</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#9ECBFF"> Mem</span></span>
+<span class="line"><span style="color:#B392F0">grep</span><span style="color:#79B8FF"> -m1</span><span style="color:#9ECBFF"> 'model name'</span><span style="color:#9ECBFF"> /proc/cpuinfo</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>2</span></span>
+<span class="line"><span>Mem:  7.7Gi  2.1Gi ...</span></span>
+<span class="line"><span>model name : AMD EPYC 9D25 126-Core Processor</span></span></code></pre>
+<p>Note the <code>126-Core</code> in the CPU name. That is the <em>host</em> part, not your allocation. You have two vCPUs carved out of it, and <code>free -h</code> shows 2.1GB actually in use — the rest is reported back to the host through virtio balloon free-page reporting, which is what makes a per-user VM that stays up affordable.</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>Do not believe `nproc` on its own</p><div class="admonition-content"><p><code>nproc</code> says 2, and every article about Muse says “2 vCPUs”, and most of them stop there. But two vCPUs are not necessarily two cores.</p><p>You can check whether you got real cores or SMT siblings of one core:</p><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> speed</span><span style="color:#79B8FF"> -seconds</span><span style="color:#79B8FF"> 3</span><span style="color:#9ECBFF"> sha512</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> sha512</span></span>
+<span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> speed</span><span style="color:#79B8FF"> -seconds</span><span style="color:#79B8FF"> 3</span><span style="color:#9ECBFF"> aes-256-cbc</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> aes-256-cbc</span></span></code></pre><p>Run each once, then again with <code>-multi 2</code>, and compare the 1024-byte column:</p><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> speed</span><span style="color:#79B8FF"> -seconds</span><span style="color:#79B8FF"> 3</span><span style="color:#79B8FF"> -multi</span><span style="color:#79B8FF"> 2</span><span style="color:#9ECBFF"> sha512</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> sha512</span></span>
+<span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> speed</span><span style="color:#79B8FF"> -seconds</span><span style="color:#79B8FF"> 3</span><span style="color:#79B8FF"> -multi</span><span style="color:#79B8FF"> 2</span><span style="color:#9ECBFF"> aes-256-cbc</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> aes-256-cbc</span></span></code></pre><p>Two genuinely separate cores scale a benchmark close to <strong>2×</strong>, because they have their own execution units. Two SMT threads on <strong>one</strong> physical core share them, and scaling lands noticeably lower — for a crypto benchmark typically somewhere around <strong>1.4× to 1.6×</strong>, because the two threads compete for the same ALUs and the same vector units.</p><p>One teardown measured this on Muse and got 1.98× on AES-256 and 2× on SHA-512, which points at real cores rather than SMT siblings; other measurements of the same class of box have landed lower and were read as SMT. Both readings cannot be right, and the honest conclusion is that <strong>the published numbers do not settle it</strong>.</p><p>What is not in dispute is the arithmetic that matters for sizing: if your two vCPUs are one core’s worth of hardware, then two threads give you roughly one core’s worth of work, and a job that looks like it fits will not.</p><p>Benchmark it on your own box. It takes ninety seconds.</p></div></div>
+<p><strong>Third: which disk is mine, and which ones evaporate?</strong></p>
+<p>This is the most useful command on the box, and it is the one that explains the entire persistence model:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">lsblk</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> NAME,SIZE</span></span>
+<span class="line"><span style="color:#B392F0">df</span><span style="color:#79B8FF"> -h</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -vE</span><span style="color:#9ECBFF"> tmpfs</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>vda    7.3G      # VM root — btrfs, read-only</span></span>
+<span class="line"><span>vdb    7.5G      # overlay — the writable scratch layer for /</span></span>
+<span class="line"><span>vdc    587M      # the "hatch image": daemon, tools, models, squashfs + verity</span></span>
+<span class="line"><span>vdd    100G      # yours: the RV, btrfs, LUKS2, mounted at /home/hatch</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>overlay         7.5G   17M  7.5G   1% /</span></span>
+<span class="line"><span>/dev/mapper/rv  100G  111M   99G   1% /home/hatch</span></span></code></pre>
+<p>Four disks, four different jobs, and only the last one is yours. <code>vdb</code> is scratch. <code>vdc</code> is the integrity-checked tools image. <code>vdd</code> is the <strong>Reliable Volume</strong> — a 100GB btrfs volume, encrypted, holding <code>/home/hatch</code>, the Postgres data directory, and everything you have ever asked Muse to keep.</p>
+<p>You can read the protection scheme straight off the kernel, without any tooling:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">for</span><span style="color:#E1E4E8"> d </span><span style="color:#F97583">in</span><span style="color:#9ECBFF"> /sys/block/dm-*</span><span style="color:#E1E4E8">; </span><span style="color:#F97583">do</span></span>
+<span class="line"><span style="color:#79B8FF">  echo</span><span style="color:#9ECBFF"> "$(</span><span style="color:#B392F0">cat</span><span style="color:#E1E4E8"> $d</span><span style="color:#9ECBFF">/dm/name) $(</span><span style="color:#B392F0">cat</span><span style="color:#E1E4E8"> $d</span><span style="color:#9ECBFF">/dm/uuid)"</span></span>
+<span class="line"><span style="color:#F97583">done</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>root_overlay  CRYPT-PLAIN-root_overlay</span></span>
+<span class="line"><span>opt_hatch     CRYPT-VERITY-0000...-opt_hatch</span></span>
+<span class="line"><span>rv            CRYPT-LUKS2-5b3a29f5...-rv</span></span></code></pre>
+<p>Three different schemes, and the names say exactly what each one means. <code>CRYPT-PLAIN</code> is the throwaway scratch layer, encrypted with a key nobody keeps. <code>CRYPT-VERITY</code> is the tools image, measured rather than secret — tamper-evident, not confidential. <code>CRYPT-LUKS2</code> is <strong>your home volume, encrypted at rest</strong> with a real key.</p>
+<p>If you only run one command on this machine, run that loop. It is the difference between “my files are on someone else’s server” and “my files are on a LUKS2 volume in a container that cannot see the key.”</p>
+<p><strong>Fourth: am I really root? Am I really confined?</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">id</span></span>
+<span class="line"><span style="color:#B392F0">grep</span><span style="color:#79B8FF"> -E</span><span style="color:#9ECBFF"> 'Seccomp|NoNewPrivs'</span><span style="color:#9ECBFF"> /proc/self/status</span></span>
+<span class="line"><span style="color:#B392F0">capsh</span><span style="color:#79B8FF"> --print</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> 'Bounding set.*'</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#F97583">  |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -oE</span><span style="color:#9ECBFF"> 'cap_sys_ptrace|cap_net_admin|cap_net_raw|cap_sys_module'</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> wc</span><span style="color:#79B8FF"> -l</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>uid=0(root) gid=0(root) groups=0(root)</span></span>
+<span class="line"><span>NoNewPrivs:      1</span></span>
+<span class="line"><span>Seccomp:         2</span></span>
+<span class="line"><span>Seccomp_filters: 4</span></span>
+<span class="line"><span>0</span></span></code></pre>
+<p><code>id</code> says <code>root</code>, and it is not lying and it is also not the truth. The runtime cell maps cell-root to an unprivileged uid on the VM. You are root inside a namespace that does not own the machine.</p>
+<p><code>NoNewPrivs: 1</code> and <code>Seccomp: 2</code> mean the kernel is filtering what you may call. The last command counts how many of <code>CAP_SYS_PTRACE</code>, <code>CAP_NET_ADMIN</code>, <code>CAP_NET_RAW</code> and <code>CAP_SYS_MODULE</code> are in your bounding set — and the answer is <strong>0</strong>. You cannot trace another process, you cannot reconfigure networking, you cannot send raw packets, and you cannot load a kernel module.</p>
+<p>Run the same command on an ordinary Linux box and you get <strong>4</strong>. The gap between <code>4</code> and <code>0</code> is the entire containment story, and it takes one command to see.</p>
+<p>You can even watch a specific syscall being refused:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">python3</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> 'import ctypes,os; l=ctypes.CDLL(None,use_errno=True); l.syscall(425,0,0); print(os.strerror(ctypes.get_errno()))'</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Operation not permitted</span></span></code></pre>
+<p>That is <code>io_uring_setup</code> — blocked, because <code>io_uring</code> is a syscall family with a long history of kernel-local privilege escalation, and filtering it out of an agent’s reach is cheap and sensible.</p>
+<p><strong>Fifth: where is the boundary, exactly?</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">ls</span><span style="color:#9ECBFF"> /run/hatch/</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>auth  cell-anchors  egress-tls  egress-tz  noded  privsep  resume</span></span>
+<span class="line"><span>runtime-cell  sandbox  sandbox-api  telemetry</span></span></code></pre>
+<p>Now look at what is <strong>not</strong> in that list. There is no <code>proxy/</code> and no <code>daemon/</code>. The inference socket and the daemon’s own HTTP API are not mounted into your view. The credential vault (<code>auth</code>), the egress proxy (<code>egress-tls</code>), the privilege-separated tool workers (<code>privsep</code>), and the safety classifiers are all <em>visible as sockets</em> — but they are the VM-side services, reached over Unix sockets with peer-credential checks, not part of the cell.</p>
+<p>That <code>ls</code> is the clearest single picture of the architecture I have seen. It is the boundary, rendered as a directory listing.</p>
+<p><strong>Sixth: watch your own VM get replaced</strong></p>
+<p>This is the one worth running for an afternoon, because it lets you measure your <em>own</em> replacement cadence instead of trusting a stranger’s median:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">while</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">; </span><span style="color:#F97583">do</span></span>
+<span class="line"><span style="color:#79B8FF">  printf</span><span style="color:#9ECBFF"> '%s  boot_id=%s\n'</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#9ECBFF">    "$(</span><span style="color:#B392F0">date</span><span style="color:#79B8FF"> -Is</span><span style="color:#9ECBFF">)"</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#9ECBFF">    "$(</span><span style="color:#B392F0">cat</span><span style="color:#9ECBFF"> /proc/sys/kernel/random/boot_id)"</span></span>
+<span class="line"><span style="color:#B392F0">  sleep</span><span style="color:#79B8FF"> 300</span></span>
+<span class="line"><span style="color:#F97583">done</span></span></code></pre>
+<p>When the <code>boot_id</code> changes, your VM instance was replaced and a fresh one was booted with your home disk reattached. The teardown that first measured this logged every five minutes and counted <strong>14 generations in under 25 hours</strong>, median instance lifetime around 113 minutes.</p>
+<p>If you also want to see the harness version change under you:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">hatch</span><span style="color:#79B8FF"> --version</span></span></code></pre>
+<p><code>hatch</code> is Meta’s internal name for the agent harness — Muse’s codebase name is “Hatch”, as Meta’s own security write-up confirms. The harness ships separately from the OS and is updated on its own channel, so it can change while the VM stays the same. Treat it as a bonus signal; the <code>boot_id</code> is the durable one.</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>The one-liner version, if you would rather just ask</p><div class="admonition-content"><p>Every question above can be asked in plain language, and the agent answers it accurately because it reads the same <code>/sys</code> and <code>/proc</code> you do:</p><blockquote>
+<p><em>“Describe this machine’s CPU, RAM, disk layout and kernel. Which filesystems are persistent and which are ephemeral? Is there a GPU? Am I root, and what am I actually permitted to do?”</em></p>
+</blockquote><p>This is the thing about an agent that owns a shell: the spec sheet is not documentation you have to trust. It is a question.</p></div></div>
+<p>So the table at the top of this section was never a spec sheet. It was a set of questions you can ask any machine — including this one.</p>
+<h3 id="the-isolation-stack">The isolation stack</h3>
+<p>This is the part I found genuinely well thought-through, and it is worth understanding before you put anything real inside it.</p>
+<p>Meta’s own security write-up describes two isolated security domains on one box, and the layer boundaries are sharper than most “sandboxed agent” claims I’ve read:</p>
+<div class="mermaid">flowchart TB
+    subgraph Host["Meta host: AMD EPYC 9D25"]
+        subgraph VM["Cloud Hypervisor VM — 2 vCPU / 8GB / Ubuntu 24.04"]
+            subgraph Cell["systemd-nspawn runtime cell — the agent's world"]
+                A["Muse agent&#x3C;br/>root maps to unprivileged host uid"]
+                B["Your files&#x3C;br/>/home/hatch — 100GB LUKS2"]
+                C["Tools and binaries&#x3C;br/>it executes for you"]
+            end
+            S["Sentinel&#x3C;br/>sole permission authority"]
+            AU["hatch-authd&#x3C;br/>credential vault"]
+            SF["hatch-safety&#x3C;br/>injection classifiers"]
+            PG[("Postgres&#x3C;br/>durable state")]
+        end
+        INF["Meta inference servers&#x3C;br/>no GPU on your side"]
+        EG["egress proxy&#x3C;br/>L4 + L7 policy"]
+    end
+
+    A -->|"proposes an action"| S
+    A -->|"surrogate token only"| AU
+    A &#x3C;-->|"context"| INF
+    S --> EG
+    EG -->|"real credential injected here"| AU
+    EG --> EXT["the outside world"]
+
+    classDef outside fill:#f5e6e6,stroke:#a94442
+    classDef inside fill:#e6f0f5,stroke:#31708f
+    class S,AU,SF,PG,INF,EG outside
+    class A,B,C inside
+</div>
+<p>Three things fall out of that diagram, and they are the reason I trusted the box enough to build on it:</p>
+<p><strong>The agent never sees a real credential.</strong> <code>hatch-authd</code> mints <em>surrogate</em> tokens. Code in the runtime cell only ever holds the surrogate. Sentinel swaps in the real secret at the network boundary, at the last possible moment. You cannot leak a password by asking the agent to, because the agent does not have it.</p>
+<p><strong>Sentinel is not the agent.</strong> It is a separate service, outside the runtime cell, on the other side of a Unix socket with <code>SO_PEERCRED</code> peer ACLs. The agent <em>proposes</em>; Sentinel <em>decides</em>. If the agent is prompt-injected into doing something stupid, it still cannot grant itself permission to do it.</p>
+<p><strong>Taint tracking is kernel-level.</strong> Meta uses eBPF programs on cgroups and LSM hooks to mark a process as <em>tainted</em> once it has read your data. A tainted process loses auto-approval and falls back to asking you. Clean, well-understood reads still flow without interrupting you.</p>
+<p>That last one is the part most agent products hand-wave. Meta built the approval boundary <em>outside</em> the thing it is approving.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🔒</span>The right mental model</p><div class="admonition-content"><p>Not “an LLM-powered agent with root.” It is <strong>two isolated security domains on one box</strong>, where the domain that holds power (Sentinel, the credential vault, the safety classifiers) is deliberately placed outside the domain that processes untrusted data (the runtime cell, where the agent and your files live).</p><p>The runtime cell is <em>expected</em> to be attacked by prompt injection. Everything downstream of that assumption is designed accordingly.</p></div></div>
+<h3 id="the-rule-that-will-bite-you">The rule that will bite you</h3>
+<p>Here is the operational fact that matters more than every spec above:</p>
+<p><strong>The VM instance is replaced periodically. Your home disk survives. Nothing else does.</strong></p>
+<p>One user logged the system <code>boot_id</code> every five minutes and counted <strong>14 VM generations in under 25 hours</strong>, with a median instance lifetime of about 113 minutes. Every replacement brings up a fresh VM, reattaches your encrypted home disk, and tears down the old one. What you lose:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Survives</th><th>Disappears</th></tr></thead><tbody><tr><td>Files, memory, workspace under <code>~</code></td><td>Running background processes</td></tr><tr><td>Postgres data and job history</td><td>Everything in <code>/tmp</code> and <code>/var/tmp</code> (both tmpfs)</td></tr><tr><td>Tools installed <strong>under</strong> your home directory</td><td>Anything you installed with <code>apt</code> — recorded as <em>intent</em> and replayed, not kept</td></tr><tr><td>Your Spaces, their <code>app.db</code>, their build outputs</td><td>The machine itself</td></tr></tbody></table>
+<p>That last row on the left surprised me most: <strong>your Spaces live on the same home volume</strong>, so they survive a VM replacement exactly the way your files do.</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>Design for the replacement, and it stops being a problem</p><div class="admonition-content"><p>A VM replacement is not a disaster — it is a routine procedure. It becomes a routine procedure if you install every tool under <code>~</code>, pin the versions, and keep one idempotent bootstrap script that can rebuild the environment from scratch.</p><p>The community figured this out fast. There are bootstrap scripts, Nix setups with the store symlinked into <code>~</code>, home-manager configurations, and a project shipping eight persistent PTY sessions over a Unix socket with <code>SO_PEERCRED</code>. The pattern is always the same: <strong>home is the only durable place.</strong></p></div></div>
+<hr>
+<h2 id="two-ways-in">Two Ways In</h2>
+<p>Meta added <strong>Spaces</strong> on 6 November 2026, and this is where the product stops being “a chatbot with a sandbox” and becomes something I actually want to use every day.</p>
+<p>A Space is a small web application that you describe in plain language and Meta builds for you. You describe a holiday gift tracker; you get a holiday gift tracker. It lives in your Muse sidebar, it persists, and — this is the part I did not expect — <strong>it runs on your VM and opens in a browser.</strong></p>
+<p>Which means the interesting question stops being “what should I ask Muse?” and becomes <strong>“what should I build on this machine?”</strong></p>
+<p>There are two ways in, and one of them is much better than the other.</p>
+<h3 id="way-a-the-space--no-tunnel-no-login-no-ceremony">Way A: The Space — no tunnel, no login, no ceremony</h3>
+<p>You ask for a Space in plain language. Meta builds it, serves it from your VM, and hands you a URL that works in the Muse app and in a browser on your desktop and your phone.</p>
+<p>There are two flavours, and the difference matters:</p>
+<ul>
+<li><strong><code>web_static</code></strong> — a page built once at build time. Browser JavaScript runs, but nothing you type is saved.</li>
+<li><strong><code>web_fullstack</code></strong> — server actions, a per-app SQLite database (<code>app.db</code>), saved state, and live data.</li>
+</ul>
+<p>For a fullstack Space, Meta’s builder reports a stack that is, frankly, boring in the best way: TypeScript 5.6, React 19, TanStack Query, Tailwind 4, Zod, Drizzle, SQLite, Bun 1.3 — all on top of <code>@hatch/space-sdk</code>, Meta’s own toolkit for Space development. The request path is exactly what you would guess:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>App.tsx: useQuery / useMutation</span></span>
+<span class="line"><span>  → client/src/api.ts:  createActionClient (from @hatch/space-sdk)</span></span>
+<span class="line"><span>  → POST ./actions  { action, args }</span></span>
+<span class="line"><span>  → server/src/actions.ts:  defineAction</span></span>
+<span class="line"><span>  → host-injected ctx.db</span></span>
+<span class="line"><span>  → Drizzle</span></span>
+<span class="line"><span>  → SQLite app.db</span></span></code></pre>
+<p>And here is the detail that made me sit back: <strong>a fullstack Space can call an LLM with no API key and no endpoint configuration.</strong> The SDK provides inference. You write “use the model to grade these answers against this rubric” and it works, because the model is already there, behind the same proxy that powers the agent.</p>
+<p>One person who built a vocabulary trainer in Muse noted this with some astonishment, and they were right to. We have spent two years making every AI feature start with “here is your API key, here is your endpoint, here is your billing.” Muse just gives you inference inside the app you asked it to make.</p>
+<p>There is also a subtlety around <em>where</em> these apps run that only shows up when you actually deploy one. A Space is served through the Muse edge, and the delivery mechanism <strong>varies by client</strong>. One detailed write-up of hosting a Flutter app as a Space found the app had to survive three different paths: a <code>blob:</code> URL in desktop Chrome, plain <code>https</code> in the Android app, and a <code>hatch-spaces://</code> custom scheme in the macOS and iOS apps — each with its own base-URI quirks, its own sandbox restrictions, and its own failure modes. It took 36 revisions to satisfy all three.</p>
+<p>That is worth internalising: <strong>“it works in my browser” is not a guarantee that it works in the Muse app.</strong> A Space is a web app with an unusual amount of variance in how it gets delivered. Build accordingly, and check all three surfaces before you call it done.</p>
+<h3 id="way-b-the-terminal--and-why-you-probably-dont-need-it">Way B: The terminal — and why you probably don’t need it</h3>
+<p>Here is where I did something that sounds like a punchline and is not.</p>
+<p><strong>I installed OpenCode on the Muse VM.</strong></p>
+<p>Not to use it. To <em>read</em> it.</p>
+<p>Two reasons, and the second one is the whole reason this post exists.</p>
+<p><strong>First: token arbitrage.</strong> Meta’s free Muse tier is capped at roughly <strong>100 million tokens per week</strong> — that number is from Zuckerberg’s launch post on Threads, not from Meta’s own Help Center, which only says “a usage limit.” And Meta is refreshingly honest about what a Muse token is: <em>“a dollar figure appears in the app only to simplify pricing for variable Muse token usage, because different requests, models, tools, context lengths, and outputs may consume different amounts of usage.”</em> It is a meter with no published scale.</p>
+<p>What burns it? Building things. One user’s afternoon — several games, a music track, animations, and a website — cost about 6% of the weekly allowance. A 15-second video burned roughly 11 million tokens, which is about 2% of a paid plan’s week, or 2–3% of the free tier’s. Ten videos and your free month is gone.</p>
+<p>So every Space you ask Muse to build is a slice of that meter. And that is a fine way to spend it. But if I already have a coding agent sitting on the same machine with the same files, <strong>why would I spend Meta’s tokens telling it to write code I could write myself?</strong></p>
+<p><strong>Second: it is the only way to actually see how Muse works.</strong> This is the part I did not anticipate and now consider the most valuable.</p>
+<p>Muse’s builder is a black box. You describe what you want, and a while later there is a finished app and a version number. The Space’s source lives on disk in your VM, but Muse gives you no view of it — you get the app, the explanation, and the revision count. That is the design of a consumer product, and it is the right design for a consumer product.</p>
+<p>But the <em>runtime</em> is on disk, and it is yours:</p>
+<ul>
+<li><code>~/workspace/ts-spaces/&#x3C;slug>/</code> — the Space’s source</li>
+<li><code>space.json</code> — the manifest (<code>runtime: typescript</code>, <code>platformVersion</code>, <code>package: hatch-space-cvm-v1</code>)</li>
+<li><code>server/dist/actions.js</code> — the compiled server actions</li>
+<li><code>app.db</code> — the app’s SQLite database, outside the build output, retained across restarts and updates</li>
+<li><code>@hatch/space-sdk</code>, resolved from <code>file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz</code></li>
+</ul>
+<p>Put an agent with a shell on that box and you can read the generated <code>App.tsx</code>, learn the <code>defineAction</code> contracts, understand how <code>ctx.db</code> is injected, and then <strong>write the next Space by hand</strong>. You have turned a black box into a documented platform by giving yourself a terminal.</p>
+<p>That is what OpenCode was for. Not as a rival agent installed inside a rival’s sandbox — as an <strong>X-ray for the platform</strong>.</p>
+<h3 id="the-tunnel--briefly-because-it-is-not-the-point">The tunnel — briefly, because it is not the point</h3>
+<p>Muse’s VM has no public IP and accepts no inbound connections. So for SSH and for the OpenCode web UI, I put a <strong>Cloudflare named tunnel</strong> in front of it, with <strong>Cloudflare Access</strong> in front of that. OpenCode’s own password stays on as the second factor, and I did not need to weaken it.</p>
+<p>That is worth about three sentences, and here is why: <strong>it is the advanced path, not the everyday one.</strong></p>
+<p>You do not need a tunnel to use a Space. The Space is already web-based and already opens on your phone. You do not need a tunnel to run one line of command — the agent’s terminal does that natively, and if you want a shell, the Space I called <em>VM Terminal</em> gives you one in the browser. The tunnel exists for the case where you want a real SSH session and a real browser UI on the OpenCode server itself (<code>opencode serve</code> hosts the HTTP API and the web UI on one port, so a browser can drive the agent directly).</p>
+<p>And Cloudflare is just one answer. There are many zero-trust options — Tailscale is the other obvious one, and if you go that way you want the <em>full</em> <code>tailscaled</code> with SSH support rather than the minimal client Muse ships, because the minimal one cannot accept inbound connections. The community has a <code>muse-console</code> that gives you a web console over a rathole tunnel, a <code>muse-vm-hacks</code> that adds Nix and Tailscale to the mix, and a <code>muse-vm-shell</code> that runs eight persistent PTY sessions with a real PTY (<code>openpty</code>, <code>setsid</code>, <code>TIOCSCTTY</code>) over a Unix socket.</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>The rule I now follow</p><div class="admonition-content"><p><strong>Do not turn on the tunnel to run one command.</strong> The tunnel is for the times you want a persistent session you can walk back into. Everything else — checking a log, running a script, looking at a file — goes through the Space, which is already in your browser and already on your phone.</p><p>Turning the tunnel on is a commitment. Leaving it on is a liability. Treat it like a key to a physical door.</p></div></div>
+<hr>
+<h2 id="what-i-actually-built">What I Actually Built</h2>
+<p>Three Spaces, and they turned into one coherent little control panel.</p>
+<h3 id="1-opencode">1. OpenCode</h3>
+<p>A Space that manages the OpenCode instance running on the VM: start it, stop it, see whether it is alive, watch the sessions.</p>
+<p>It is also the place I run <strong>simple queries</strong> against the agent — a small set of canned prompts with a small set of useful answers. “What is on this machine?” “What did the last session change?” “Is the tunnel up?” Those are the questions I ask constantly, and having them one tap away in a browser beats typing them into a terminal on a machine I am not currently sitting at.</p>
+<h3 id="2-vm-terminal">2. VM Terminal</h3>
+<p>A browser terminal over the same box. tmux-backed bash sessions, so a process I start in the browser survives the browser tab closing.</p>
+<p>This is the Space that most directly replaced “turn on the tunnel.” For a command and a bit of output, it is the same thing with none of the ceremony.</p>
+<h3 id="3-file-browser">3. File Browser</h3>
+<p>A file browser over that 100GB encrypted home volume. List, browse, preview, upload, download.</p>
+<p>It is not a sophisticated application. It does not need to be. The point was never the app — the point is that <strong>the filesystem was there, it was mine, and it was encrypted at rest.</strong> Everything else is plumbing.</p>
+<p>And here is the part I keep coming back to: <strong>I did not build a trading bot, and I did not build an investment portfolio.</strong> I built a way to see my own files. That is what people actually want a computer for.</p>
+<p>The three of them together are a small control surface for a machine that costs nothing to keep alive and that nobody else is managing.</p>
+<hr>
+<h2 id="the-boring-part-is-the-whole-part">The Boring Part Is the Whole Part</h2>
+<p>If you take one operational thing from this post, take this one.</p>
+<p>Because the VM gets replaced every couple of hours, everything about your setup has to be <em>reconstructible</em>. My rules now:</p>
+<p><strong>Install everything under <code>~</code>.</strong> Not <code>/usr</code>, not <code>/opt</code>. A <code>npm install -g</code> into the system prefix will be gone after the next replacement — Meta records the <em>intent</em> in a ledger and replays it on rebuild, which is a nice touch, but it means your exact pinned version is a suggestion rather than a fact. <code>~/.local</code> and <code>~/workspace/tools</code> are yours and stay yours.</p>
+<p><strong>Pin versions in an inventory file.</strong> Which tools, which versions, installed where. A plain text file beats a memory of what you typed three weeks ago.</p>
+<p><strong>Write one idempotent bootstrap script before you install anything.</strong> Every step checks whether its piece is already in place, and skips if it is. Give it a <code>--check</code> mode that reports what is missing and changes nothing. No <code>sudo</code> anywhere.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D">#!/usr/bin/env bash</span></span>
+<span class="line"><span style="color:#6A737D"># Bootstrap the Muse VM. Idempotent by construction.</span></span>
+<span class="line"><span style="color:#79B8FF">set</span><span style="color:#79B8FF"> -euo</span><span style="color:#9ECBFF"> pipefail</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">TOOLS_DIR</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">$HOME</span><span style="color:#9ECBFF">/workspace/tools"</span></span>
+<span class="line"><span style="color:#E1E4E8">BIN_DIR</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">$HOME</span><span style="color:#9ECBFF">/.local/bin"</span></span>
+<span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$TOOLS_DIR</span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$BIN_DIR</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">install_tool</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#F97583">  local</span><span style="color:#E1E4E8"> name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">$1</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8"> version</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">$2</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8"> pkg</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">$3</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#F97583">  if</span><span style="color:#E1E4E8"> [ </span><span style="color:#F97583">-x</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$TOOLS_DIR</span><span style="color:#9ECBFF">/node_modules/.bin/</span><span style="color:#E1E4E8">$name</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8"> ]; </span><span style="color:#F97583">then</span></span>
+<span class="line"><span style="color:#79B8FF">    echo</span><span style="color:#9ECBFF"> "  ✓ </span><span style="color:#E1E4E8">$name</span><span style="color:#E1E4E8"> $version</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#F97583">    return</span></span>
+<span class="line"><span style="color:#F97583">  fi</span></span>
+<span class="line"><span style="color:#79B8FF">  echo</span><span style="color:#9ECBFF"> "  → installing </span><span style="color:#E1E4E8">$name</span><span style="color:#E1E4E8"> $version</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#B392F0">  npm</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> --prefix</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$TOOLS_DIR</span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$pkg</span><span style="color:#9ECBFF">@</span><span style="color:#E1E4E8">$version</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#B392F0">  ln</span><span style="color:#79B8FF"> -sf</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$TOOLS_DIR</span><span style="color:#9ECBFF">/node_modules/.bin/</span><span style="color:#E1E4E8">$name</span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$BIN_DIR</span><span style="color:#9ECBFF">/</span><span style="color:#E1E4E8">$name</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># OpenCode 2 ships as @opencode/cli. The unscoped `opencode-ai` package is</span></span>
+<span class="line"><span style="color:#6A737D"># the v1 line and does NOT have `opencode serve`, which is the whole point.</span></span>
+<span class="line"><span style="color:#B392F0">install_tool</span><span style="color:#9ECBFF"> opencode</span><span style="color:#79B8FF"> 2.6.4</span><span style="color:#9ECBFF"> @opencode/cli</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "bootstrap complete"</span></span></code></pre>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>Check your package name before you blame the install</p><div class="admonition-content"><p>OpenCode 2 is published as <strong><code>@opencode/cli</code></strong>. The unscoped <strong><code>opencode-ai</code></strong> package is OpenCode <strong>1</strong>, and it does not have <code>opencode serve</code> — the command that hosts the HTTP API and the browser UI on one port, which is exactly what you need on a box with no inbound connectivity.</p><p>If you follow an older tutorial and type <code>npm install -g opencode-ai</code>, you will end up with a v1 binary, and then you will spend an afternoon wondering why the web UI is missing.</p></div></div>
+<p>When the VM is replaced at 2am, you run one command and you are back. Without that script, you are rebuilding your environment from memory, from a chat log, or from scratch.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧱</span>Why this is not optional</p><div class="admonition-content"><p>Meta’s own design makes the home directory the durable one and <em>everything else</em> ephemeral. That is a reasonable design. It is also a design where <strong>your tooling is not part of the machine</strong> unless you put it somewhere durable and write down how to rebuild it.</p><p>A 113-minute median VM lifetime sounds like a limitation. It is really a deadline. Deadlines are good for discipline.</p></div></div>
+<hr>
+<h2 id="what-this-box-is-actually-good-for">What This Box Is Actually Good For</h2>
+<p>Because the hosting problem is already solved — a Space <em>is</em> the hosting, served from your VM, opened in a browser — the bar for anything useful drops enormously. You do not need a domain, a VPS, or a CI pipeline. You need an idea.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Idea</th><th>Why it fits</th><th>Difficulty</th></tr></thead><tbody><tr><td><strong>A personal dashboard</strong> — prices, metrics, anything</td><td>Fullstack Space with live data and a schedule</td><td>Trivial</td></tr><tr><td><strong>A personal file browser</strong></td><td>The 100GB encrypted volume is already there</td><td>Trivial</td></tr><tr><td><strong>A tool you would never justify as a product</strong></td><td>A word trainer, a trip planner, a budget board</td><td>Trivial</td></tr><tr><td><strong>An LLM endpoint for your own Spaces</strong></td><td>The SDK provides inference — do not buy a key</td><td>Trivial</td></tr><tr><td><strong>A wiki or knowledge base</strong></td><td>SQLite through server actions</td><td>Easy</td></tr><tr><td><strong>A “build my blog” box</strong></td><td>A cron job is a perfect fit for a two-minute build</td><td>Easy</td></tr><tr><td><strong>A scraper that runs while you sleep</strong></td><td>No battery to protect, and cron lives in the home volume</td><td>Easy</td></tr><tr><td><strong>A watchdog for your own infrastructure</strong></td><td>Outbound-only; no inbound needed</td><td>Medium</td></tr><tr><td><strong>A PDF-to-markdown pipeline</strong></td><td><code>pdftotext</code> plus a model, batched overnight</td><td>Medium</td></tr><tr><td><strong>Your own homelab</strong></td><td>Tailscale and SSH, if you want a real shell</td><td>Medium-hard</td></tr><tr><td><strong>A game server</strong></td><td>8GB is genuinely enough</td><td>Hard</td></tr><tr><td><strong>Local LLM inference</strong></td><td><strong>There is no GPU.</strong> Do not.</td><td>Do not</td></tr></tbody></table>
+<p>Two rows carry the weight. The <strong>“LLM endpoint for your own Spaces”</strong> row is the one nobody expected: you can build an app that uses a model without ever configuring a credential, because Meta hands inference to the Space runtime.</p>
+<p>And the last row is the one that keeps people honest. With no GPU and 8GB of RAM, this is a <strong>file-and-cron machine</strong>. It is a workshop, not a datacentre. Trying to self-host a model on it wastes a week you could have spent building something.</p>
+<hr>
+<h2 id="whats-similar">What’s Similar</h2>
+<p>Muse was not alone, and it was not first. Within about ninety days, four of the five largest labs shipped the same idea — <em>your agent gets its own computer</em> — and the difference between them is no longer the model.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th><strong>Muse</strong></th><th><strong>OpenAI Dots</strong></th><th><strong>Claude Duet</strong></th><th><strong>Devin</strong></th><th><strong>Grok Bot</strong></th></tr></thead><tbody><tr><td><strong>Launched</strong></td><td>8 Sep 2026</td><td>29 Sep 2026</td><td>21 Oct 2026</td><td>earlier</td><td>11 Aug 2026</td></tr><tr><td><strong>Model</strong></td><td>Muse Spark</td><td>GPT-6 Astra</td><td>Claude Opus 5.5</td><td>managed</td><td>per-task</td></tr><tr><td><strong>Runtime</strong></td><td>Muse Secure VM</td><td>own cloud computer + Chrome</td><td>Anthropic-managed sandbox</td><td>managed cloud dev env</td><td>Firecracker cloud PC</td></tr><tr><td><strong>vCPU (observed)</strong></td><td>2</td><td>9</td><td>—</td><td>—</td><td>—</td></tr><tr><td><strong>Persistent state</strong></td><td>100GB encrypted home</td><td>—</td><td>disk snapshot, 30-day expiry</td><td>—</td><td>—</td></tr><tr><td><strong>Permission authority</strong></td><td><strong>Sentinel</strong> — separate service, outside the agent’s container</td><td>Auto-review</td><td>approval modes + OS sandbox</td><td>—</td><td>—</td></tr><tr><td><strong>Free?</strong></td><td>Yes, ~100M tokens/week</td><td>with Pro</td><td>$20/mo</td><td>$20/mo</td><td>$30/mo</td></tr></tbody></table>
+<p>Three observations.</p>
+<p><strong>The race moved from the model to the machine.</strong> Every one of these products now provisions a CPU box per user and keeps it alive. The GPU bill is the model; the CPU is the product. The 2-vCPU measurement is the entire thesis in one number: your agent’s <em>thinking</em> happens elsewhere, and the machine you got is for doing things to files.</p>
+<p><strong>The differentiator is now the approval architecture, not the intelligence.</strong> Meta’s Sentinel is the most precisely specified of the five: a separate authority outside the agent’s container, credential surrogation at the network boundary, and kernel-level taint tracking via eBPF. OpenAI ships “Auto-review”; Anthropic ships approval modes plus an OS-enforced sandbox. Nobody has the same one. When the models are close enough that you cannot tell them apart by output quality, the one that <em>cannot be talked into sending your email</em> is the one that wins.</p>
+<p><strong>And the architecture is only as good as the implementation.</strong> In November 2026, security researchers at <strong>NebuSec</strong> published a complete bypass of Muse’s Sentinel. The Chromium bundled in the container for PDF export was out of date and had its IPC sandbox disabled, so a renderer bug worth about $500 was enough to execute code inside the container. From there they stayed entirely inside Sentinel’s rules: plain <code>GET</code> requests with no body, which the policy classifies as reads and passes by default. That was enough to move data to their own server <strong>without a single approval prompt.</strong></p>
+<p>Read that again. The design is excellent. The implementation had an outdated browser in it. Those two facts are compatible, and the second one is the one that would have burned you.</p>
+<p>The mitigation exists, and you should know about it: Meta’s <strong>Confidential VM</strong>, where the VM runs on hardware such that not even Meta can see inside it, shipped later in 2026. If you are putting real secrets in a Muse VM, use it — and note that it is not the default.</p>
+<hr>
+<h2 id="what-id-actually-tell-you">What I’d Actually Tell You</h2>
+<p>Six things, in order.</p>
+<p><strong>1. Put nothing secret in it until you understand the persistence rules.</strong> The home disk is durable. The machine is not. Know which is which before you store anything.</p>
+<p><strong>2. Write the bootstrap script first.</strong> Before you install a single tool. The first tool you install is the one that teaches you this lesson, and it will teach it to you at 2am.</p>
+<p><strong>3. Treat it as a disposable workshop, not a home server.</strong> The value comes from being able to throw it away and rebuild it. A VM that replaces itself every two hours is not a limitation to work around; it is a constraint that keeps you honest about what you actually need.</p>
+<p><strong>4. Use Spaces for the app and OpenCode for the typing.</strong> This is the workflow this post exists to describe. Let Muse spend its tokens on <em>thinking</em> — deciding what the app should be, designing the schema, writing the parts that are genuinely hard. Do the mechanical editing yourself, from your own agent, on your own machine, against the source in <code>~/workspace/ts-spaces/</code>. Then ask Muse for a Space, and fix it.</p>
+<p><strong>5. Understand the egress story before you wire anything to it.</strong> Sentinel evaluates every outbound connection at layer 4 and layer 7. It will ask for approval when a process has touched your data. Know where the boundaries are before you put a credential near them, and remember that a Confidential VM is the right answer if the credential really matters.</p>
+<p><strong>6. Have the agent measure its own machine.</strong> It can. Ask it what it is running on, how much disk it has, whether its disk is really persistent. This is the most fun thing about the whole product and almost nobody does it.</p>
+<hr>
+<h2 id="the-free-computer-is-the-point">The Free Computer Is the Point</h2>
+<p>The interesting thing about the Muse launch is not the model. Meta’s model is fine. The interesting thing is that they are handing out <strong>half a million persistent Linux machines</strong> and the agent is the loss-leader.</p>
+<p>Because the moment an agent has a shell, a filesystem, a cron daemon and a hundred gigabytes, it stops being a chatbot and becomes <strong>a colleague with a workstation</strong>. And at that point the question changes. It is no longer “which model is best?” — every lab can answer that question. It becomes “what should I build on my machine?”</p>
+<p>That is why the portfolio reaction, while funny, was not wrong. It was a correct reading of a surface-level truth: <em>the free computer is an asset, and assets want a home and a job.</em> The only mistake was in the object. The portfolio was never the thing. The thing was always the machine — a workshop, free, yours, with a filesystem that persists and an agent that does not sleep.</p>
+<p>So: I did not build a trading bot. I built a file browser, a terminal, and a control panel for an agent — three small web apps that exist only because Meta gave away a computer and nobody asked what it was for.</p>
+<p>The tunnel came later. I mostly do not turn it on.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🖥️</span>The one-line version</p><div class="admonition-content"><p><strong>The free computer is the point. Not the agent — the machine.</strong></p><p>Meta is racing on models while quietly handing out a small Ubuntu box per user. Every one of those boxes is a workshop: a filesystem, a shell, a scheduler, and 100GB that outlive the machine they are attached to. Build something on it. The agent is just what you talk to while you do.</p></div></div><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>Comments</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>Please accept the &quot;Functionality&quot; cookie category to view and post comments. <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>Update cookie preferences</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>Comments failed to load. You can try again or view the discussion directly on GitHub.</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>View on GitHub</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>Please enable JavaScript to view comments.</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Quick Links</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/about/" data-astro-cid-ubon47vl>About</a><a href="/tools/" data-astro-cid-ubon47vl>Tools</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Connect</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/terms-and-conditions/" data-astro-cid-ubon47vl>Terms</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/cookie-policy/" data-astro-cid-ubon47vl>Cookie Policy</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. All rights reserved.</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

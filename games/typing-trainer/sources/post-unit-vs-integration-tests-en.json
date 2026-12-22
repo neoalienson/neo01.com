@@ -1,0 +1,1605 @@
+{
+  "sourceId": "post-unit-vs-integration-tests-en",
+  "locale": "en",
+  "source": {
+    "kind": "single-post",
+    "postId": "unit-vs-integration-tests"
+  },
+  "sentences": [
+    {
+      "text": "↵Ask five engineers to define a unit test and you will get five definitions, three of which contradict each other.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "One says a unit test tests one class.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Another says it tests one behaviour, however many classes that takes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A third says the defining feature is speed — if it runs in milliseconds and touches no network, it is a unit test.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A fourth, usually the one who has been paged at 3 a.m., says the definition does not matter and what matters is whether the suite catches the bug before the customer does.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Now ask a tester.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "She does not write unit tests and cannot see them — the code is a black box to her, and properly so.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "When she says \"integration test\" she means something else entirely: system integration testing, SIT, in a shared environment, weeks before release, walking a business flow from the UI through three systems and out the other side.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Same words, different job, different building.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Half the arguments about testing strategy are two professions using one vocabulary for two different activities and each assuming the other is being obtuse.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Martin Fowler, who has been refereeing this argument for decades, concedes the terminology itself is part of the problem:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "\"The terms 'unit test' and 'integration test' have always been rather murky, even by the slippery standards of most software terminology.\"↵— Martin Fowler, *On the Diverse And Fantastical Shapes of Testing* (2021)",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The fourth engineer is closest to right, but only closest.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The definition matters because it decides what you write on Monday morning.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Teams that cannot agree on where the unit ends end up with suites that are simultaneously too slow to run and too shallow to trust: thousands of mock-heavy tests that verify nothing real, plus a handful of integration tests so broad that when one fails, nobody can tell which of the forty components involved actually broke.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "This post is the argument, settled as far as it can be settled.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "It defines both terms from the engineer's chair and the tester's chair, shows the comparison tables that should drive the choice, walks the three famous shapes — pyramid, trophy, honeycomb — names the failure modes on each side, and closes with decision rules.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "It complements two earlier posts on this site: Ugly Unit Tests, which catalogued how unit tests go wrong, and Test Doubles, which covered mocks, stubs, fakes, and spies.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "This one is about the boundary itself.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The one-sentence version\"}↵A **unit test** verifies one piece of logic in isolation, with its collaborators replaced or absent.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "An **integration test** verifies that real pieces work together across a real boundary — a database, a queue, an HTTP call, a file system.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Everything else is commentary about where you draw the line.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Martin Fowler's definition remains the cleanest: a unit test is a test of a small piece of code, written by the programmer, fast to run.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Three properties do the work in that sentence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "*Small* — the scope is narrow enough that a failure points at one place.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "*Written by the programmer* — it lives next to the code, runs in the same loop, and is part of writing the code rather than auditing it afterwards.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "*Fast* — milliseconds, so the whole suite runs on every save, not on a schedule.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The fight is over \"small\".",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "There are two schools, and Fowler named them years ago:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**Solitary unit tests** isolate the unit completely.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Every collaborator is replaced with a test double.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "If the class under test talks to a repository, a clock, and a pricing engine, all three are mocked.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The test verifies the unit's logic and nothing else — which is precisely its strength and precisely its blindness.↵**Sociable unit tests** let the unit bring its real collaborators along, as long as they are fast and in-process.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The service calls the real pricing engine, which calls the real discount rules.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Only the slow or external things — database, network, file system — are replaced.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The test verifies a behaviour, not a class.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Neither school is wrong; they optimise for different things.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Solitary tests localise failure perfectly and break every time you refactor an internal seam.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Sociable tests survive refactoring and occasionally fail for a reason two classes away from where you are looking.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The practical rule most experienced teams converge on: **default to sociable, go solitary only at genuine boundaries** — the places where a collaborator is slow, non-deterministic, or owned by someone else.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A unit is not a class.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A unit is the smallest piece of behaviour worth specifying on its own.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "What a unit test must never do, in either school, is touch the real outside world.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "No database, no HTTP, no file system, no sleeping, no reading the wall clock without injecting it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The moment it does, it stops being fast and deterministic, and it stops being a unit test whatever the file is named.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "That is not pedantry; the entire value of the category is that ten thousand of them run in seconds and give the same answer every time.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "An integration test verifies that components work together across a real boundary, with the real thing on at least one side of it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The classic cases:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Code against a **real database** — the actual schema, actual SQL, actual constraints, usually in a container spun up for the test.↵Code against a **real message queue or event bus**, verifying serialisation, ordering, and acknowledgement behaviour.↵One service calling **another service's real API**, or a contract test verifying the shape both sides agreed.↵A full request through the **real HTTP stack** — routing, middleware, auth, serialisation — stopping only at the outermost edge.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The defining property is not size, it is *realness at the seam*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Integration tests exist because the most expensive bugs in production are rarely logic errors inside a function; they are seam errors between functions that each passed their own tests.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The query that works against the mock repository and fails against the real schema because of a column type.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The event that serialises fine in the producer's test and deserialises into nulls in the consumer because someone renamed a field.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The transaction that deadlocks only under real isolation levels.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "No amount of solitary unit testing catches these, because the mock is a statement of what you *believe* the other side does, and the bug is that your belief is wrong.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "That is the deep asymmetry between the two test types, and it is worth stating plainly: **a unit test verifies your logic against your assumptions; an integration test verifies your assumptions against reality.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Ham Vocke, in *The Practical Test Pyramid* on Fowler's site, warns that even this much agreement is fragile:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "\"What I mean when I talk about unit tests can be slightly different from your understanding.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "With integration tests it's even worse.\"↵— Ham Vocke, *The Practical Test Pyramid* (2018)",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "He is right, and the widest gap is not between two engineers.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "It is between the engineer and the tester, which gets its own section below.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "| Dimension | Unit tests | Integration tests |↵|---|---|---|↵| Scope | One behaviour, in-process | Across a real boundary |↵| Speed | Milliseconds; thousands per second | Tens to hundreds of milliseconds, sometimes seconds |↵| Determinism | Total — same result every run | Mostly; real infrastructure adds timing and state |↵| Flakiness | Near zero if written properly | The main source of flaky suites |↵| Failure localization | Exact — the failing test names the broken logic | Fuzzy — the failure names a seam, not a culprit |↵| Confidence per test | Low — proves logic, not wiring | High — proves the pieces actually connect |↵| Cost to write | Cheap, especially for pure logic | Expensive — fixtures, containers, seed data |↵| Cost to maintain | Breaks on internal refactoring if solitary | Breaks on schema/contract change, which is the point |↵| What it cannot see | Wrong assumptions about collaborators | Fine-grained logic branches (too slow to enumerate) |",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Read the table as a trade, not a ranking.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Unit tests buy *localization and speed*; integration tests buy *confidence*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A suite with only unit tests is fast and precise and can be green while the system is broken.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A suite with only integration tests is trustworthy and slow and, when it fails, sends you hunting.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "You need both currencies, and the interesting question is only ever the exchange rate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Three shapes dominate the discussion, and they disagree less than their advocates suggest.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**The test pyramid** (Mike Cohn, popularised by Fowler) says: many unit tests at the base, fewer integration tests in the middle, very few end-to-end tests at the top.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The logic is economic — cost and flakiness rise as you climb, so push every test as low as it can go.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The pyramid's weakness is that it counts tests rather than valuing them; a team can satisfy the shape with ten thousand solitary tests that mock away everything interesting.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**The testing trophy** (Kent C.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Dodds) flips the emphasis: static analysis at the base, then a *large* integration layer, fewer unit tests, few end-to-end.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Dodds' argument is that integration tests resemble how the software is actually used, so they give the most confidence per test written — \"the more your tests resemble the way your software is used, the more confidence they can give you.\" The trophy makes most sense where the logic is thin and the wiring is the product, which describes a great deal of frontend and CRUD work.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Guillermo Rauch compressed the whole position into one line that has been quoted ever since:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "\"Write tests.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Not too many.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Mostly integration.\"↵— Guillermo Rauch",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**The honeycomb** (Spotify) goes further for microservices: a fat middle of integration tests, thin unit and end-to-end layers.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "When a service is mostly glue between a database, a queue, and three other services, there is barely any pure logic to unit test; the behaviour *is* the integration.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Notice what all three agree on: end-to-end tests stay few, and the argument is only about the ratio between the bottom two layers.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The right ratio depends on where your complexity lives.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Algorithm-heavy, domain-rich code — pricing engines, parsers, scheduling logic — earns a pyramid.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Glue-heavy services earn a honeycomb.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The failure is not picking the wrong shape; it is picking a shape by fashion instead of by where your bugs actually come from.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Look at your last twenty production incidents.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "If most were logic errors, you are under-unit-tested.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "If most were seam errors, you are under-integration-tested.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Your incident history is the only honest consultant here.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**Mock-heavy unit tests that test nothing.** The classic: a service test where every collaborator is a mock, the assertions verify the mocks were called with the expected arguments, and the test passes even if the real collaborators would explode.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "You have tested that your code does what your code does.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Ugly Unit Tests called this the \"Mock Everything Simulator\", and it remains the most common way unit suites become expensive decoration.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The tell: the test breaks on every refactor and has never caught a real bug.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**Testing implementation instead of behaviour.** Asserting on private state, call order, or internal data structures.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "These tests do not specify what the code should do; they photograph how it currently does it, and then punish you for changing the photograph.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A good test fails when behaviour breaks and passes when only implementation changes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "If yours does the opposite, it is a liability with a green tick.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**Integration tests that are slow unit tests.** The mirror failure: a test that boots the whole application, seeds a database, and then verifies one pure calculation that could have been a unit test.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "You pay integration prices — seconds, flakiness, fixture maintenance — for unit-level confidence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The tell: the test would still pass if you replaced the database with a stub, because nothing about the boundary is actually being verified.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**The flaky middle.** Integration tests that share state, depend on execution order, sleep instead of polling, or hit a shared staging environment.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A flaky test is worse than no test, because it trains the team to ignore red builds — and a team that ignores red builds has no suite at all, whatever the coverage report says.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Google's testing guidance is blunt about this: flaky tests get fixed or deleted, never tolerated.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Quarantine is a waiting room with a deadline, not a retirement home.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**Coverage as a target.** Both layers can be gamed by chasing a percentage.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Coverage tells you what code ran during tests, not what was verified.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A suite can execute every line and assert nothing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Measure coverage to find untested areas; never reward the number itself.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "When you sit down to test a piece of work, run these in order.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The decision tree first:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The same rules in words:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**Is it pure logic?** Calculations, transformations, validation rules, state machines, parsing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Unit test, sociable style, enumerate the edge cases — this is where unit tests are unbeatable, because you can afford fifty cases.↵**Does it cross a boundary you don't control?** Database schema, queue format, third-party API, file format.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Integration test against the real thing, or a contract test if the real thing is someone else's service.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "One or two cases, the happy path and the failure that would page you.↵**Is the risk in the wiring?** Configuration, dependency injection, routing, serialisation, auth middleware.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Integration test through the real stack.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Unit tests cannot see wiring at all — the mocks replace exactly the thing that breaks.↵**Would a mock hide the bug you're afraid of?** If yes, it is an integration test.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "This single question resolves most arguments.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Name the failure you fear; if the mock assumes it away, the test is theatre.↵**Can you afford to run it on every commit?** If the suite takes forty minutes, people stop running it, and then it protects nothing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Push tests down a layer, parallelise, or split fast and slow suites — but never accept a suite nobody runs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "And one rule about deletion, because suites only grow: **a test that has never failed for a real reason and breaks on every refactor should be deleted.** Tests are code; they carry maintenance cost; the ones that do not earn it are not safety, they are drag.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Everything above was written from the engineer's chair, and that is exactly how most of this literature is written — which is why testers read it and feel the argument is not about them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "It should be.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A tester (QA, test analyst, quality engineer — the title varies, the chair does not) works black-box by design: from requirements, specifications, APIs, screens, and data.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "She does not know the code's units, cannot see the unit tests, and should not need to.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "If a pricing rule is wrong, it is wrong at the screen and in the database, whatever the class diagram says.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "This is where the black-box / white-box distinction earns its keep, because it names *how much of the inside you are allowed to see* — and the two chairs sit at opposite ends of it:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "| Approach | What you can see | Typical tests | Whose chair |↵|---|---|---|---|↵| **White box** | The code itself: branches, internal state, call paths | Unit tests; coverage-guided test design | Engineer |↵| **Grey box** | The interfaces, plus selected internals: API responses, logs, database rows, queue messages | API/interface tests; engineer integration tests; SIT with ledger or log checks | Both — this is where the chairs meet |↵| **Black box** | Inputs and outputs only; the inside is opaque | SIT business flows, system/E2E tests, UAT, exploratory testing | Tester, business users |",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Unit testing is white-box by construction: the programmer wrote the code, tests it from inside, and can aim a test at a specific branch.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "SIT and UAT are black-box by construction: the tester knows the specification and the business outcome, not the implementation — which is a feature, because a black-box test cannot accidentally encode the implementation's mistakes as expected behaviour.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Grey box is the productive middle both chairs already use without naming it: the tester who submits a payment through the UI and then checks the ledger row and the interface file is doing grey-box testing; so is the engineer whose integration test asserts on database state after a request.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Naming it matters because grey-box access — read access to logs, tables, and queues in the test environment — is exactly the testability testers ask for and engineers forget to grant.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "So when a tester says \"integration test\", she almost never means the code-level test in CI described above.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "She means **system integration testing — SIT**: the phase where the built system is connected to its real neighbours in a shared environment and exercised end to end.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A payment instruction entered in the front office, validated, enriched, settled through the core banking system, reconciled in the ledger, and reported downstream — that journey, across systems owned by different teams, with real interface files, real message formats, and data that resembles production.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Add interface and API testing against partner systems, data migration and reconciliation checks (row counts, control totals, balances that must agree to the cent), batch cycles run in sequence, and support for UAT, where business users confirm the system does what they actually asked for.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "None of that is visible from inside a unit test, and none of it is redundant with one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Kent Beck saw the two chairs clearly, decades ago:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "\"Programmers write unit tests so that their confidence in the operation of the program can become part of the program itself.\"↵— Kent Beck, *Extreme Programming Explained* (1st edition), quoted by Martin Fowler",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The programmer's confidence becomes part of the program.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The tester's confidence is a different substance: confidence that the *business* works — that the rules as specified, the data as migrated, and the systems as connected produce the outcome the organisation promised its customers.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Beck's sentence has a second half about customers writing functional tests for exactly that reason; in most enterprises, the tester is the customer's proxy in that sentence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "| Layer | Engineer's view | Tester's view |↵|---|---|---|↵| Unit | My code, my tests, in CI, milliseconds; I see every line | Invisible.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "I neither write nor review these; I only feel their absence as defect leakage |↵| Integration | Code against real DB/queue/API in CI; catches seam errors early | SIT: whole systems connected in a test environment; business flows, interfaces, batches, reconciliation |↵| System / E2E | A few smoke tests; expensive, keep the count low | My home ground: end-to-end scenarios, negative paths, exploratory testing around the script |↵| UAT | Someone else's phase; I fix what comes back | I prepare data and scenarios, support business users, and triage what they find |",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Three consequences follow from the table.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**A tester failure does not localise, and that is information, not incompetence.** When SIT finds that a settlement amount is wrong, the defect could be in validation, enrichment, a reference-data table, an interface mapping, or the migration that loaded last night's balances.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The engineer asks \"which unit broke?\" and the honest answer is \"that is your job to find out — mine was to prove the business outcome is wrong.\" Teams that demand tester defects arrive pre-localised are asking testers to do white-box work with black-box access.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "What testers owe instead is a precise reproduction: exact data, exact steps, expected versus actual, environment, timestamps, correlation IDs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "What engineers owe in return is observability — logs, traces, and error messages that make localisation possible in minutes rather than days.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**What testers need from engineers is testability, not test counts.** Stable APIs and interface contracts they can test against without the UI.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Test data they can create, reset, and age on demand — a SIT cycle blocked for two weeks waiting for data is a schedule failure disguised as a testing phase.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Environments that resemble production in the ways that matter (data volumes, reference data, downstream stubs that behave like the real partner, including its failure modes).",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Feature flags and clock control, so month-end can be tested on the 12th.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "And shift-left collaboration: the tester in the room when requirements are written, asking \"what happens when the account is closed, the currency is unsupported, the file arrives twice?\" — because a question in a workshop costs minutes and the same discovery in SIT costs a cycle.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Contract tests deserve special mention here: they are the shared language between the chairs, an executable agreement about an interface that the engineer runs in CI and the tester can read as a specification.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**What engineers miss without testers is the business's imagination.** Engineers test the paths they built.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Testers test the paths the business will actually take, including the ugly ones: negative paths, boundary values from real data shapes (the customer name with an apostrophe, the amount with too many decimals, the legacy account opened in 1987 with a flag nobody documented), duplicate submissions, partial failures mid-flow, and the exploratory testing that no script anticipated — the tester who pokes at the system the way a confused user or a hostile auditor would.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A green CI suite proves the code does what the engineers intended.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "It says nothing about whether the intention was complete.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "None of this makes one layer a substitute for the other.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Engineer integration tests in CI catch seam errors in minutes, when they are cheap; SIT catches business-flow, data, and cross-system errors that CI cannot even represent, because the other systems, the migrated data, and the batch sequence do not exist there.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The failure mode is duplication without complementarity: testers re-checking at SIT what CI already proved, because nobody showed them the CI evidence; or engineers dismissing SIT as \"just manual testing\" while their mocks quietly agree with each other.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The fix is visibility in both directions — testers can see what the automated layers cover, engineers attend SIT defect triage and feel the cost of a non-localising failure.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Each layer should be able to say what it deliberately does *not* check, because another layer owns it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Justin Searls, quoted by Fowler, would tell both chairs to stop arguing about ratios altogether:",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "\"People love debating what percentage of which type of tests to write, but it's a distraction...",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Focus on [expressive tests that] run quickly & reliably, and only fail for useful reasons.\"↵— Justin Searls, quoted by Martin Fowler",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**Default sociable.** Unit-test behaviours with real in-process collaborators; mock only slow, external, or non-deterministic boundaries.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Reach for test doubles deliberately, not by reflex.↵**One integration test per seam.** Every database, queue, and external API your code touches gets at least one test against the real thing, run in CI with containers, not against shared staging.↵**Keep the fast suite fast.** Unit suite under a minute, ideally under ten seconds.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "If it grows past that, something in it is not a unit test.↵**Fix or delete flaky tests within days.** No exceptions, no quarantine without a deadline and an owner.↵**Let incidents set the ratio.** Review the last twenty production bugs quarterly; shift investment toward the layer that would have caught them.↵**Delete tests that don't earn their keep.** A smaller suite people trust beats a larger one people ignore.↵**Give testers testability, not test counts.** Resettable test data, stable APIs, contract tests they can read, clock control, and logs with correlation IDs — so a SIT failure localises in minutes.↵**Make coverage visible across the chairs.** Testers see what CI already proves and stop re-checking it in SIT; engineers sit in SIT triage and own localisation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Each layer states what it deliberately does not check.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Unit versus integration was never a contest; it is a division of labour — between layers, and between the engineer and the tester who share the vocabulary.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Unit tests tell you *where* it broke, instantly and precisely.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Engineer integration tests tell you *whether the seams hold*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "The tester's SIT tells you *whether the business works*, which is the only question the customer ever asked.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "A team that argues about which one to have is asking the wrong question — the right question is whether each layer is doing the job only it can do, and whether the ratio between them matches where your bugs actually live.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The whole argument in one line\"}↵Mock the things you own the assumptions about; integrate against the things you don't.↵:::↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+        "url": "/blog/unit-vs-integration-tests/"
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalCount": 177
+}

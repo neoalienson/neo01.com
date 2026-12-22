@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼 - Decoding Digital Anomalies</title><meta name="description" content="SLSA、Sigstore 和 in-toto 是三個被混為一談的不同東西，而這種混淆讓人們付出了真實的安全代價。SLSA 說一個建置系統在簽發出處證明之前必須保證什麼。in-toto 定義了關於工件的那份簽署宣告本身的形狀。Sigstore 則是簽章存放的地方，好讓任何人都能獨立查核。這篇文章逐層拆開這個堆疊，走過 SLSA 的 Build L0 到 L3 以及 v1.2 新增的 Source 軌道，解釋透明日誌相比單獨的簽章多證明了什麼，最後給出一份給時間有限團隊的決策矩陣——包括那個令人不適的結論：出處證明應該是你最後才做的事，而不是第一件。"><meta property="og:title" content="防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼 - Decoding Digital Anomalies"><meta property="og:description" content="SLSA、Sigstore 和 in-toto 是三個被混為一談的不同東西，而這種混淆讓人們付出了真實的安全代價。SLSA 說一個建置系統在簽發出處證明之前必須保證什麼。in-toto 定義了關於工件的那份簽署宣告本身的形狀。Sigstore 則是簽章存放的地方，好讓任何人都能獨立查核。這篇文章逐層拆開這個堆疊，走過 SLSA 的 Build L0 到 L3 以及 v1.2 新增的 Source 軌道，解釋透明日誌相比單獨的簽章多證明了什麼，最後給出一份給時間有限團隊的決策矩陣——包括那個令人不適的結論：出處證明應該是你最後才做的事，而不是第一件。"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-01T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-01T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/"><meta property="og:image" content="https://neo01.com/og/posts/2026/12/the-defence-stack-slsa-sigstore-intoto.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼 - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼","name":"防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼","url":"https://neo01.com/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"SLSA、Sigstore 和 in-toto 是三個被混為一談的不同東西，而這種混淆讓人們付出了真實的安全代價。SLSA 說一個建置系統在簽發出處證明之前必須保證什麼。in-toto 定義了關於工件的那份簽署宣告本身的形狀。Sigstore 則是簽章存放的地方，好讓任何人都能獨立查核。這篇文章逐層拆開這個堆疊，走過 SLSA 的 Build L0 到 L3 以及 v1.2 新增的 Source 軌道，解釋透明日誌相比單獨的簽章多證明了什麼，最後給出一份給時間有限團隊的決策矩陣——包括那個令人不適的結論：出處證明應該是你最後才做的事，而不是第一件。","datePublished":"2026-12-01T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/12/the-defence-stack-slsa-sigstore-intoto.jpg"],"keywords":["DevSecOps"],"articleSection":["Cybersecurity"],"inLanguage":"zh-TW"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/zh-TW/"},{"@type":"ListItem","position":3,"name":"Cybersecurity","item":"https://neo01.com/zh-TW/categories/cybersecurity/"},{"@type":"ListItem","position":4,"name":"防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼","item":"https://neo01.com/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼 - Decoding Digital Anomalies"><meta name="twitter:description" content="SLSA、Sigstore 和 in-toto 是三個被混為一談的不同東西，而這種混淆讓人們付出了真實的安全代價。SLSA 說一個建置系統在簽發出處證明之前必須保證什麼。in-toto 定義了關於工件的那份簽署宣告本身的形狀。Sigstore 則是簽章存放的地方，好讓任何人都能獨立查核。這篇文章逐層拆開這個堆疊，走過 SLSA 的 Build L0 到 L3 以及 v1.2 新增的 Source 軌道，解釋透明日誌相比單獨的簽章多證明了什麼，最後給出一份給時間有限團隊的決策矩陣——包括那個令人不適的結論：出處證明應該是你最後才做的事，而不是第一件。"><meta name="twitter:image" content="https://neo01.com/og/posts/2026/12/the-defence-stack-slsa-sigstore-intoto.jpg"><meta name="twitter:image:alt" content="防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼 - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>解碼數位異象</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/" class="header-nav-link active" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>工具</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>關於</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="搜索" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-CN/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="分類" data-astro-cid-r2kgrbk2><a href="/zh-TW/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-TW/categories/architecture/" class="header-category-link" title="架構" data-astro-cid-r2kgrbk2>架構</a><a href="/zh-TW/categories/cybersecurity/" class="header-category-link" title="網路安全" data-astro-cid-r2kgrbk2>網路安全</a><a href="/zh-TW/categories/development/" class="header-category-link" title="開發" data-astro-cid-r2kgrbk2>開發</a><a href="/zh-TW/categories/misc/" class="header-category-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/zh-TW/" class="drawer-nav-link active" data-astro-cid-bi27l4kv>Blog</a><a href="/zh-TW/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>工具</a><a href="/zh-TW/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>關於</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>分類</div><nav class="header-categories-nav" aria-label="分類" data-astro-cid-r2kgrbk2><a href="/zh-TW/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-TW/categories/architecture/" class="drawer-nav-link" title="架構" data-astro-cid-r2kgrbk2>架構</a><a href="/zh-TW/categories/cybersecurity/" class="drawer-nav-link" title="網路安全" data-astro-cid-r2kgrbk2>網路安全</a><a href="/zh-TW/categories/development/" class="drawer-nav-link" title="開發" data-astro-cid-r2kgrbk2>開發</a><a href="/zh-TW/categories/misc/" class="drawer-nav-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="drawer-lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-CN/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="drawer-lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-12-01T00:00:00.000Z">12/1/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/cybersecurity" class="_categoryTag_yeftz_37">Cybersecurity</a></div><div class="_tags_yeftz_51"><a href="/zh-TW/tags/devsecops/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#DevSecOps</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1  _active_qdbud_51" data-tab="toc" aria-pressed="true">目錄</button><button class="_tab_qdbud_1 " data-tab="series" aria-pressed="false">本系列文章</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#三層三個問題" data-toc-link="三層三個問題">三層，三個問題</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#slsa-build-l0-到-l3" data-toc-link="slsa-build-l0-到-l3">SLSA Build L0 到 L3</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#承接上一篇的那個點" data-toc-link="承接上一篇的那個點">承接上一篇的那個點</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#source-軌道v12-加了什麼" data-toc-link="source-軌道v12-加了什麼">Source 軌道：v1.2 加了什麼</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#sigstore那個不是簽章的部分" data-toc-link="sigstore那個不是簽章的部分">Sigstore：那個不是簽章的部分</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#透明日誌和簽章的差別在哪" data-toc-link="透明日誌和簽章的差別在哪">透明日誌和簽章的差別在哪</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#以及-sigstore-做對了卻幫不上忙的那個部分" data-toc-link="以及-sigstore-做對了卻幫不上忙的那個部分">以及 Sigstore 做對了、卻幫不上忙的那個部分</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#in-toto那個信封" data-toc-link="in-toto那個信封">in-toto：那個信封</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#sbom-與證明" data-toc-link="sbom-與證明">SBOM 與證明</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#決策矩陣" data-toc-link="決策矩陣">決策矩陣</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#第一層本週就做與其他一切無關" data-toc-link="第一層本週就做與其他一切無關">第一層——本週就做，與其他一切無關</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#第二層這個月做" data-toc-link="第二層這個月做">第二層——這個月做</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#第三層這個季度做" data-toc-link="第三層這個季度做">第三層——這個季度做</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#第四層持續進行" data-toc-link="第四層持續進行">第四層——持續進行</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#那個令人不適的結論" data-toc-link="那個令人不適的結論">那個令人不適的結論</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div><div class="_panel_qdbud_82" data-panel="series"><div class="_seriesWrapper_1diyu_1"><div class="_series_1diyu_1"><div class="_seriesTitle_1diyu_9"><span class="_seriesIcon_1diyu_21" data-series-icon>🔗</span><span data-series-title>軟體供應鏈安全</span></div><ul class="_seriesContent_1diyu_26"><li class="_seriesItem_1diyu_32"><a href="/zh-TW/2026/11/the-wrapper-supply-chain-attack-2026/" class="_seriesLink_1diyu_36">包裝紙：當下的軟體供應鏈攻擊長什麼樣</a></li><li class="_seriesItem_1diyu_32"><a href="/zh-TW/2026/11/the-anatomy-of-a-supply-chain-attack/" class="_seriesLink_1diyu_36">供應鏈攻擊的解剖學：六個攻擊面，六個證明</a></li><li class="_seriesItem_1diyu_32"><a href="/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="_seriesLink_1diyu_36 _current_1diyu_48">防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼</a></li><li class="_seriesItem_1diyu_32"><a href="/zh-TW/2026/12/agents-are-the-new-supply-chain/" class="_seriesLink_1diyu_36">代理是新的供應鏈：你的設定檔現在就是一個安裝指令碼</a></li></ul></div></div></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>在<a href="/zh-TW/2026/11/the-anatomy-of-a-supply-chain-attack/">上一篇</a>裡我走過了六個供應鏈攻擊面，並找到了一個共同點：每一種攻擊都找到了一個信任被<strong>假定</strong>而非被驗證的地方。那麼下一個問題就是那個不舒服的問題——<em>由什麼來驗證？</em></p>
+<p>而在我看過的多數組織裡，答案是一個詞，取決於誰在說它，它的含義就不同。</p>
+<p>「出處證明。」</p>
+<p>它可能指一份 SLSA Build Level 3 的證明。可能指映像檔上的一個 Sigstore 簽章。可能指某個掃描器生成的一份 SBOM。也可能只是「我們跑了 <code>npm audit signatures</code>，它沒抱怨」。這是四種不同的斷言，四種不同的保證，而且其中沒有任何一種蘊含其他幾種。</p>
+<p>這篇文章是那次拆解。不是一份產品清單——而是一張<strong>層級圖</strong>，好讓你能分辨自己真正擁有的是哪一種保證，以及你只是希望擁有哪一種。</p>
+<hr>
+<h2 id="三層三個問題">三層，三個問題</h2>
+<p>如果按每層回答的問題來分類，這個堆疊會容易記得多。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>層</th><th>它回答的問題</th><th>它是什麼</th></tr></thead><tbody><tr><td><strong>in-toto</strong></td><td><em>關於一個工件的簽署宣告，長什麼形狀？</em></td><td>證明<strong>框架</strong>——那個信封</td></tr><tr><td><strong>SLSA</strong></td><td><em>一個建置系統必須保證什麼，才可以簽發這樣一份證明？</em></td><td>一個<strong>謂詞類型</strong>，加上 Build/Source 兩個軌道的要求</td></tr><tr><td><strong>Sigstore</strong></td><td><em>簽章存放在哪裡，好讓任何人都能查核？</em></td><td>Fulcio、Rekor，以及透明日誌</td></tr></tbody></table>
+<p>這裡有一個更正，它解鎖了後面所有內容，也是多數人會搞錯的那一個：</p>
+<blockquote>
+<p>**SLSA 出處證明是一個 in-toto <em>謂詞類型</em>。**它的 URI 是 <code>https://slsa.dev/provenance/v1</code>。它是宣告的<em>內容</em>。</p>
+<p>**Sigstore 是<em>簽章與透明的底層設施</em>。**它決定這份宣告如何獲得簽章，以及那份簽章的收據發布在哪裡。</p>
+</blockquote>
+<p>所以當有人說「Sigstore 驗證了你的套件」，他們把三層壓進了一個句子裡，並且丟掉了那個真正重要的區分。Sigstore 驗證的是一份<strong>證明</strong>。證明做出一個<strong>斷言</strong>。斷言說建置是合法的。程式碼是否安全是另一個問題，而它的答案不在那個信封裡。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧱</span>一句話版本</p><div class="admonition-content"><p><strong>in-toto</strong> 是信封。<strong>SLSA</strong> 是你寫在裡面的內容。<strong>Sigstore</strong> 是誰簽的名，以及收據發布在哪裡。</p><p>一份沒有 SLSA 的 in-toto 宣告，是關於<em>某樣東西</em>的一份簽過名的斷言。一份沒有 Sigstore 的 SLSA 出處證明，是一份格式良好但沒人能查核的斷言。一份沒有 SLSA 謂詞的 Sigstore 簽章，是一個你必須讀一遍才能理解的斷言上的簽章。</p></div></div>
+<p>實際後果是：這些是可組合的，你可以混搭。SLSA 出處證明可以在一條流水線裡用 DSSE 信封加 Sigstore 簽章，在另一條裡換一套金鑰管理方案。謂詞本身不變。這正是把它們分開的意義。</p>
+<hr>
+<h2 id="slsa-build-l0-到-l3">SLSA Build L0 到 L3</h2>
+<p>SLSA v1.2 的 Build 軌道有四個等級，而規範自己的摘要表是我在這個領域裡找到的最清晰的東西：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>等級</th><th>摘要</th><th>焦點</th></tr></thead><tbody><tr><td><strong>Build L0</strong></td><td>無要求——即 SLSA 的缺席</td><td><em>（無）</em></td></tr><tr><td><strong>Build L1</strong></td><td>出處證明存在</td><td>失誤、文件</td></tr><tr><td><strong>Build L2</strong></td><td>已簽署的出處證明，由託管建置平台產生</td><td>建置<strong>之後</strong>的竄改</td></tr><tr><td><strong>Build L3</strong></td><td>加固過的建置平台</td><td>建置<strong>期間</strong>的竄改</td></tr></tbody></table>
+<p>慢慢讀那一欄「焦點」。它承載的內容比要求本身還多。</p>
+<p><strong>L1</strong> 是關於<strong>失誤</strong>的。一份說「這個工件由 GitHub Actions 從提交 <code>abc123</code> 建置而來」的出處證明，能抓住人為錯誤——從錯誤的分支發布的 release、指向意外修訂的 tag、沒人能重現的工件。規範自己的措辭是它*「輕易就能被繞過或偽造」*。這不是批評，那是在陳述範圍。L1 不是為了擋攻擊者。</p>
+<p><strong>L2</strong> 是第一個真正的對手出現的地方。建置遷移到一個<strong>託管平台</strong>，由它產生並簽署出處證明，消費者負責驗證。規範的摘要很精確：<em>“要偽造出處證明或規避驗證，需要一次明確的「攻擊」，儘管這攻擊可能很容易做到。它能擋下不複雜的對手，或那些面臨法律或財務風險的人。”</em></p>
+<p>最後那個從句是誠實的框架。L2 擋的是那種「被發現就會丟工作」的人。</p>
+<p><strong>L3</strong> 是建置平台本身被加固。兩條具體控制：</p>
+<ul>
+<li><strong>阻止執行之間互相影響</strong>，即便在同一個專案內部——這是快取投毒的防禦</li>
+<li><strong>阻止用於簽署出處證明的金鑰材料被使用者定義的建置步驟存取到</strong>——這是 OIDC 擷取的防禦</li>
+</ul>
+<p>而收益清單直接點名了那些攻擊：<em>“阻止建置期間的竄改——無論是內部人員、被攻陷的憑證，還是其他租戶”</em>，以及*“透過要求攻擊者對建置程序發起一次困難利用，大大降低了被攻陷的套件上傳憑證的影響”*。</p>
+<h3 id="承接上一篇的那個點">承接上一篇的那個點</h3>
+<p>L2 和 L3 的差別在於<strong>竄改發生的時間</strong>。L2 阻止有人在建置<strong>之後</strong>改動工件。L3 阻止有人在建置<strong>期間</strong>改動它。</p>
+<p>現在對照上一篇的分類學：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>案例</th><th>竄改何時發生</th><th>L2 擋得住嗎？</th><th>L3 擋得住嗎？</th></tr></thead><tbody><tr><td>SolarWinds</td><td>建置期間（編譯器注入器）</td><td><strong>不能</strong></td><td>可以，如果平台已加固</td></tr><tr><td>xz-utils</td><td>建置期間（發布 tarball 機制）</td><td><strong>不能</strong></td><td>部分</td></tr><tr><td>3CX</td><td>建置期間（被攻陷的建置伺服器）</td><td><strong>不能</strong></td><td>可以</td></tr><tr><td>Shai-Hulud / TanStack</td><td>建置期間（快取投毒）</td><td><strong>不能</strong></td><td>可以，如果做了快取隔離</td></tr><tr><td>Codecov</td><td>在上傳指令碼裡，建置之外</td><td>不能</td><td>不能</td></tr><tr><td>Event-Stream</td><td>在相依套件裡，建置之外</td><td>不能</td><td>不能</td></tr></tbody></table>
+<p>**Build L2 擋不住這篇文章裡任何一個建置系統類的失陷。**它從來就不是為此而設計的。它防的是「已建置」與「已發布」之間那道邊界，而那確實是一道邊界，只是不是被攻破的那一道。</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>我對 SLSA 最常見的誤讀</p><div class="admonition-content"><p>「SLSA Level 3」經常被描述成*「這個套件已被驗證」*。</p><p>Build L3 實際的意思是：**關於這個套件的出處證明證明是可信的。**它說的是這個套件來自一個可信的建置者、由一個點名的原始碼建置、在一個隔離的環境裡產出，且簽署金鑰沒有被建置步驟碰到。</p><p>這是一個非常強的保證。它是關於<strong>建置</strong>的，不是關於<strong>程式碼</strong>的。一個套件可以由一個完全可信的隔離建置者完美地建置出來，建置在隔離環境裡，簽署金鑰受到保護——而原始碼裡依然是惡意軟體。</p><p>TanStack 那次戰役沒有擊穿 SLSA。它<strong>滿足</strong>了 SLSA。那更糟。</p></div></div>
+<hr>
+<h2 id="source-軌道v12-加了什麼">Source 軌道：v1.2 加了什麼</h2>
+<p>在 v1.2 之前，SLSA 沒有 Source 軌道。v1.0 有意移除了原始碼方面的關注點以聚焦建置，而 v1.2 把它加了回來——因為如果原始碼不可信，建置就不可能可信。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>等級</th><th>摘要</th><th>焦點</th></tr></thead><tbody><tr><td><strong>Source L1</strong></td><td>使用版本控制系統</td><td>生成離散的原始碼修訂</td></tr><tr><td><strong>Source L2</strong></td><td>保留變更歷史並產生原始碼出處證明</td><td>透過強制控制和證據實現可靠歷史</td></tr><tr><td><strong>Source L3</strong></td><td>強制執行組織的技術控制</td><td>消費者能知道保證了哪些技術控制</td></tr><tr><td><strong>Source L4</strong></td><td>要求程式碼審查</td><td>抵抗單方面變更</td></tr></tbody></table>
+<p><strong>Source L1</strong> 低得幾乎 trivial——大多數專案已經有了。它存在的意義是給這條軌道一個入口，好讓驗證方能說「這個倉庫完全沒有原始碼保證」，而不是「未知」。</p>
+<p><strong>Source L2</strong> 是開始有意義的地方。分支歷史必須<strong>連續、不可變、被保留</strong>，而原始碼控制系統要為每一個修訂簽發<strong>原始碼出處證明</strong>——關於<em>何時</em>變更、<em>誰</em>做的、<em>哪些技術控制被強制執行</em>的同期不可竄改證據。要求包括：系統必須記錄對具名引用的所有變更、必須禁止 force-push、並且<strong>必須防止 tag 被移動</strong>。</p>
+<p>最後一條是幾乎沒人想到的供應鏈控制。一個可變的 tag 是通往你發布歷史的一個可變指標。如果攻擊者能移動 <code>v1.2.3</code>，那麼 <code>v1.2.3</code> 就成了一個供應鏈攻擊面——而每一個釘在那個 tag 上的消費者，現在消費的就是它指向的任何東西。</p>
+<p><strong>Source L3</strong> 要求這些控制被<strong>連續</strong>地執行，而這是整份規範裡我最感興趣的一條要求：</p>
+<blockquote>
+<p><em>“控制的連續性反映的是一個組織對某項技術控制的持續承諾……如果某項特定控制的連續性出現中斷，該控制的連續性必須從一個新的修訂重新確立。在控制 <code>t</code> 被停用的期間加入 <code>main</code> 的任何修訂，都會重置 <code>t</code> 的連續性。”</em></p>
+</blockquote>
+<p>所以如果你為了趕一個緊急修復而在一個下午關掉了你的受保護分支規則，你就<strong>重置了整條分支上該項控制的連續性</strong>。證據不會說「中間有個缺口」。它說「從這個修訂起，控制成立」——而且從頭開始。</p>
+<p><strong>Source L4</strong> 是雙人審查：受保護分支的變更必須由<strong>兩位或以上受信任的人</strong>達成一致。規範對什麼算數很謹慎，而且有一項例外值得讀兩遍：</p>
+<blockquote>
+<p><em>“組織可以自行選擇授予某個受信任的機器人一項永久性的策略例外（例如，一個機器人可以合並沒有經過兩人審查的變更）。示例：匯入與遷移機器人……Dependabot。”</em></p>
+</blockquote>
+<p>那項例外是一個<strong>供應鏈風險</strong>，在規範裡被客客氣氣地寫出來了。一個無需審查即可合併的機器人，可以合併任何東西。如果那個機器人的憑證被偷走——而在 Shai-Hulud 戰役裡它們確實被偷走了，OIDC token 是直接從 runner 記憶體裡讀出來的——那麼這個機器人就成了一條沒有任何人類曾經看見過的、未經認證的寫入通道。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">👥</span>Source L4 的誠實總結</p><div class="admonition-content"><p>雙人審查是一個<strong>供應鏈</strong>控制，不是程式碼品質控制，而且它是整個堆疊裡唯一能抓住 xz-utils 那次攻擊的東西。</p><p>不是建置。不是簽章。不是掃描器。<strong>是一個在看到變更之前還沒看過它的第二個人。</strong></p><p>這很貴。這也是為什麼 xz 那個攻擊者花了兩年建立名聲而不是推一個惡意提交——因為一段兩年乾淨提交的歷史，正是讓一個人<em>能夠</em>合併的原因，而第二個審查者正是會讓那一個惡意提交變得可見的原因。</p></div></div>
+<hr>
+<h2 id="sigstore那個不是簽章的部分">Sigstore：那個不是簽章的部分</h2>
+<p>Sigstore 是最常被跳過的一塊，而它恰恰回答了出處證明本身回答不了的問題：<strong>沒有信任給我簽名的那個人，我怎麼查核？</strong></p>
+<p>架構由三部分組成：</p>
+<p><strong>Fulcio</strong> 是憑證授權單位。它基於一個 OIDC token——你的 GitHub Actions OIDC token、你的 GitLab CI token、你的雲端供應商的工作負載身分——向一個身分簽發短期憑證。<strong>任何地方都不存在長期存活的簽署金鑰。</strong></p>
+<p><strong>Rekor</strong> 是透明日誌。每一張憑證的簽發、每一次簽章，都記錄在一個只追加的公開日誌裡。這才是真正重要的部分，也是讓 Sigstore 不止於「一個花俏的簽章」的原因。</p>
+<p><strong>用戶端</strong>（<code>cosign</code>）負責驗證。</p>
+<h3 id="透明日誌和簽章的差別在哪">透明日誌和簽章的差別在哪</h3>
+<p>簽章證明<em>某個持有這把金鑰的人簽了這個</em>。它不證明<em>這是唯一的簽章</em>，也不證明<em>這把金鑰在某個時刻存在</em>——除了信任憑證自己的時間戳。</p>
+<p>透明日誌給你三樣簽章給不了的東西：</p>
+<p><strong>缺席是可偵測的。<strong>你可以問 Rekor「這個工件是否曾經有過任何出處證明？」如果答案是沒有，那麼沒有人聲稱過它的 SLSA 出處證明。這是一個</strong>你可以發起的查詢</strong>——而且是一個你可以自動化的檢查。</p>
+<p>**刪除是可偵測的。**如果某個日誌條目被移除，日誌自身的一致性校驗就會失敗，任何查核的人都能看到。日誌是只追加的，而且被公開鏡像。</p>
+<p><strong>順序是公開的。<strong>你可以問一個簽章相對於其他事件是什麼時候簽發的。這正是你能判斷一個套件是在證明簽發</strong>之前</strong>發布的辦法，而那是個很強的氣味。</p>
+<h3 id="以及-sigstore-做對了卻幫不上忙的那個部分">以及 Sigstore 做對了、卻幫不上忙的那個部分</h3>
+<p>在 TanStack 戰役裡，Sigstore 完美地做了它的工作。那些證明有效。那些簽章有效。Rekor 條目在那裡。建置者身分確確實實是 TanStack 的流水線。</p>
+<p>**Sigstore 證明了建置者的身分，而建置者確確實實是 TanStack 的流水線。**那是真的。惡意軟體是從流水線裡出來的，經過流水線，由流水線簽的名，並在透明日誌裡被記錄為出自那條流水線。</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">📋</span>透明日誌告訴不了你的事</p><div class="admonition-content"><p>透明日誌告訴你<strong>宣稱了什麼，以及這個宣稱確實被作出過</strong>。</p><p>它不告訴你那個宣稱是<strong>真的</strong>。它不告訴你程式碼被審查過。它不告訴你原始碼本身沒有被攻陷。它不告訴你做出變更的那個人就是他自稱的那個人。</p><p>Sigstore 和 SLSA 合在一起回答的是：<em>這東西是誰建置的，以及我能否獨立於他們來查核這個說法？</em></p><p>它們不回答：<em>這東西安全嗎？</em></p><p>那個問題需要一整套不同的控制——程式碼審查、測試、靜態分析、行為分析，以及那個最樸素的一個：<strong>知道你真正依賴的是什麼。</strong></p></div></div>
+<p>這就是為什麼行業兩者都需要。Sigstore 的貢獻是<em>獨立可驗證性</em>。SLSA 的貢獻是<em>建置保證了什麼</em>。兩者都不是安全分析，再多的出處證明也永遠不會是。</p>
+<hr>
+<h2 id="in-toto那個信封">in-toto：那個信封</h2>
+<p>in-toto 證明框架定義了外層結構。它小到可以完整陳述：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>_type: "https://in-toto.io/Statement/v1"</span></span>
+<span class="line"><span>subject: [{ uri, digest }]</span></span>
+<span class="line"><span>predicateType: "https://slsa.dev/provenance/v1"</span></span>
+<span class="line"><span>predicate: { ... }</span></span></code></pre>
+<p>有三件事值得理解：</p>
+<p><strong><code>subject</code> 必須帶摘要。<strong>每個 subject 都必須包含一個加密摘要，所以一份宣告是關於</strong>確切的位元組</strong>，而不是一個檔案名稱或版本字串。這就是為什麼規則是「按摘要驗證，不按 tag」——tag 是可變指標，摘要不是。</p>
+<p>**<code>predicateType</code> 是一個 URI。**誰定義它，誰就發布它的含義。這就是擴充點，也是生態覆蓋面的來源。SLSA 的 source 規範點名了幾種既有的謂詞類型：</p>
+<ul>
+<li><strong>Vuln Scan</strong>——對某個修訂跑漏洞掃描的結果</li>
+<li><strong>Test Results</strong>——對某個修訂跑了哪些測試</li>
+<li><strong>SPDX</strong>——某個修訂的軟體物料清單</li>
+<li><strong>SCAI</strong>——跑過的原始碼品質工具</li>
+<li><strong>Release</strong>——而且值得注意的是，它*「並不依賴 SLSA 出處證明，但兩者結合更好」*</li>
+</ul>
+<p>**信封獨立於謂詞。**同一個謂詞主體可以用不同的簽署方案來驗證。這就是 SLSA 出處證明在一條流水線裡用 Sigstore、在另一條裡用別的東西都能工作的原因。</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>實際後果，以及陷阱</p><div class="admonition-content"><p>因為 <code>predicateType</code> 是一個 URI，生態透過<strong>增加謂詞</strong>來成長，而不是透過替換框架。一份 in-toto 宣告可以並列攜帶 SLSA 出處證明、一份測試結果和一份漏洞掃描，而查核方可以消費它理解的那幾份、忽略其餘的。</p><p><strong>陷阱：</strong><code>npm audit signatures</code> 檢查的是<strong>已安裝版本</strong>的證明，不是已安裝的檔案。如果一個套件沒有證明，這個檢查對該套件是<strong>通過</strong>而不是失敗。「沒有證明」和「證明驗證失敗」不是一回事，而模糊了這條差異的工具會給你虛假的信心。</p><p>這條差異和上一篇的「流程完整性 vs 程式碼完整性」是同一條，也和「SBOM vs 證明」是同一條。它反覆出現，是因為它確實很難。</p></div></div>
+<hr>
+<h2 id="sbom-與證明">SBOM 與證明</h2>
+<p>你自己 2024-11 那篇關於以認證為中心的 DevSecOps 的文章提出了這個論點，而且它比當時更站得住：</p>
+<blockquote>
+<p><em>“傳統做法往往依賴軟體物料清單（SBOM），但這些是靜態快照，無法捕捉現代軟體開發動態變化的本質。”</em></p>
+</blockquote>
+<p>兩者不是競爭關係。它們回答不同的問題：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>SBOM</th><th>證明</th></tr></thead><tbody><tr><td><strong>是什麼</strong></td><td>一份元件清單</td><td>關於某個事件的簽署宣告</td></tr><tr><td><strong>何時</strong></td><td>在某個時刻產生</td><td>與被證明的東西同期產生</td></tr><tr><td><strong>簽過名嗎</strong></td><td>通常沒有</td><td>預設有</td></tr><tr><td><strong>回答</strong></td><td>「這裡面有什麼？」</td><td>「這是怎麼做的、誰做的、從什麼做的？」</td></tr><tr><td><strong>會過時嗎</strong></td><td>立刻</td><td>只有底層事實改變時才過時</td></tr><tr><td><strong>能偵測刪除嗎</strong></td><td>不能</td><td>能，靠透明日誌</td></tr></tbody></table>
+<p>一份 SBOM 告訴你產生那一刻的相依關係圖。它不告訴你其中任何一個元件是否可信，而且當 lockfile 變化時它不會自我更新。</p>
+<p>一份證明告訴你一個具體事實——這個工件由這個修訂、這個建置者建置——而這個事實無法被悄悄改寫，因為簽章和日誌條目是公開的。</p>
+<p>正確的關係是：**SBOM 是清單的快照。證明是關於某個特定工件的來源的證據。**兩個你都要，而且要知道當有人說「我們有供應鏈可視性」時他手裡拿的是哪一個。</p>
+<hr>
+<h2 id="決策矩陣">決策矩陣</h2>
+<p>你時間有限。你還沒被攻破。以下是我會做的順序。</p>
+<h3 id="第一層本週就做與其他一切無關">第一層——本週就做，與其他一切無關</h3>
+<p><strong>1. 預設停用安裝指令碼。</strong></p>
+<p>在 npm v12 上這是預設行為。在 npm 11 上，在 CI 裡設 <code>--ignore-scripts</code> 並顯式允許。然後跑 <code>npm approve-scripts --allow-scripts-pending</code> 並提交結果。</p>
+<p>理由：這是能以最低成本擋下的攻擊，而 Shai-Hulud 家族<strong>完全</strong>建立在安裝期執行之上。那個下載 Bun 並執行混淆載荷的 <code>preinstall</code> hook，如果指令碼不執行就什麼都不是。</p>
+<p><strong>2. 提交 lockfile 並在 CI 裡驗證它。</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> ci</span><span style="color:#79B8FF"> --ignore-scripts</span></span></code></pre>
+<p><code>npm ci</code> 從 lockfile 安裝，如果它和 <code>package.json</code> 不一致就失敗。它不重新解析。它和 <code>npm install</code> 是不同的指令碼，這是有原因的。</p>
+<p><strong>3. 把 GitHub Actions 釘到 commit SHA，而不是 tag。</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683</span><span style="color:#6A737D">  # v4.5.2</span></span></code></pre>
+<p>tag 是可變指標，SHA 不是。</p>
+<h3 id="第二層這個月做">第二層——這個月做</h3>
+<p><strong>4. 把發布遷移到可信發布（OIDC）。</strong></p>
+<p>長期存活的 npm 發布 token 是整個生態裡最有價值的憑證——它們正是蠕蟲收割的東西，也是它用來傳播的東西。可信發布把它們徹底移除：流水線用短生命週期的 OIDC token 認證，npm 自動附上出處證明。</p>
+<p>這也是 npm 在 2027 年 1 月前後讓能繞過 2FA 的細緻權杖退出直接發布的原因。</p>
+<p><strong>5. 用 <code>pull_request</code> 取代 <code>pull_request_target</code>。</strong></p>
+<p>如果你確實需要基礎倉庫的脈絡，就在 fork 發起的流程與維護者發起的流程之間隔離建置快取。TanStack 那次攻擊首先是一個 <code>pull_request_target</code> 問題，其次才是惡意軟體問題。</p>
+<p><strong>6. 對受保護分支強制雙人審查。</strong></p>
+<p>Source L4。這是能抓住 xz 的那條控制。</p>
+<h3 id="第三層這個季度做">第三層——這個季度做</h3>
+<p><strong>7. 為你的發布開啟出處證明。</strong></p>
+<p>GitHub Actions 有一個能達到 Build L3 的工作流。如果你的建置跑在託管平台上，這可能只是一次設定變更，而不是一個專案。</p>
+<p><strong>8. 查核你已經消費的東西。</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> audit</span><span style="color:#9ECBFF"> signatures</span></span></code></pre>
+<p>然後——這是多數人會跳過的一步——**檢查證明的缺席，而不只是檢查失敗。**一個沒有證明的相依套件，是一個沒人斷言過其來源的相依套件。</p>
+<p><strong>9. 產生 SBOM 並和發布產物放在一起。</strong></p>
+<p>不是作為控制手段。是作為<strong>清單</strong>，這樣當下一個 CVE 落地時，你能在幾分鐘內回答「我們受影響嗎？」，而不是啟動一場為期兩週的考古。</p>
+<h3 id="第四層持續進行">第四層——持續進行</h3>
+<p><strong>10. 審查你的代理設定。</strong></p>
+<p>在<a href="/zh-TW/2026/12/agents-are-the-new-supply-chain/">C 篇</a>裡處理，因為那是一個更新的面，需要它自己的篇幅。</p>
+<hr>
+<h2 id="那個令人不適的結論">那個令人不適的結論</h2>
+<p>看看我放的順序，注意出處證明落在了哪裡。</p>
+<p>出處證明——SLSA、Sigstore、整個證明堆疊——是<strong>第三層</strong>。它確實重要，它確實工程得很好，而且我認為這個行業一直錯待了它，把它當成了入門門檻。</p>
+<p>因為出處證明回答的是*「誰建置的？」<em>——而如果你正在被攻擊，那個</em>「誰建置的？」*通常不是讓你睡不著的那個問題。一個攻陷了你建置流水線的攻擊者，會給你一個完美證明過的惡意工件。一個發布拼字劫持套件的攻擊者，會給你一個完美合法的、沒人證明過的工件。</p>
+<p>與此同時：</p>
+<ul>
+<li><code>--ignore-scripts</code> 是<strong>第一層</strong>，並且能整條殺死 Shai-Hulud 家族。</li>
+<li>一份提交的 lockfile 是<strong>第一層</strong>，並且能擋住相依漂移和大部分拼字劫持。</li>
+<li>雙人審查是<strong>第二層</strong>，並且能抓住 xz。</li>
+<li>釘到 SHA 是<strong>第一層</strong>，並且能擋下一整類 CI 失陷。</li>
+</ul>
+<p>**這些沒有一個是出處證明。**它們是衛生習慣。它們同樣也是按每單位投入產出比算，效果遠超一次出處證明的落地，而且它們不依賴你的建置平台具備簽發證明的能力。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧭</span>我會給一個只有一個下午的團隊的總結</p><div class="admonition-content"><p><strong>永遠先做第一層。</strong><code>--ignore-scripts</code>、提交的 lockfile、actions 釘到 SHA。這是一個下午的工作量，它擋住了大部分現實的攻擊，而且不需要任何你現在不具備的平台能力。</p><p><strong>然後是可信發布</strong>，因為它刪掉了蠕蟲真正想要的那個憑證。</p><p><strong>然後才是出處證明</strong>，因為它是讓你的<em>供應鏈的其餘部分</em>對你的客戶和稽核方變得可讀的方式——而不是因為它是你第一道防線。</p><p><strong>然後是雙人審查</strong>，它很貴，而且恰好在你保護的是別人依賴的東西時才值得。</p></div></div>
+<p>出處證明是讓供應鏈<strong>可稽核</strong>的東西。它不是讓供應鏈<strong>安全</strong>的東西。那是兩種不同的性質，用不同的工具買到，而把它們混為一談，正是一個組織最終擁有一條漂亮的證明流水線和一條能用的漏洞利用鏈的原因。</p><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>留言</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>請接受「功能性」Cookie 類別以查看和發表留言。 <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>更新 Cookie 偏好</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>留言載入失敗。您可以重試，或前往 GitHub 查看討論。</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>在 GitHub 上查看</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>請啟用 JavaScript 以查看留言。</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>快速連結</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/zh-TW/about/" data-astro-cid-ubon47vl>關於</a><a href="/zh-TW/tools/" data-astro-cid-ubon47vl>工具</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>關注</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/zh-TW/terms-and-conditions/" data-astro-cid-ubon47vl>條款</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/zh-TW/cookie-policy/" data-astro-cid-ubon47vl>Cookie 政策</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. 保留所有權利。</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

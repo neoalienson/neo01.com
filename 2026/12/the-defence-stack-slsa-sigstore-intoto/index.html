@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You - Decoding Digital Anomalies</title><meta name="description" content="SLSA, Sigstore, and in-toto are three different things that get used interchangeably, and the confusion costs people real security. SLSA says what a build system must guarantee before it may issue a provenance attestation. in-toto defines the shape of the signed statement itself. Sigstore is where the signature lives so that anyone can check it without a key-distribution problem. This post takes the stack apart layer by layer, walks SLSA's Build L0 through L3 and the new Source track in v1.2, explains what a transparency log proves that a signature alone cannot, and ends with a decision matrix for a team with limited time — including the uncomfortable conclusion that provenance should be the last thing you adopt, not the first."><meta property="og:title" content="The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You - Decoding Digital Anomalies"><meta property="og:description" content="SLSA, Sigstore, and in-toto are three different things that get used interchangeably, and the confusion costs people real security. SLSA says what a build system must guarantee before it may issue a provenance attestation. in-toto defines the shape of the signed statement itself. Sigstore is where the signature lives so that anyone can check it without a key-distribution problem. This post takes the stack apart layer by layer, walks SLSA's Build L0 through L3 and the new Source track in v1.2, explains what a transparency log proves that a signature alone cannot, and ends with a decision matrix for a team with limited time — including the uncomfortable conclusion that provenance should be the last thing you adopt, not the first."><meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-01T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-01T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/"><meta property="og:image" content="https://neo01.com/og/posts/2026/12/the-defence-stack-slsa-sigstore-intoto.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You","name":"The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You","url":"https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"SLSA, Sigstore, and in-toto are three different things that get used interchangeably, and the confusion costs people real security. SLSA says what a build system must guarantee before it may issue a provenance attestation. in-toto defines the shape of the signed statement itself. Sigstore is where the signature lives so that anyone can check it without a key-distribution problem. This post takes the stack apart layer by layer, walks SLSA's Build L0 through L3 and the new Source track in v1.2, explains what a transparency log proves that a signature alone cannot, and ends with a decision matrix for a team with limited time — including the uncomfortable conclusion that provenance should be the last thing you adopt, not the first.","datePublished":"2026-12-01T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/12/the-defence-stack-slsa-sigstore-intoto.jpg"],"keywords":["DevSecOps"],"articleSection":["Cybersecurity"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/l/"},{"@type":"ListItem","position":3,"name":"Cybersecurity","item":"https://neo01.com/categories/cybersecurity/"},{"@type":"ListItem","position":4,"name":"The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You","item":"https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You - Decoding Digital Anomalies"><meta name="twitter:description" content="SLSA, Sigstore, and in-toto are three different things that get used interchangeably, and the confusion costs people real security. SLSA says what a build system must guarantee before it may issue a provenance attestation. in-toto defines the shape of the signed statement itself. Sigstore is where the signature lives so that anyone can check it without a key-distribution problem. This post takes the stack apart layer by layer, walks SLSA's Build L0 through L3 and the new Source track in v1.2, explains what a transparency log proves that a signature alone cannot, and ends with a decision matrix for a team with limited time — including the uncomfortable conclusion that provenance should be the last thing you adopt, not the first."><meta name="twitter:image" content="https://neo01.com/og/posts/2026/12/the-defence-stack-slsa-sigstore-intoto.jpg"><meta name="twitter:image:alt" content="The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>Decoding Digital Anomalies</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Tools</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>About</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="Search" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="header-category-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="header-category-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="header-category-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="header-category-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Blog</a><a href="/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Tools</a><a href="/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>About</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>Categories</div><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="drawer-nav-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="drawer-nav-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="drawer-nav-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="drawer-nav-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="drawer-lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="drawer-lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-12-01T00:00:00.000Z">12/1/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/cybersecurity" class="_categoryTag_yeftz_37">Cybersecurity</a></div><div class="_tags_yeftz_51"><a href="/tags/devsecops/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#DevSecOps</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1  _active_qdbud_51" data-tab="toc" aria-pressed="true">Contents</button><button class="_tab_qdbud_1 " data-tab="series" aria-pressed="false">In This Series</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#three-layers-three-questions" data-toc-link="three-layers-three-questions">Three Layers, Three Questions</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#slsa-build-l0-through-l3" data-toc-link="slsa-build-l0-through-l3">SLSA Build L0 through L3</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#the-point-that-connects-back-to-part-a" data-toc-link="the-point-that-connects-back-to-part-a">The point that connects back to Part A</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-source-track-what-v12-added" data-toc-link="the-source-track-what-v12-added">The Source Track: What v1.2 Added</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#sigstore-the-part-that-is-not-a-signature" data-toc-link="sigstore-the-part-that-is-not-a-signature">Sigstore: The Part That Is Not a Signature</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#why-a-transparency-log-is-different-from-a-signature" data-toc-link="why-a-transparency-log-is-different-from-a-signature">Why a transparency log is different from a signature</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#and-the-part-where-sigstore-was-right-and-did-not-help" data-toc-link="and-the-part-where-sigstore-was-right-and-did-not-help">And the part where Sigstore was right and did not help</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#in-toto-the-envelope" data-toc-link="in-toto-the-envelope">in-toto: The Envelope</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#sbom-versus-attestation" data-toc-link="sbom-versus-attestation">SBOM Versus Attestation</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#a-decision-matrix" data-toc-link="a-decision-matrix">A Decision Matrix</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#tier-1--do-this-week-regardless-of-everything-else" data-toc-link="tier-1--do-this-week-regardless-of-everything-else">Tier 1 — Do this week, regardless of everything else</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#tier-2--do-this-month" data-toc-link="tier-2--do-this-month">Tier 2 — Do this month</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#tier-3--do-this-quarter" data-toc-link="tier-3--do-this-quarter">Tier 3 — Do this quarter</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#tier-4--continuous" data-toc-link="tier-4--continuous">Tier 4 — Continuous</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-uncomfortable-conclusion" data-toc-link="the-uncomfortable-conclusion">The Uncomfortable Conclusion</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div><div class="_panel_qdbud_82" data-panel="series"><div class="_seriesWrapper_1diyu_1"><div class="_series_1diyu_1"><div class="_seriesTitle_1diyu_9"><span class="_seriesIcon_1diyu_21" data-series-icon>🔗</span><span data-series-title>Software Supply Chain Security</span></div><ul class="_seriesContent_1diyu_26"><li class="_seriesItem_1diyu_32"><a href="/2026/11/the-wrapper-supply-chain-attack-2026/" class="_seriesLink_1diyu_36">The Wrapper: What a Supply Chain Attack Looks Like in 2026</a></li><li class="_seriesItem_1diyu_32"><a href="/2026/11/the-anatomy-of-a-supply-chain-attack/" class="_seriesLink_1diyu_36">The Anatomy of a Supply Chain Attack</a></li><li class="_seriesItem_1diyu_32"><a href="/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="_seriesLink_1diyu_36 _current_1diyu_48">The Defence Stack: SLSA, Sigstore, in-toto</a></li><li class="_seriesItem_1diyu_32"><a href="/2026/12/agents-are-the-new-supply-chain/" class="_seriesLink_1diyu_36">Agents Are the New Supply Chain</a></li></ul></div></div></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>In the previous post I walked six supply chain attack surfaces and found one thing in common: every single attack found a place where trust was <strong>assumed</strong> rather than verified. The obvious next question is the uncomfortable one — <em>verified by what?</em></p>
+<p>And the answer, in most organisations I have looked at, is a word that means three different things depending on who says it.</p>
+<p>“Provenance.”</p>
+<p>It might mean an SLSA Build Level 3 attestation. It might mean a Sigstore signature on a container image. It might mean an SBOM some scanner generated. It might mean “we run <code>npm audit signatures</code> and it did not complain.” These are four different claims, with four different guarantees, and none of them implies any of the others.</p>
+<p>This post is the teardown. Not a product list — a <strong>layer map</strong>, so you can tell which guarantee you actually have and which one you are hoping for.</p>
+<hr>
+<h2 id="three-layers-three-questions">Three Layers, Three Questions</h2>
+<p>The stack is easier to hold in your head if you sort it by the question each layer answers.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>The question it answers</th><th>What it is</th></tr></thead><tbody><tr><td><strong>in-toto</strong></td><td><em>What shape is a signed statement about an artifact?</em></td><td>The attestation <strong>framework</strong> — the envelope</td></tr><tr><td><strong>SLSA</strong></td><td><em>What must a build system guarantee before it may issue one?</em></td><td>A <strong>predicate type</strong> plus Build/Source tracks of requirements</td></tr><tr><td><strong>Sigstore</strong></td><td><em>Where does the signature live so anyone can check it?</em></td><td>Fulcio, Rekor, and the transparency log</td></tr></tbody></table>
+<p>Here is the correction that unlocks the rest, and it is the one most people get wrong:</p>
+<blockquote>
+<p><strong>SLSA provenance is an in-toto <em>predicate type</em>.</strong> Its URI is <code>https://slsa.dev/provenance/v1</code>. It is the <em>content</em> of the statement.</p>
+<p><strong>Sigstore is the <em>signing and transparency substrate</em>.</strong> It is how the statement gets a signature, and where the record of that signature is published.</p>
+</blockquote>
+<p>So when someone says “Sigstore verifies your package,” they have compressed three layers into one sentence and lost the distinction that matters. What Sigstore verifies is an <strong>attestation</strong>. The attestation makes a <strong>claim</strong>. The claim says the build was legitimate. Whether the code is safe is a different question, and the answer to it is not in the envelope.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧱</span>The one-sentence version</p><div class="admonition-content"><p><strong>in-toto</strong> is the envelope. <strong>SLSA</strong> is what you write inside it. <strong>Sigstore</strong> is who signs it and where the receipt is published.</p><p>An in-toto statement without SLSA is a signed claim about <em>something</em>. An SLSA provenance without Sigstore is a well-formed claim that nobody can check. A Sigstore signature without a SLSA predicate is a signature over an assertion you have to read to understand.</p></div></div>
+<p>The practical consequence: these are composable, and you can mix and match. SLSA provenance can be wrapped in a DSSE envelope signed by Sigstore in one pipeline and by a different key-management system in another. The predicate body does not change. That is the point of separating them.</p>
+<hr>
+<h2 id="slsa-build-l0-through-l3">SLSA Build L0 through L3</h2>
+<p>SLSA v1.2’s Build track has four levels, and the specification’s own summary table is the clearest thing I have found in this entire field:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Level</th><th>Summary</th><th>Focus</th></tr></thead><tbody><tr><td><strong>Build L0</strong></td><td>No requirements — the lack of SLSA</td><td><em>(none)</em></td></tr><tr><td><strong>Build L1</strong></td><td>Provenance exists</td><td>Mistakes, documentation</td></tr><tr><td><strong>Build L2</strong></td><td>Signed provenance, generated by a hosted build platform</td><td>Tampering <strong>after</strong> the build</td></tr><tr><td><strong>Build L3</strong></td><td>Hardened build platform</td><td>Tampering <strong>during</strong> the build</td></tr></tbody></table>
+<p>Read that “Focus” column slowly. It is doing more work than the requirements are.</p>
+<p><strong>L1</strong> is about <strong>mistakes</strong>. Provenance that says “this artifact was built from commit <code>abc123</code> by GitHub Actions” catches the human errors — the release built from the wrong branch, the tag pointing at an unexpected revision, the artifact nobody can reproduce. It is explicitly <em>“trivial to bypass or forge”</em> in the spec’s own words. That is not a criticism; it is a statement of scope. L1 is not trying to stop attackers.</p>
+<p><strong>L2</strong> is where the first real adversary appears. The build moves to a <strong>hosted platform</strong> that generates and signs the provenance itself, and consumers validate it. The spec’s summary is precise: <em>“Forging the provenance or evading verification requires an explicit ‘attack’, though this may be easy to perform. Deters unsophisticated adversaries or those who face legal or financial risk.”</em></p>
+<p>That last clause is the honest framing. L2 deters the person who would lose their job.</p>
+<p><strong>L3</strong> is where the build platform itself is hardened. Two specific controls:</p>
+<ul>
+<li><strong>Prevent runs from influencing one another</strong>, even within the same project — this is the cache-poisoning defence</li>
+<li><strong>Prevent secret material used to sign the provenance from being accessible to the user-defined build steps</strong> — this is the OIDC-extraction defence</li>
+</ul>
+<p>And the benefits list names the attacks directly: <em>“Prevents tampering during the build — by insider threats, compromised credentials, or other tenants”</em> and <em>“Greatly reduces the impact of compromised package upload credentials.”</em></p>
+<h3 id="the-point-that-connects-back-to-part-a">The point that connects back to Part A</h3>
+<p>L2 and L3 differ by <strong>when</strong> the tampering happens. L2 stops someone altering the artifact <em>after</em> it was built. L3 stops someone altering it <em>during</em> the build.</p>
+<p>Now look at the taxonomy from the previous post:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Case</th><th>When the tampering happened</th><th>Stopped by L2?</th><th>Stopped by L3?</th></tr></thead><tbody><tr><td>SolarWinds</td><td>During the build (compiler injector)</td><td><strong>No</strong></td><td>Yes, if the platform is hardened</td></tr><tr><td>xz-utils</td><td>During the build (release-tarball machinery)</td><td><strong>No</strong></td><td>Partially</td></tr><tr><td>3CX</td><td>During the build (compromised build server)</td><td><strong>No</strong></td><td>Yes</td></tr><tr><td>Shai-Hulud / TanStack</td><td>During the build (cache poisoning)</td><td><strong>No</strong></td><td>Yes, if cache-isolated</td></tr><tr><td>Codecov</td><td>In the uploader script, outside the build</td><td>No</td><td>No</td></tr><tr><td>Event-Stream</td><td>In the dependency, outside the build</td><td>No</td><td>No</td></tr></tbody></table>
+<p><strong>Build L2 does not defend against a single one of the build-system compromises in this post.</strong> It was never designed to. It defends the boundary between “built” and “shipped”, which is a real boundary, and it is not the boundary that broke.</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>The most common misreading of SLSA I have seen</p><div class="admonition-content"><p>“SLSA Level 3” is routinely described as <em>“the package is verified”</em>.</p><p>What Build L3 actually means is: <strong>the provenance attestation about this package is trustworthy.</strong> It says the package came from a trusted builder, built from a named source, in an isolated environment, with signing keys the build steps could not touch.</p><p>That is a genuinely strong guarantee. It is about <strong>the build</strong>, not about <strong>the code</strong>. A package can be built perfectly by a trusted isolated builder, in an isolated environment, with protected signing keys — and still be malware in the source.</p><p>The TanStack campaign did not defeat SLSA. It satisfied it. That is worse.</p></div></div>
+<hr>
+<h2 id="the-source-track-what-v12-added">The Source Track: What v1.2 Added</h2>
+<p>Until v1.2, SLSA had no Source track. v1.0 deliberately removed source concerns to focus on the build, and v1.2 put them back — because the build cannot be trusted if the source is not.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Level</th><th>Summary</th><th>Focus</th></tr></thead><tbody><tr><td><strong>Source L1</strong></td><td>Use a version control system</td><td>Generation of discrete Source Revisions</td></tr><tr><td><strong>Source L2</strong></td><td>Preserve change history and generate Source Provenance</td><td>Reliable history through enforced controls</td></tr><tr><td><strong>Source L3</strong></td><td>Enforce the organisation’s technical controls</td><td>Evidence that controls were applied</td></tr><tr><td><strong>Source L4</strong></td><td>Require code review</td><td>Resistance to unilateral changes</td></tr></tbody></table>
+<p><strong>Source L1</strong> is trivially low — most projects already have it. It exists so the track has an entry point and so a verifier can say “this repository has no source guarantees at all” rather than “unknown.”</p>
+<p><strong>Source L2</strong> is where it starts to matter. Branch history must be <strong>continuous, immutable, and retained</strong>, and the source control system issues <strong>Source Provenance Attestations</strong> for each revision — contemporaneous, tamper-resistant evidence of <em>when</em> changes were made, <em>who</em> made them, and <em>which technical controls were enforced</em>. The requirements include that the system must record all changes to named references, that force-push be prohibited, and that <strong>tags must be prevented from being moved</strong>.</p>
+<p>That last one is a supply chain control that nobody thinks about. A mutable tag is a mutable pointer into your release history. If an attacker can move <code>v1.2.3</code>, then <code>v1.2.3</code> becomes a supply chain attack surface — and every consumer who pinned to the tag is now consuming whatever it points at.</p>
+<p><strong>Source L3</strong> requires that the controls be enforced <em>continuously</em>, and this is the requirement I find most interesting in the whole specification:</p>
+<blockquote>
+<p><em>“Control continuity reflects an organisation’s ongoing commitment to a technical control… If there is a lapse in continuity for a specific control, the continuity of that control MUST be re-established from a new revision. Any revisions added to <code>main</code> while a control <code>t</code> is disabled will reset the continuity of <code>t</code>.”</em></p>
+</blockquote>
+<p>So if you disable your protected-branch rule for one afternoon to land an urgent fix, you have <strong>reset the continuity of that control for the entire branch</strong>. The evidence does not say “there was a gap.” It says “from this revision onward, the control holds” — and it starts over.</p>
+<p><strong>Source L4</strong> is two-party review: changes to protected branches must be agreed to by <strong>two or more trusted persons</strong>. The spec is careful about what counts, and there is one exception worth reading twice:</p>
+<blockquote>
+<p><em>“An organisation MAY choose to grant a Trusted Robot a perpetual exception to a policy (e.g. a bot may be able to merge a change that has not been reviewed by two parties). Examples: Import and migration bots… Dependabot.”</em></p>
+</blockquote>
+<p>That exception is a <strong>supply chain risk</strong>, stated politely in a specification. A bot that merges without review can merge anything. If the bot’s credentials are stolen — and they are, in the Shai-Hulud campaign, where the OIDC token is read straight out of runner memory — then the bot becomes an unauthenticated write channel that no human ever sees.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">👥</span>The honest summary of Source L4</p><div class="admonition-content"><p>Two-party review is a <strong>supply chain</strong> control, not a code quality control, and it is the only thing in this entire stack that would have caught the xz-utils attack.</p><p>Not the build. Not the signature. Not the scanner. <strong>A second person who has not seen the change before.</strong></p><p>That is expensive. It is also the reason the xz attacker spent two years building a reputation instead of pushing a malicious commit — because a two-year history of clean contributions is what makes a person <em>able</em> to merge, and a second reviewer is what would have made the malicious one visible.</p></div></div>
+<hr>
+<h2 id="sigstore-the-part-that-is-not-a-signature">Sigstore: The Part That Is Not a Signature</h2>
+<p>Sigstore is the piece most often skipped, and it is the piece that answers the question provenance alone cannot: <strong>how do I verify this without trusting whoever gave me the signature?</strong></p>
+<p>The architecture has three parts:</p>
+<p><strong>Fulcio</strong> is the certificate authority. It issues short-lived certificates to an identity, based on an OIDC token — your GitHub Actions OIDC token, your GitLab CI token, your cloud provider’s workload identity. No long-lived signing key exists anywhere.</p>
+<p><strong>Rekor</strong> is the transparency log. Every certificate issuance and every signature is recorded in an append-only public log. This is the part that matters, and it is the part that makes Sigstore more than a fancy signature.</p>
+<p><strong>The client</strong> (<code>cosign</code>) is what verifies.</p>
+<h3 id="why-a-transparency-log-is-different-from-a-signature">Why a transparency log is different from a signature</h3>
+<p>A signature proves <em>someone with this key signed this</em>. It does not prove <em>this is the only signature</em>, and it does not prove <em>the key existed at a particular time</em> except by trusting the certificate’s own timestamps.</p>
+<p>A transparency log gives you three things a signature does not:</p>
+<p><strong>Absence is detectable.</strong> You can ask Rekor “was an attestation ever issued for this artifact?” If the answer is no, then nobody claimed SLSA provenance for it. That is a query you can make — and it is a check you can automate.</p>
+<p><strong>Deletion is detectable.</strong> If a log entry is removed, the log’s own consistency check fails and anyone verifying can see it. The log is append-only and publicly mirrored.</p>
+<p><strong>Ordering is public.</strong> You can ask when a signature was issued relative to other events. Which is how you can tell that a package was published <em>before</em> the attestation was issued, which is a strong smell.</p>
+<h3 id="and-the-part-where-sigstore-was-right-and-did-not-help">And the part where Sigstore was right and did not help</h3>
+<p>In the TanStack campaign, Sigstore did its job perfectly. The attestations were valid. The signatures were valid. The Rekor entries were there. The builder identity was genuinely TanStack’s pipeline.</p>
+<p><strong>Sigstore proved the builder’s identity, and the builder really was TanStack’s pipeline.</strong> That was true. The malware came out of the pipeline, through the pipeline, signed by the pipeline, and logged in the transparency log as having come from the pipeline.</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">📋</span>What a transparency log cannot tell you</p><div class="admonition-content"><p>A transparency log tells you <strong>what was claimed, and that the claim was made</strong>.</p><p>It does not tell you the claim was <strong>true</strong>. It does not tell you the code was reviewed. It does not tell you the source was not itself compromised. It does not tell you the person who made the change was who they said they were.</p><p>Sigstore and SLSA together answer: <em>who built this, and can I check that claim independently of them?</em></p><p>They do not answer: <em>is this safe?</em></p><p>That question needs a different set of controls entirely — code review, testing, static analysis, behavioural analysis, and the boring one: <strong>knowing what you actually depend on.</strong></p></div></div>
+<p>That is why the industry needs both. Sigstore’s contribution is <em>independent verifiability</em>. SLSA’s contribution is <em>what the build guarantees</em>. Neither is a safety analysis, and no amount of provenance will ever be one.</p>
+<hr>
+<h2 id="in-toto-the-envelope">in-toto: The Envelope</h2>
+<p>The in-toto Attestation Framework defines the outer structure. It is small enough to state completely:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>_type: "https://in-toto.io/Statement/v1"</span></span>
+<span class="line"><span>subject: [{ uri, digest }]</span></span>
+<span class="line"><span>predicateType: "https://slsa.dev/provenance/v1"</span></span>
+<span class="line"><span>predicate: { ... }</span></span></code></pre>
+<p>Three things worth understanding:</p>
+<p><strong><code>subject</code> must carry a digest.</strong> Every subject must include a cryptographic digest, so a statement is about <strong>exact bytes</strong>, not a filename or a version string. This is why “verify by digest, not by tag” is the rule — a tag is a mutable pointer, a digest is not.</p>
+<p><strong><code>predicateType</code> is a URI.</strong> Whoever defines it publishes what the predicate means. This is the extension point, and it is where the ecosystem’s coverage comes from. The SLSA source spec names several existing predicate types:</p>
+<ul>
+<li><strong>Vuln Scan</strong> — the results of a vulnerability scan over a revision</li>
+<li><strong>Test Results</strong> — what tests ran against a revision</li>
+<li><strong>SPDX</strong> — a software bill of materials</li>
+<li><strong>SCAI</strong> — source quality tools that were run</li>
+<li><strong>Release</strong> — and notably, this one <em>“does not depend on SLSA Provenance, but they are better together”</em></li>
+</ul>
+<p><strong>The envelope is independent of the predicate.</strong> The same predicate body can be verified with different signing schemes. That is what lets SLSA provenance work with Sigstore in one pipeline and with something else in another.</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>The practical consequence, and the trap</p><div class="admonition-content"><p>Because <code>predicateType</code> is a URI, the ecosystem grows by adding predicates rather than by replacing frameworks. A single in-toto statement can carry SLSA provenance, a test result, and a vuln scan side by side, and a verifier can consume the ones it understands and ignore the rest.</p><p><strong>The trap:</strong> <code>npm audit signatures</code> checks attestations for <strong>installed versions</strong>, not the installed files. If a package has no attestation, the check passes for that package rather than failing. Absence of an attestation is not the same as a failed attestation, and tooling that blurs that distinction will give you false confidence.</p><p>That distinction is the same one as Part A’s “process integrity versus code integrity,” and it is the same one as SBOM-versus-attestation. It keeps showing up because it is genuinely hard.</p></div></div>
+<hr>
+<h2 id="sbom-versus-attestation">SBOM Versus Attestation</h2>
+<p>Your own 2024-11 post on attestation-centric DevSecOps made this argument, and it holds up better than it did then:</p>
+<blockquote>
+<p><em>“Traditional approaches often rely on Software Bills of Materials (SBOMs), but these are static snapshots that don’t capture the dynamic nature of modern software development.”</em></p>
+</blockquote>
+<p>The two are not competitors. They answer different questions:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>SBOM</th><th>Attestation</th></tr></thead><tbody><tr><td><strong>What is it</strong></td><td>A list of components</td><td>A signed statement about an event</td></tr><tr><td><strong>When</strong></td><td>Generated at a moment</td><td>Created contemporaneously with the thing</td></tr><tr><td><strong>Signed?</strong></td><td>Usually not</td><td>Yes, by default</td></tr><tr><td><strong>Answers</strong></td><td>“What is in this?”</td><td>“How was this made, by whom, from what?”</td></tr><tr><td><strong>Goes stale</strong></td><td>Immediately</td><td>Only if the underlying fact changes</td></tr><tr><td><strong>Detects removal</strong></td><td>No</td><td>Yes, via the transparency log</td></tr></tbody></table>
+<p>An SBOM tells you the dependency graph at the moment it was generated. It says nothing about whether any of those components were trustworthy, and it does not update itself when the lockfile changes.</p>
+<p>An attestation tells you a specific fact — this artifact was built from this revision by this builder — and the fact cannot be quietly rewritten, because the signature and the log entry are public.</p>
+<p>The correct relationship: <strong>an SBOM is a snapshot of the inventory. An attestation is evidence about the provenance of a specific artifact.</strong> You want both, and you want to know which one you are holding when someone says “we have supply chain visibility.”</p>
+<hr>
+<h2 id="a-decision-matrix">A Decision Matrix</h2>
+<p>You have limited time. You have not been breached. Here is what I would do, in order.</p>
+<h3 id="tier-1--do-this-week-regardless-of-everything-else">Tier 1 — Do this week, regardless of everything else</h3>
+<p><strong>1. Disable install scripts by default.</strong></p>
+<p>On npm v12 this is the default behaviour. On npm 11, set <code>--ignore-scripts</code> in CI and allowlist explicitly. Then run <code>npm approve-scripts --allow-scripts-pending</code> and commit the result.</p>
+<p>Rationale: this is the cheapest possible attack to stop, and the Shai-Hulud family is <em>entirely</em> built on install-time execution. The <code>preinstall</code> hook that downloads Bun and runs an obfuscated harvester does nothing if scripts do not run.</p>
+<p><strong>2. Commit a lockfile and verify it in CI.</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> ci</span><span style="color:#79B8FF"> --ignore-scripts</span></span></code></pre>
+<p><code>npm ci</code> installs from the lockfile and fails if it and <code>package.json</code> disagree. It does not re-resolve. It is a different command from <code>npm install</code> for a reason.</p>
+<p><strong>3. Pin GitHub Actions to commit SHAs, not tags.</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">uses</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683</span><span style="color:#6A737D">  # v4.5.2</span></span></code></pre>
+<p>A tag is a mutable pointer. A SHA is not.</p>
+<h3 id="tier-2--do-this-month">Tier 2 — Do this month</h3>
+<p><strong>4. Move publishing to trusted publishing (OIDC).</strong></p>
+<p>Long-lived npm publish tokens are the single most valuable credential in the ecosystem — they are what the worm harvests and what it uses to propagate. Trusted publishing removes them entirely: the pipeline authenticates with a short-lived OIDC token, and npm attaches provenance automatically.</p>
+<p>This is also the fix for the 2FA-bypass granular access tokens that npm is phasing out of direct publishing by January 2027.</p>
+<p><strong>5. Replace <code>pull_request_target</code> with <code>pull_request</code>.</strong></p>
+<p>If you genuinely need the base repository’s context, isolate the build cache between fork-originated and maintainer-originated workflows. The TanStack attack was a <code>pull_request_target</code> problem before it was a malware problem.</p>
+<p><strong>6. Enforce two-party review on protected branches.</strong></p>
+<p>Source L4. This is the control that would have caught xz.</p>
+<h3 id="tier-3--do-this-quarter">Tier 3 — Do this quarter</h3>
+<p><strong>7. Turn on provenance for your releases.</strong></p>
+<p>GitHub Actions has a workflow that achieves Build L3. If your builds run on a hosted platform, this may be a configuration change rather than a project.</p>
+<p><strong>8. Verify what you already consume.</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> audit</span><span style="color:#9ECBFF"> signatures</span></span></code></pre>
+<p>And then — this is the part people skip — <strong>check for the absence</strong> of attestations, not just for their failure. A dependency with no attestation is a dependency whose provenance nobody has ever asserted.</p>
+<p><strong>9. Generate SBOMs and keep them with the release.</strong></p>
+<p>Not as the control. As the <strong>inventory</strong>, so that when the next CVE lands you can answer “are we affected?” in minutes rather than starting a two-week archaeology project.</p>
+<h3 id="tier-4--continuous">Tier 4 — Continuous</h3>
+<p><strong>10. Review your agent configuration.</strong></p>
+<p>Covered in <a href="/2026/12/agents-are-the-new-supply-chain/">Part C</a>, because it is a newer surface and needs its own treatment.</p>
+<hr>
+<h2 id="the-uncomfortable-conclusion">The Uncomfortable Conclusion</h2>
+<p>Look at the order I put those in and notice where provenance ended up.</p>
+<p>Provenance — SLSA, Sigstore, the whole attestation stack — is <strong>Tier 3</strong>. It is genuinely important, it is genuinely well-engineered, and I think the industry has been wrong to treat it as the entry point.</p>
+<p>Because provenance answers <em>“who built this?”</em> — and if you are being attacked, the answer to <em>“who built this?”</em> is usually not the question keeping you up at night. An attacker who compromises your build pipeline gives you a perfectly attested malicious artifact. An attacker who publishes a typosquat gives you a perfectly legitimate artifact that nobody attested.</p>
+<p>Meanwhile:</p>
+<ul>
+<li><code>--ignore-scripts</code> is <strong>Tier 1</strong> and stops the entire Shai-Hulud family dead.</li>
+<li>A committed lockfile is <strong>Tier 1</strong> and stops dependency drift and most typosquats.</li>
+<li>Two-party review is <strong>Tier 2</strong> and stops xz.</li>
+<li>Pinning to SHAs is <strong>Tier 1</strong> and stops a whole class of CI compromise.</li>
+</ul>
+<p><strong>None of those are provenance.</strong> They are hygiene. They are also dramatically more effective per hour spent than a provenance rollout, and they work whether or not your build platform is capable of issuing attestations.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧭</span>The summary I would give a team with one afternoon</p><div class="admonition-content"><p><strong>Tier 1 first, always.</strong> <code>--ignore-scripts</code>, committed lockfile, actions pinned to SHAs. That is an afternoon’s work, it stops the majority of realistic attacks, and it requires no platform capability you do not already have.</p><p><strong>Then trusted publishing</strong>, because it deletes the credential the worm actually wants.</p><p><strong>Then provenance</strong>, because it is how you make the <em>rest</em> of your supply chain legible to your customers and auditors — not because it is your first line of defence.</p><p><strong>Then two-party review</strong>, which is expensive and worth it exactly when you are protecting something that other people depend on.</p></div></div>
+<p>Provenance is what makes a supply chain <strong>auditable</strong>. It is not what makes it <strong>safe</strong>. Those are different properties, they are bought with different tools, and conflating them is how organisations end up with a beautiful attestation pipeline and a working exploit.</p><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>Comments</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>Please accept the &quot;Functionality&quot; cookie category to view and post comments. <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>Update cookie preferences</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>Comments failed to load. You can try again or view the discussion directly on GitHub.</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>View on GitHub</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>Please enable JavaScript to view comments.</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Quick Links</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/about/" data-astro-cid-ubon47vl>About</a><a href="/tools/" data-astro-cid-ubon47vl>Tools</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/2026/12/the-defence-stack-slsa-sigstore-intoto/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Connect</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/terms-and-conditions/" data-astro-cid-ubon47vl>Terms</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/cookie-policy/" data-astro-cid-ubon47vl>Cookie Policy</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. All rights reserved.</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

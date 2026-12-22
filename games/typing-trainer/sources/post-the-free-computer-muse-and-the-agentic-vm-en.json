@@ -1,0 +1,1812 @@
+{
+  "sourceId": "post-the-free-computer-muse-and-the-agentic-vm-en",
+  "locale": "en",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-free-computer-muse-and-the-agentic-vm"
+  },
+  "sentences": [
+    {
+      "text": "↵On the 8th of September 2026, Meta released Muse: a personal AI agent that lives on your phone, keeps working after you close the app, and — this is the part that got buried under a week of launch coverage — **gives every user a dedicated Linux computer in the cloud.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "I watched the reaction threads roll in, and they went roughly like this:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "*\"I'll set up an investment portfolio on it.\"*↵*\"I'll run a trading bot.\"*↵*\"Can it run my inference server?\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "And then, from the people who had actually read the launch post, a quieter and much more important observation: *\"hold on, this is a real computer, isn't it?\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That was the thread I pulled on.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Because if it is a real computer — with a filesystem, a shell, a cron daemon, and a hundred gigabytes of persistent disk — then the interesting question is not *what can I prompt it to do*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The interesting question is **what is this machine, and what should I build on it?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The portfolio answers were the right instinct aimed at the wrong object.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "\"Where does my capital live?\" is a genuinely good question.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It's just that in 2026, for a lot of people, the answer turned out to be a free Ubuntu box that Meta pays for.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "This post is what I found, what I built on it, and what I'd tell you to do with one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Muse is Meta's personal agent — model family Muse Spark — available on iOS, Android, macOS, Windows, the web at muse.ai, and WhatsApp.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It launched free on 8 September 2026, passed half a million daily active users within about three weeks, and had crossed five million downloads by early October.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It talks to you, it browses the web, it runs on a schedule while you sleep, and it spawns subagents.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "But the sentence that mattered in the launch post was this one:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "*\"You and your Muse share your own dedicated computer in the cloud.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That is not a metaphor.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It is a **Cloud Hypervisor virtual machine**, one per user, and you can find out what is on it by asking.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta publishes no hardware specifications, so people did the only sensible thing: they asked their own agents to describe their own machines.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Several published teardowns agree closely:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "| | |↵|---|---|↵| **CPU** | 2 vCPUs, ~1.5GHz, on an AMD EPYC 9D25 — whether those are two cores or one core's two SMT threads is worth measuring yourself |↵| **RAM** | ~7.7GB, no swap |↵| **Home volume** | 100GB, LUKS2-encrypted btrfs, mounted at /home/hatch |↵| **Root** | 7.5GB writable overlay on top of a read-only base image |↵| **Disk** | ~644MB/s read, ~177MB/s write, SSD-backed |↵| **OS** | Ubuntu 24.04, Linux kernel 7.0 |↵| **GPU** | **None.** nvidia-smi is not even installed |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Read that table again, because the two most important rows are the last two and the first one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**There is no GPU.** Inference does not happen on your machine — it happens on separate Meta servers, behind a proxy, and which model answers is decided entirely server-side.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Your agent reaches out to think.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Your \"2 vCPUs\" might not be two cores.** This is the number every article about Muse quotes, and almost none of them explain what it means.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Whether you are getting two real cores or the two SMT siblings of a single core is measurable, and the answer changes how you size work on the box — I show you how to check in the next section.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Another reviewer ran a worker loop for over an hour and found no burst throttling and no CPU steal, so whatever you got, it is not being quietly rationed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The machine is small, but it is honestly small.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "This is the shape of the whole 2026 agent market, and it is worth stating plainly: **the GPU thinks, the CPU does.** The model is somewhere else.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The box you got is for *work*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That table is not a spec sheet.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It is a set of questions, and the machine answers them — if you ask it the right way.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta publishes no hardware specifications, and the box gets rebuilt underneath you every couple of hours, so a spec you read somewhere else may describe a VM that no longer exists.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "But the machine is yours, and /sys and /proc are readable from inside it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Here is how to check the claims above, with the output that actually comes back.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**First: what am I running on?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Read those three lines together, because they appear to contradict each other.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "systemd-detect-virt says **container**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The DMI table says **VM**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Both are right: you are a shell inside a systemd-nspawn container, which is itself running inside a Cloud Hypervisor virtual machine.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "And the kernel is a stock Ubuntu -generic build, not a custom one — because the container shares the VM's kernel rather than having its own.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Second: how much is actually mine?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Note the 126-Core in the CPU name.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That is the *host* part, not your allocation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You have two vCPUs carved out of it, and free -h shows 2.1GB actually in use — the rest is reported back to the host through virtio balloon free-page reporting, which is what makes a per-user VM that stays up affordable.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"Do not believe nproc on its own\"}↵ nproc says 2, and every article about Muse says \"2 vCPUs\", and most of them stop there.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "But two vCPUs are not necessarily two cores.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You can check whether you got real cores or SMT siblings of one core:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Run each once, then again with -multi 2 , and compare the 1024-byte column:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Two genuinely separate cores scale a benchmark close to **2×**, because they have their own execution units.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Two SMT threads on **one** physical core share them, and scaling lands noticeably lower — for a crypto benchmark typically somewhere around **1.4× to 1.6×**, because the two threads compete for the same ALUs and the same vector units.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "One teardown measured this on Muse and got 1.98× on AES-256 and 2× on SHA-512, which points at real cores rather than SMT siblings; other measurements of the same class of box have landed lower and were read as SMT.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Both readings cannot be right, and the honest conclusion is that **the published numbers do not settle it**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "What is not in dispute is the arithmetic that matters for sizing: if your two vCPUs are one core's worth of hardware, then two threads give you roughly one core's worth of work, and a job that looks like it fits will not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Benchmark it on your own box.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It takes ninety seconds.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Third: which disk is mine, and which ones evaporate?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "This is the most useful command on the box, and it is the one that explains the entire persistence model:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Four disks, four different jobs, and only the last one is yours.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "vdb is scratch.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "vdc is the integrity-checked tools image.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "vdd is the **Reliable Volume** — a 100GB btrfs volume, encrypted, holding /home/hatch , the Postgres data directory, and everything you have ever asked Muse to keep.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You can read the protection scheme straight off the kernel, without any tooling:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Three different schemes, and the names say exactly what each one means.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "CRYPT-PLAIN is the throwaway scratch layer, encrypted with a key nobody keeps.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "CRYPT-VERITY is the tools image, measured rather than secret — tamper-evident, not confidential.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "CRYPT-LUKS2 is **your home volume, encrypted at rest** with a real key.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "If you only run one command on this machine, run that loop.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It is the difference between \"my files are on someone else's server\" and \"my files are on a LUKS2 volume in a container that cannot see the key.\"",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Fourth: am I really root?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Am I really confined?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "id says root , and it is not lying and it is also not the truth.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The runtime cell maps cell-root to an unprivileged uid on the VM.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You are root inside a namespace that does not own the machine.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "NoNewPrivs: 1 and Seccomp: 2 mean the kernel is filtering what you may call.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The last command counts how many of CAP_SYS_PTRACE , CAP_NET_ADMIN , CAP_NET_RAW and CAP_SYS_MODULE are in your bounding set — and the answer is **0**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You cannot trace another process, you cannot reconfigure networking, you cannot send raw packets, and you cannot load a kernel module.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Run the same command on an ordinary Linux box and you get **4**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The gap between 4 and 0 is the entire containment story, and it takes one command to see.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You can even watch a specific syscall being refused:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That is io_uring_setup — blocked, because io_uring is a syscall family with a long history of kernel-local privilege escalation, and filtering it out of an agent's reach is cheap and sensible.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Fifth: where is the boundary, exactly?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Now look at what is **not** in that list.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "There is no proxy/ and no daemon/ .",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The inference socket and the daemon's own HTTP API are not mounted into your view.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The credential vault ( auth ), the egress proxy ( egress-tls ), the privilege-separated tool workers ( privsep ), and the safety classifiers are all *visible as sockets* — but they are the VM-side services, reached over Unix sockets with peer-credential checks, not part of the cell.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That ls is the clearest single picture of the architecture I have seen.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It is the boundary, rendered as a directory listing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Sixth: watch your own VM get replaced**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "This is the one worth running for an afternoon, because it lets you measure your *own* replacement cadence instead of trusting a stranger's median:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "When the boot_id changes, your VM instance was replaced and a fresh one was booted with your home disk reattached.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The teardown that first measured this logged every five minutes and counted **14 generations in under 25 hours**, median instance lifetime around 113 minutes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "If you also want to see the harness version change under you:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "hatch is Meta's internal name for the agent harness — Muse's codebase name is \"Hatch\", as Meta's own security write-up confirms.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The harness ships separately from the OS and is updated on its own channel, so it can change while the VM stays the same.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Treat it as a bonus signal; the boot_id is the durable one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"The one-liner version, if you would rather just ask\"}↵Every question above can be asked in plain language, and the agent answers it accurately because it reads the same /sys and /proc you do:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "*\"Describe this machine's CPU, RAM, disk layout and kernel.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Which filesystems are persistent and which are ephemeral?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Is there a GPU?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Am I root, and what am I actually permitted to do?\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "This is the thing about an agent that owns a shell: the spec sheet is not documentation you have to trust.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It is a question.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "So the table at the top of this section was never a spec sheet.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It was a set of questions you can ask any machine — including this one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "This is the part I found genuinely well thought-through, and it is worth understanding before you put anything real inside it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta's own security write-up describes two isolated security domains on one box, and the layer boundaries are sharper than most \"sandboxed agent\" claims I've read:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Three things fall out of that diagram, and they are the reason I trusted the box enough to build on it:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**The agent never sees a real credential.** hatch-authd mints *surrogate* tokens.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Code in the runtime cell only ever holds the surrogate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Sentinel swaps in the real secret at the network boundary, at the last possible moment.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You cannot leak a password by asking the agent to, because the agent does not have it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Sentinel is not the agent.** It is a separate service, outside the runtime cell, on the other side of a Unix socket with SO_PEERCRED peer ACLs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The agent *proposes*; Sentinel *decides*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "If the agent is prompt-injected into doing something stupid, it still cannot grant itself permission to do it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Taint tracking is kernel-level.** Meta uses eBPF programs on cgroups and LSM hooks to mark a process as *tainted* once it has read your data.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "A tainted process loses auto-approval and falls back to asking you.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Clean, well-understood reads still flow without interrupting you.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That last one is the part most agent products hand-wave.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta built the approval boundary *outside* the thing it is approving.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The right mental model\" icon=\"🔒\"}↵Not \"an LLM-powered agent with root.\" It is **two isolated security domains on one box**, where the domain that holds power (Sentinel, the credential vault, the safety classifiers) is deliberately placed outside the domain that processes untrusted data (the runtime cell, where the agent and your files live).",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The runtime cell is *expected* to be attacked by prompt injection.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Everything downstream of that assumption is designed accordingly.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Here is the operational fact that matters more than every spec above:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**The VM instance is replaced periodically.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Your home disk survives.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Nothing else does.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "One user logged the system boot_id every five minutes and counted **14 VM generations in under 25 hours**, with a median instance lifetime of about 113 minutes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Every replacement brings up a fresh VM, reattaches your encrypted home disk, and tears down the old one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "What you lose:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "| Survives | Disappears |↵|---|---|↵| Files, memory, workspace under ~ | Running background processes |↵| Postgres data and job history | Everything in /tmp and /var/tmp (both tmpfs) |↵| Tools installed **under** your home directory | Anything you installed with apt — recorded as *intent* and replayed, not kept |↵| Your Spaces, their app.db , their build outputs | The machine itself |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That last row on the left surprised me most: **your Spaces live on the same home volume**, so they survive a VM replacement exactly the way your files do.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"Design for the replacement, and it stops being a problem\"}↵A VM replacement is not a disaster — it is a routine procedure.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It becomes a routine procedure if you install every tool under ~ , pin the versions, and keep one idempotent bootstrap script that can rebuild the environment from scratch.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The community figured this out fast.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "There are bootstrap scripts, Nix setups with the store symlinked into ~ , home-manager configurations, and a project shipping eight persistent PTY sessions over a Unix socket with SO_PEERCRED .",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The pattern is always the same: **home is the only durable place.**↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta added **Spaces** on 6 November 2026, and this is where the product stops being \"a chatbot with a sandbox\" and becomes something I actually want to use every day.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "A Space is a small web application that you describe in plain language and Meta builds for you.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You describe a holiday gift tracker; you get a holiday gift tracker.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It lives in your Muse sidebar, it persists, and — this is the part I did not expect — **it runs on your VM and opens in a browser.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Which means the interesting question stops being \"what should I ask Muse?\" and becomes **\"what should I build on this machine?\"**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "There are two ways in, and one of them is much better than the other.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You ask for a Space in plain language.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta builds it, serves it from your VM, and hands you a URL that works in the Muse app and in a browser on your desktop and your phone.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "There are two flavours, and the difference matters:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "** web_static ** — a page built once at build time.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Browser JavaScript runs, but nothing you type is saved.↵** web_fullstack ** — server actions, a per-app SQLite database ( app.db ), saved state, and live data.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "For a fullstack Space, Meta's builder reports a stack that is, frankly, boring in the best way: TypeScript 5.6, React 19, TanStack Query, Tailwind 4, Zod, Drizzle, SQLite, Bun 1.3 — all on top of @hatch/space-sdk , Meta's own toolkit for Space development.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The request path is exactly what you would guess:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "And here is the detail that made me sit back: **a fullstack Space can call an LLM with no API key and no endpoint configuration.** The SDK provides inference.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You write \"use the model to grade these answers against this rubric\" and it works, because the model is already there, behind the same proxy that powers the agent.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "One person who built a vocabulary trainer in Muse noted this with some astonishment, and they were right to.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "We have spent two years making every AI feature start with \"here is your API key, here is your endpoint, here is your billing.\" Muse just gives you inference inside the app you asked it to make.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "There is also a subtlety around *where* these apps run that only shows up when you actually deploy one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "A Space is served through the Muse edge, and the delivery mechanism **varies by client**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "One detailed write-up of hosting a Flutter app as a Space found the app had to survive three different paths: a blob: URL in desktop Chrome, plain https in the Android app, and a hatch-spaces:// custom scheme in the macOS and iOS apps — each with its own base-URI quirks, its own sandbox restrictions, and its own failure modes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "It took 36 revisions to satisfy all three.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That is worth internalising: **\"it works in my browser\" is not a guarantee that it works in the Muse app.** A Space is a web app with an unusual amount of variance in how it gets delivered.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Build accordingly, and check all three surfaces before you call it done.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Here is where I did something that sounds like a punchline and is not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**I installed OpenCode on the Muse VM.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Not to use it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "To *read* it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Two reasons, and the second one is the whole reason this post exists.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**First: token arbitrage.** Meta's free Muse tier is capped at roughly **100 million tokens per week** — that number is from Zuckerberg's launch post on Threads, not from Meta's own Help Center, which only says \"a usage limit.\" And Meta is refreshingly honest about what a Muse token is: *\"a dollar figure appears in the app only to simplify pricing for variable Muse token usage, because different requests, models, tools, context lengths, and outputs may consume different amounts of usage.\"* It is a meter with no published scale.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "What burns it?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Building things.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "One user's afternoon — several games, a music track, animations, and a website — cost about 6% of the weekly allowance.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "A 15-second video burned roughly 11 million tokens, which is about 2% of a paid plan's week, or 2–3% of the free tier's.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Ten videos and your free month is gone.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "So every Space you ask Muse to build is a slice of that meter.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "And that is a fine way to spend it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "But if I already have a coding agent sitting on the same machine with the same files, **why would I spend Meta's tokens telling it to write code I could write myself?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Second: it is the only way to actually see how Muse works.** This is the part I did not anticipate and now consider the most valuable.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Muse's builder is a black box.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You describe what you want, and a while later there is a finished app and a version number.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The Space's source lives on disk in your VM, but Muse gives you no view of it — you get the app, the explanation, and the revision count.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That is the design of a consumer product, and it is the right design for a consumer product.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "But the *runtime* is on disk, and it is yours:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "~/workspace/ts-spaces/<slug>/ — the Space's source↵space.json — the manifest ( runtime: typescript , platformVersion , package: hatch-space-cvm-v1 )↵server/dist/actions.js — the compiled server actions↵app.db — the app's SQLite database, outside the build output, retained across restarts and updates↵@hatch/space-sdk , resolved from file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Put an agent with a shell on that box and you can read the generated App.tsx , learn the defineAction contracts, understand how ctx.db is injected, and then **write the next Space by hand**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You have turned a black box into a documented platform by giving yourself a terminal.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That is what OpenCode was for.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Not as a rival agent installed inside a rival's sandbox — as an **X-ray for the platform**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Muse's VM has no public IP and accepts no inbound connections.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "So for SSH and for the OpenCode web UI, I put a **Cloudflare named tunnel** in front of it, with **Cloudflare Access** in front of that.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "OpenCode's own password stays on as the second factor, and I did not need to weaken it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "That is worth about three sentences, and here is why: **it is the advanced path, not the everyday one.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You do not need a tunnel to use a Space.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The Space is already web-based and already opens on your phone.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "You do not need a tunnel to run one line of command — the agent's terminal does that natively, and if you want a shell, the Space I called *VM Terminal* gives you one in the browser.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The tunnel exists for the case where you want a real SSH session and a real browser UI on the OpenCode server itself ( opencode serve hosts the HTTP API and the web UI on one port, so a browser can drive the agent directly).",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "And Cloudflare is just one answer.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "There are many zero-trust options — Tailscale is the other obvious one, and if you go that way you want the *full* tailscaled with SSH support rather than the minimal client Muse ships, because the minimal one cannot accept inbound connections.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "The community has a muse-console that gives you a web console over a rathole tunnel, a muse-vm-hacks that adds Nix and Tailscale to the mix, and a muse-vm-shell that runs eight persistent PTY sessions with a real PTY ( openpty , setsid , TIOCSCTTY ) over a Unix socket.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"The rule I now follow\"}↵**Do not turn on the tunnel to run one command.** The tunnel is for the times you want a persistent session you can walk back into.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Everything else — checking a log, running a script, looking at a file — goes through the Space, which is already in your browser and already on your phone.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "The Free Computer: What I Built on Meta's Muse VM",
+        "url": "/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    }
+  ],
+  "hasMore": true,
+  "totalCount": 323
+}

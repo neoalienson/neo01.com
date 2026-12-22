@@ -1348,7 +1348,7 @@
       }
     },
     {
-      "text": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+      "text": "https://pages.nist.gov/800-63-3/sp800-63b.html↵",
       "sourceRef": {
         "type": "post",
         "id": "auth-school-nfc-analogy-authn-mfa-authz-oauth-oidc",

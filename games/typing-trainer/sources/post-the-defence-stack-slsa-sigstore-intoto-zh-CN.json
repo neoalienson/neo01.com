@@ -1,0 +1,1812 @@
+{
+  "sourceId": "post-the-defence-stack-slsa-sigstore-intoto-zh-CN",
+  "locale": "zh-CN",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-defence-stack-slsa-sigstore-intoto"
+  },
+  "sentences": [
+    {
+      "text": "↵在上一篇里我走过了六个供应链攻击面，并找到了一个共同点：每一种攻击都找到了一个信任被**假定**而非被验证的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "那么下一个问题就是那个不舒服的问题——*由什么来验证？*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "而在我看过的多数组织里，答案是一个词，取决于谁在说它，它的含义就不同。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "\"来源证明。\"",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它可能指一份 SLSA Build Level 3 的证明。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "可能指镜像上的一个 Sigstore 签名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "可能指某个扫描器生成的一份 SBOM。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "也可能只是\"我们跑了 npm audit signatures ，它没抱怨\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这是四种不同的断言，四种不同的保证，而且其中没有任何一种蕴含其他几种。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这篇文章是那次拆解。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "不是一份产品清单——而是一张**层级图**，好让你能分辨自己真正拥有的是哪一种保证，以及你只是希望拥有哪一种。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "如果按每层回答的问题来分类，这个栈会容易记得多。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| 层 | 它回答的问题 | 它是什么 |↵|---|---|---|↵| **in-toto** | *关于一个工件的签名声明，长什么形状？* | 证明**框架**——那个信封 |↵| **SLSA** | *一个构建系统必须保证什么，才可以签发这样一份证明？* | 一个**谓词类型**，加上 Build/Source 两个轨道的要求 |↵| **Sigstore** | *签名存放在哪里，好让任何人都能核查？* | Fulcio、Rekor，以及透明日志 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这里有一个纠正，它解锁了后面所有内容，也是多数人会搞错的那一个：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**SLSA 来源证明是一个 in-toto *谓词类型*。**它的 URI 是 https://slsa.dev/provenance/v1 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它是声明的*内容*。↵**Sigstore 是*签名与透明的底层设施*。**它决定这份声明如何获得签名，以及那份签名的收据发布在哪里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "所以当有人说\"Sigstore 验证了你的包\"，他们把三层压进了一个句子里，并且丢掉了那个真正重要的区分。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Sigstore 验证的是一份**证明**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "证明做出一个**断言**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "断言说构建是合法的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "代码是否安全是另一个问题，而它的答案不在那个信封里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"一句话版本\" icon=\"🧱\"}↵**in-toto** 是信封。**SLSA** 是你写在里面的内容。**Sigstore** 是谁签的名，以及收据发布在哪里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一份没有 SLSA 的 in-toto 声明，是关于*某样东西*的一份签过名的断言。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一份没有 Sigstore 的 SLSA 来源证明，是一份格式良好但没人能核查的断言。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一份没有 SLSA 谓词的 Sigstore 签名，是一个你必须读一遍才能理解的断言上的签名。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "实际后果是：这些是可组合的，你可以混搭。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "SLSA 来源证明可以在一条流水线里用 DSSE 信封加 Sigstore 签名，在另一条里换一套密钥管理方案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "谓词本身不变。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这正是把它们分开的意义。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "SLSA v1.2 的 Build 轨道有四个等级，而规范自己的摘要表是我在这个领域里找到的最清晰的东西：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| 等级 | 摘要 | 焦点 |↵|---|---|---|↵| **Build L0** | 无要求——即 SLSA 的缺席 | *（无）* |↵| **Build L1** | 来源证明存在 | 失误、文档 |↵| **Build L2** | 已签名的来源证明，由托管构建平台生成 | 构建**之后**的篡改 |↵| **Build L3** | 加固过的构建平台 | 构建**期间**的篡改 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "慢慢读那一列\"焦点\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它承载的内容比要求本身还多。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**L1** 是关于**失误**的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一份说\"这个工件由 GitHub Actions 从提交 abc123 构建而来\"的来源证明，能抓住人为错误——从错误的分支发布的 release、指向意外修订的 tag、没人能复现的工件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "规范自己的措辞是它*\"轻易就能被绕过或伪造\"*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这不是批评，那是在陈述范围。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L1 不是为了挡攻击者。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**L2** 是第一个真正的对手出现的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "构建迁移到一个**托管平台**，由它生成并签名来源证明，消费者负责验证。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "规范的摘要很精确：*\"要伪造来源证明或规避验证，需要一次明确的'攻击'，尽管这攻击可能很容易做到。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它能挡下不复杂的对手，或那些面临法律或财务风险的人。\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "最后那个从句是诚实的框架。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L2 挡的是那种\"被发现就会丢工作\"的人。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**L3** 是构建平台本身被加固。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "两条具体控制：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**阻止运行之间互相影响**，即便在同一个项目内部——这是缓存投毒的防御↵**阻止用于签名来源证明的密钥材料被用户定义的构建步骤访问到**——这是 OIDC 提取的防御",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "而收益列表直接点名了那些攻击：*\"阻止构建期间的篡改——无论是内部人员、被攻陷的凭据，还是其他租户\"*，以及*\"通过要求攻击者对构建过程发起一次困难利用，大大降低了被攻陷的包上传凭据的影响\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L2 和 L3 的差别在于**篡改发生的时间**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L2 阻止有人在构建**之后**改动工件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "L3 阻止有人在构建**期间**改动它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "现在对照上一篇的分类学：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| 案例 | 篡改何时发生 | L2 挡得住吗？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| L3 挡得住吗？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "|↵|---|---|---|---|↵| SolarWinds | 构建期间（编译器注入器） | **不能** | 可以，如果平台已加固 |↵| xz-utils | 构建期间（发布 tarball 机制） | **不能** | 部分 |↵| 3CX | 构建期间（被攻陷的构建服务器） | **不能** | 可以 |↵| Shai-Hulud / TanStack | 构建期间（缓存投毒） | **不能** | 可以，如果做了缓存隔离 |↵| Codecov | 在上传脚本里，构建之外 | 不能 | 不能 |↵| Event-Stream | 在依赖里，构建之外 | 不能 | 不能 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Build L2 挡不住这篇文章里任何一个构建系统类的失陷。**它从来就不是为此而设计的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它防的是\"已构建\"与\"已发布\"之间那道边界，而那确实是一道边界，只是不是被攻破的那一道。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"我对 SLSA 最常见的误读\"}↵\"SLSA Level 3\"经常被描述成*\"这个包已被验证\"*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Build L3 实际的意思是：**关于这个包的来源证明证明是可信的。**它说的是这个包来自一个可信的构建者、由一个点名的源码构建、在一个隔离的环境里产出，且签名密钥没有被构建步骤碰到。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这是一个非常强的保证。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它是关于**构建**的，不是关于**代码**的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一个包可以由一个完全可信的隔离构建者完美地构建出来，构建在隔离环境里，签名密钥受到保护——而源码里依然是恶意软件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "TanStack 那次战役没有击穿 SLSA。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它**满足**了 SLSA。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "那更糟。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "在 v1.2 之前，SLSA 没有 Source 轨道。v1.0 有意移除了源码方面的关注点以聚焦构建，而 v1.2 把它加了回来——因为如果源码不可信，构建就不可能可信。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| 等级 | 摘要 | 焦点 |↵|---|---|---|↵| **Source L1** | 使用版本控制系统 | 生成离散的源码修订 |↵| **Source L2** | 保留变更历史并生成源码来源证明 | 通过强制控制和证据实现可靠历史 |↵| **Source L3** | 强制执行组织的技术控制 | 消费者能知道保证了哪些技术控制 |↵| **Source L4** | 要求代码评审 | 抵抗单方面变更 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Source L1** 低得几乎 trivial——大多数项目已经有了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它存在的意义是给这条轨道一个入口，好让验证方能说\"这个仓库完全没有源码保证\"，而不是\"未知\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Source L2** 是开始有意义的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "分支历史必须**连续、不可变、被保留**，而源码控制系统要为每一个修订签发**源码来源证明**——关于*何时*变更、*谁*做的、*哪些技术控制被强制执行*的同期不可篡改证据。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "要求包括：系统必须记录对具名引用的所有变更、必须禁止 force-push、并且**必须防止 tag 被移动**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "最后一条是几乎没人想到的供应链控制。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一个可变的 tag 是通往你发布历史的一个可变指针。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "如果攻击者能移动 v1.2.3 ，那么 v1.2.3 就成了一个供应链攻击面——而每一个钉在那个 tag 上的消费者，现在消费的就是它指向的任何东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Source L3** 要求这些控制被**连续**地执行，而这是整份规范里我最感兴趣的一条要求：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "*\"控制的连续性反映的是一个组织对某项技术控制的持续承诺……如果某项特定控制的连续性出现中断，该控制的连续性必须从一个新的修订重新确立。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "在控制 t 被停用的期间加入 main 的任何修订，都会重置 t 的连续性。\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "所以如果你为了赶一个紧急修复而在一个下午关掉了你的受保护分支规则，你就**重置了整条分支上该项控制的连续性**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "证据不会说\"中间有个缺口\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它说\"从这个修订起，控制成立\"——而且从头开始。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Source L4** 是双人评审：受保护分支的变更必须由**两位或以上受信任的人**达成一致。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "规范对什么算数很谨慎，而且有一条例外值得读两遍：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "*\"组织可以自行选择授予某个受信任的机器人一项永久性的策略例外（例如，一个机器人可以合并没有经过两人评审的变更）。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "示例：导入与迁移机器人……Dependabot。\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "那条例外是一个**供应链风险**，在规范里被客客气气地写出来了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一个无需评审即可合并的机器人，可以合并任何东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "如果那个机器人的凭据被偷走——而在 Shai-Hulud 战役里它们确实被偷走了，OIDC token 是直接从 runner 内存里读出来的——那么这个机器人就成了一条没有任何人类曾经看见过的、未经认证的写入通道。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"Source L4 的诚实总结\" icon=\"👥\"}↵双人评审是一个**供应链**控制，不是代码质量控制，而且它是整个栈里唯一能抓住 xz-utils 那次攻击的东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "不是构建。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "不是签名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "不是扫描器。**是一个在看到变更之前还没看过它的第二个人。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这很贵。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这也是为什么 xz 那个攻击者花了两年建立名声而不是推一个恶意提交——因为一段两年干净提交的历史，正是让一个人*能够*合并的原因，而第二个评审者正是会让那一个恶意提交变得可见的原因。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Sigstore 是最常被跳过的一块，而它恰恰回答了来源证明本身回答不了的问题：**没有信任给我签名的那个人，我怎么核查？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "架构由三部分组成：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Fulcio** 是证书机构。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它基于一个 OIDC token——你的 GitHub Actions OIDC token、你的 GitLab CI token、你的云厂商的工作负载身份——向一个身份签发短期证书。**任何地方都不存在长期存活的签名密钥。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Rekor** 是透明日志。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "每一张证书的签发、每一次签名，都记录在一个只追加的公开日志里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这是真正重要的部分，也是让 Sigstore 不止于\"一个花哨的签名\"的原因。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**客户端**（ cosign ）负责验证。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "签名证明*某个持有这把密钥的人签了这个*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它不证明*这是唯一的签名*，也不证明*这把密钥在某个时刻存在*——除了信任证书自己的时间戳。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "透明日志给你三样签名给不了的东西：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**缺席是可检测的。**你可以问 Rekor\"这个工件是否曾经有过任何来源证明？\"如果答案是没有，那么没人声称过它的 SLSA 来源证明。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这是一个**你可以发起的查询**——而且是一个你可以自动化的检查。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**删除是可检测的。**如果某个日志条目被移除，日志自身的一致性校验就会失败，任何核查的人都能看到。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "日志是只追加的，而且被公开镜像。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**顺序是公开的。**你可以问一个签名相对于其他事件是什么时候签发的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这正是你能判断一个包是在证明签发**之前**发布的办法，而那是个很强的气味。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "在 TanStack 战役里，Sigstore 完美地做了它的工作。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "那些证明有效。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "那些签名有效。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Rekor 条目在那里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "构建者身份确确实实是 TanStack 的流水线。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Sigstore 证明了构建者的身份，而构建者确确实实是 TanStack 的流水线。**那是真的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "恶意软件是从流水线里出来的，经过流水线，由流水线签的名，并在透明日志里被记录为出自那条流水线。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"透明日志告诉不了你的事\" icon=\"📋\"}↵透明日志告诉你**宣称了什么，以及这个宣称确实被作出过**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它不告诉你那个宣称是**真的**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它不告诉你代码被审阅过。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它不告诉你源码本身没有被攻陷。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它不告诉你做出变更的那个人就是他自称的那个人。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Sigstore 和 SLSA 合在一起回答的是：*这东西是谁构建的，以及我能否独立于他们来核查这个说法？*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它们不回答：*这东西安全吗？*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "那个问题需要一整套不同的控制——代码评审、测试、静态分析、行为分析，以及那个最朴素的一个：**知道你真正依赖的是什么。**↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这就是为什么行业两者都需要。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Sigstore 的贡献是*独立可验证性*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "SLSA 的贡献是*构建保证了什么*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "两者都不是安全分析，再多的来源证明也永远不会是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "in-toto 证明框架定义了外层结构。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它小到可以完整陈述：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "有三件事值得理解：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "** subject 必须带摘要。**每个 subject 都必须包含一个加密摘要，所以一份声明是关于**确切的字节**，而不是一个文件名或版本字符串。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这就是为什么规则是\"按摘要验证，不按 tag\"——tag 是可变指针，摘要不是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "** predicateType 是一个 URI。**谁定义它，谁就发布它的含义。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这就是扩展点，也是生态覆盖面的来源。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "SLSA 的 source 规范点名了几种现有的谓词类型：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**Vuln Scan**——对某个修订跑漏洞扫描的结果↵**Test Results**——对某个修订跑了哪些测试↵**SPDX**——某个修订的软件物料清单↵**SCAI**——跑过的源码质量工具↵**Release**——而且值得注意的是，它*\"并不依赖 SLSA 来源证明，但两者结合更好\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**信封独立于谓词。**同一个谓词主体可以用不同的签名方案来验证。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这就是 SLSA 来源证明在一条流水线里用 Sigstore、在另一条里用别的东西都能工作的原因。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"实际后果，以及陷阱\"}↵因为 predicateType 是一个 URI，生态通过**增加谓词**来增长，而不是通过替换框架。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一份 in-toto 声明可以并列携带 SLSA 来源证明、一份测试结果和一份漏洞扫描，而核查方可以消费它理解的那几份、忽略其余的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**陷阱：** npm audit signatures 检查的是**已安装版本**的证明，不是已安装的文件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "如果一个包没有证明，这个检查对该包是**通过**而不是失败。\"没有证明\"和\"证明验证失败\"不是一回事，而模糊了这条差异的工具会给你虚假的信心。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这条差异和上一篇的\"流程完整性 vs 代码完整性\"是同一条，也和\"SBOM vs 证明\"是同一条。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它反复出现，是因为它确实很难。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "你自己 2024-11 那篇关于以认证为中心的 DevSecOps 的文章提出了这个论点，而且它比当时更站得住：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "*\"传统做法往往依赖软件物料清单（SBOM），但这些是静态快照，无法捕捉现代软件开发动态变化的本质。\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "两者不是竞争关系。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它们回答不同的问题：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "| | SBOM | 证明 |↵|---|---|---|↵| **是什么** | 一份组件清单 | 关于某个事件的签名声明 |↵| **何时** | 在某个时刻生成 | 与被证明的东西同期产生 |↵| **签过名吗** | 通常没有 | 默认有 |↵| **回答** | \"这里面有什么？\" | \"这是怎么做的、谁做的、从什么做的？\" |↵| **会过时吗** | 立刻 | 只有底层事实改变时才过时 |↵| **能检测删除吗** | 不能 | 能，靠透明日志 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一份 SBOM 告诉你生成那一刻的依赖图。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它不告诉你其中任何一个组件是否可信，而且当 lockfile 变化时它不会自我更新。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "一份证明告诉你一个具体事实——这个工件由这个修订、这个构建者构建——而这个事实无法被悄悄改写，因为签名和日志条目是公开的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "正确的关系是：**SBOM 是清单的快照。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "证明是关于某个特定工件的来源的证据。**两个你都要，而且要知道当有人说\"我们有供应链可见性\"时他手里拿的是哪一个。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "你时间有限。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "你还没被攻破。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "以下是我会做的顺序。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "默认禁用安装脚本。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "在 npm v12 上这是默认行为。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "在 npm 11 上，在 CI 里设 --ignore-scripts 并显式允许。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "然后跑 npm approve-scripts --allow-scripts-pending 并提交结果。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "理由：这是能以最低成本挡下的攻击，而 Shai-Hulud 家族**完全**建立在安装期执行之上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "那个下载 Bun 并运行混淆载荷的 preinstall hook，如果脚本不运行就什么都不是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "提交 lockfile 并在 CI 里校验它。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "npm ci 从 lockfile 安装，如果它和 package.json 不一致就失败。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它不重新解析。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "它和 npm install 是不同的命令，这是有原因的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "把 GitHub Actions 钉到 commit SHA，而不是 tag。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "tag 是可变指针，SHA 不是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "把发布迁移到可信发布（OIDC）。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "长期存活的 npm 发布 token 是整个生态里最有价值的凭据——它们正是蠕虫收割的东西，也是它用来传播的东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "可信发布把它们彻底移除：流水线用短生命周期的 OIDC token 认证，npm 自动附上来源证明。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这也是 npm 在 2027 年 1 月前后让能绕过 2FA 的细粒度访问令牌退出直接发布的原因。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**5.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "用 pull_request 替换 pull_request_target 。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "如果你确实需要基础仓库的上下文，就在 fork 发起的流程与维护者发起的流程之间隔离构建缓存。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "TanStack 那次攻击首先是一个 pull_request_target 问题，其次才是恶意软件问题。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**6.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "对受保护分支强制双人评审。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "Source L4。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "这是能抓住 xz 的那条控制。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**7.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "为你的发布开启来源证明。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "GitHub Actions 有一个能达到 Build L3 的工作流。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "如果你的构建跑在托管平台上，这可能只是一次配置变更，而不是一个项目。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    },
+    {
+      "text": "**8.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-defence-stack-slsa-sigstore-intoto",
+        "title": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+        "url": "/zh-CN/blog/the-defence-stack-slsa-sigstore-intoto/"
+      }
+    }
+  ],
+  "hasMore": true,
+  "totalCount": 228
+}

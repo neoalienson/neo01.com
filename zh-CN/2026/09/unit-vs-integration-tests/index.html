@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>单元测试 vs 集成测试：边界就是整场争论 - Decoding Digital Anomalies</title><meta name="description" content="每个团队都在争论单元测试与集成测试，而几乎每场争论暗地里都在争别的东西：什么才算一个「单元」、mock 被允许掩盖什么、一个绿灯 build 应该买到多少信心——以及说话的是哪个职业，因为测试人员的集成测试（SIT、黑箱、在测试周期里）不是工程师的集成测试（代码层级、在 CI 里）。本文从两张椅子上定义这两个名词，摆出真正决定选择的比较表，走过金字塔、奖杯与蜂巢，点名两边的失败模式，最后以决策规则作结。"><meta property="og:title" content="单元测试 vs 集成测试：边界就是整场争论 - Decoding Digital Anomalies"><meta property="og:description" content="每个团队都在争论单元测试与集成测试，而几乎每场争论暗地里都在争别的东西：什么才算一个「单元」、mock 被允许掩盖什么、一个绿灯 build 应该买到多少信心——以及说话的是哪个职业，因为测试人员的集成测试（SIT、黑箱、在测试周期里）不是工程师的集成测试（代码层级、在 CI 里）。本文从两张椅子上定义这两个名词，摆出真正决定选择的比较表，走过金字塔、奖杯与蜂巢，点名两边的失败模式，最后以决策规则作结。"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-05T00:00:00.000Z"><meta property="article:modified_time" content="2026-09-05T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/zh-CN/2026/09/unit-vs-integration-tests/"><meta property="og:image" content="https://neo01.com/og/posts/2026/09/unit-vs-integration-tests.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="单元测试 vs 集成测试：边界就是整场争论 - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_TW"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"单元测试 vs 集成测试：边界就是整场争论","name":"单元测试 vs 集成测试：边界就是整场争论","url":"https://neo01.com/zh-CN/2026/09/unit-vs-integration-tests/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/zh-CN/2026/09/unit-vs-integration-tests/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"每个团队都在争论单元测试与集成测试，而几乎每场争论暗地里都在争别的东西：什么才算一个「单元」、mock 被允许掩盖什么、一个绿灯 build 应该买到多少信心——以及说话的是哪个职业，因为测试人员的集成测试（SIT、黑箱、在测试周期里）不是工程师的集成测试（代码层级、在 CI 里）。本文从两张椅子上定义这两个名词，摆出真正决定选择的比较表，走过金字塔、奖杯与蜂巢，点名两边的失败模式，最后以决策规则作结。","datePublished":"2026-09-05T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/09/unit-vs-integration-tests.jpg"],"keywords":["Testing","Unit Tests","Integration Tests"],"articleSection":["Development"],"inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/zh-CN/"},{"@type":"ListItem","position":3,"name":"Development","item":"https://neo01.com/zh-CN/categories/development/"},{"@type":"ListItem","position":4,"name":"单元测试 vs 集成测试：边界就是整场争论","item":"https://neo01.com/zh-CN/2026/09/unit-vs-integration-tests"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/09/unit-vs-integration-tests/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/09/unit-vs-integration-tests/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/09/unit-vs-integration-tests/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/09/unit-vs-integration-tests/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/09/unit-vs-integration-tests/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="单元测试 vs 集成测试：边界就是整场争论 - Decoding Digital Anomalies"><meta name="twitter:description" content="每个团队都在争论单元测试与集成测试，而几乎每场争论暗地里都在争别的东西：什么才算一个「单元」、mock 被允许掩盖什么、一个绿灯 build 应该买到多少信心——以及说话的是哪个职业，因为测试人员的集成测试（SIT、黑箱、在测试周期里）不是工程师的集成测试（代码层级、在 CI 里）。本文从两张椅子上定义这两个名词，摆出真正决定选择的比较表，走过金字塔、奖杯与蜂巢，点名两边的失败模式，最后以决策规则作结。"><meta name="twitter:image" content="https://neo01.com/og/posts/2026/09/unit-vs-integration-tests.jpg"><meta name="twitter:image:alt" content="单元测试 vs 集成测试：边界就是整场争论 - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>解码数字异常</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/" class="header-nav-link active" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>工具</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>关于</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="搜索" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/09/unit-vs-integration-tests/" class="lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/09/unit-vs-integration-tests/" class="lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="分类" data-astro-cid-r2kgrbk2><a href="/zh-CN/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-CN/categories/architecture/" class="header-category-link" title="架构" data-astro-cid-r2kgrbk2>架构</a><a href="/zh-CN/categories/cybersecurity/" class="header-category-link" title="网络安全" data-astro-cid-r2kgrbk2>网络安全</a><a href="/zh-CN/categories/development/" class="header-category-link" title="开发" data-astro-cid-r2kgrbk2>开发</a><a href="/zh-CN/categories/misc/" class="header-category-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/zh-CN/" class="drawer-nav-link active" data-astro-cid-bi27l4kv>Blog</a><a href="/zh-CN/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>工具</a><a href="/zh-CN/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>关于</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>分类</div><nav class="header-categories-nav" aria-label="分类" data-astro-cid-r2kgrbk2><a href="/zh-CN/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-CN/categories/architecture/" class="drawer-nav-link" title="架构" data-astro-cid-r2kgrbk2>架构</a><a href="/zh-CN/categories/cybersecurity/" class="drawer-nav-link" title="网络安全" data-astro-cid-r2kgrbk2>网络安全</a><a href="/zh-CN/categories/development/" class="drawer-nav-link" title="开发" data-astro-cid-r2kgrbk2>开发</a><a href="/zh-CN/categories/misc/" class="drawer-nav-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/09/unit-vs-integration-tests/" class="drawer-lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/09/unit-vs-integration-tests/" class="drawer-lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">单元测试 vs 集成测试：边界就是整场争论</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-09-05T00:00:00.000Z">9/5/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/development" class="_categoryTag_yeftz_37">Development</a></div><div class="_tags_yeftz_51"><a href="/zh-CN/tags/testing/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Testing</a><a href="/zh-CN/tags/unit-tests/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Unit Tests</a><a href="/zh-CN/tags/integration-tests/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Integration Tests</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1 _singleTab_qdbud_57 _active_qdbud_51" data-tab="toc" aria-pressed="true">目录</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#单元测试到底是什么" data-toc-link="单元测试到底是什么">单元测试到底是什么</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#集成测试到底是什么" data-toc-link="集成测试到底是什么">集成测试到底是什么</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#真正重要的比较" data-toc-link="真正重要的比较">真正重要的比较</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#金字塔奖杯蜂巢" data-toc-link="金字塔奖杯蜂巢">金字塔、奖杯、蜂巢</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#两边的失败模式" data-toc-link="两边的失败模式">两边的失败模式</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#决策规则该写哪种测试" data-toc-link="决策规则该写哪种测试">决策规则：该写哪种测试</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#测试人员的椅子同样的词不同的工作" data-toc-link="测试人员的椅子同样的词不同的工作">测试人员的椅子：同样的词，不同的工作</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#手册" data-toc-link="手册">手册</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#结语" data-toc-link="结语">结语</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>请五位工程师定义单元测试，你会得到五个定义，其中三个互相矛盾。一位说单元测试测的是一个 class。另一位说测的是一个行为，不管牵涉多少个 class。第三位说关键特征是速度——如果它以毫秒计执行、不碰网络，它就是单元测试。第四位，通常是那个凌晨三点被 pager 叫醒过的人，说定义不重要，重要的是测试套件能不能在客户发现之前先抓到 bug。</p>
+<p>现在去问一位测试人员。她不写单元测试，也看不到单元测试——代码对她是黑箱，而且本该如此。当她说「集成测试」，她指的完全是另一回事：系统集成测试（SIT），在共享环境里、上线前几周，走一条业务流程，从 UI 穿过三个系统、从另一端出来。同样的词，不同的工作，不同的大楼。关于测试策略的争论有一半，是两个职业用一套词汇谈两种活动，还各自以为对方在装糊涂。</p>
+<p>Martin Fowler 几十年来一直在为这场争论当裁判，他承认术语本身就是问题的一部分：</p>
+<blockquote>
+<p>「『单元测试』与『集成测试』这两个词一直都相当含糊，即使以软件术语一贯滑溜的标准来看也是如此。」
+— Martin Fowler，《On the Diverse And Fantastical Shapes of Testing》（2021）</p>
+</blockquote>
+<p>第四位工程师最接近正确，但也只是最接近。定义之所以重要，是因为它决定你星期一早上写什么。无法就「单元到哪里为止」达成共识的团队，最后会得到一套同时太慢跑不动、又太浅不可信的测试：成千上万个 mock 塞满、什么真东西都没验证的测试，外加少数几个范围大到一旦失败、没人分得清四十个牵涉组件里到底哪个坏了的集成测试。</p>
+<p>本文就是这场争论，能定案的部分一次定案。它从工程师的椅子与测试人员的椅子上定义这两个名词，给出应该主导选择的比较表，走过三种著名形状——金字塔、奖杯、蜂巢——点名两边的失败模式，最后以决策规则作结。它与本站两篇旧文互补：<a href="/2025/01/ugly-unit-tests-a-collection-of-testing-horrors/">Ugly Unit Tests</a> 盘点了单元测试如何出错，<a href="/2018/12/test-doubles-mock-stub-fake-spy/">Test Doubles</a> 谈了 mock、stub、fake 与 spy。这一篇谈的是边界本身。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">📝</span>一句话版本</p><div class="admonition-content"><p><strong>单元测试</strong>在隔离状态下验证一小块逻辑，协作者被替换或不存在。<strong>集成测试</strong>验证真实的组件跨越真实的边界一起工作——数据库、队列、HTTP 调用、文件系统。其余一切，都是关于你把线画在哪里的注解。</p></div></div>
+<h2 id="单元测试到底是什么">单元测试到底是什么</h2>
+<p>Martin Fowler 的定义仍然最干净：单元测试是程序员写的、针对一小块代码、执行快速的测试。那句话里有三个性质在起作用。<em>小</em>——范围窄到失败能指向一个地方。<em>程序员写的</em>——它住在代码旁边，在同一个循环里执行，是写代码的一部分，而不是事后审计。<em>快</em>——毫秒级，所以整套测试在每次保存时都跑，而不是排程跑。</p>
+<p>争论在「小」字上。有两个学派，Fowler 多年前就给它们取了名字：</p>
+<ul>
+<li><strong>Solitary（孤立型）单元测试</strong>把单元完全隔离。每个协作者都被 test double 替换。如果受测 class 会跟 repository、clock 和 pricing engine 讲话，三个全部 mock 掉。测试只验证该单元的逻辑，其他什么都不验——这正是它的强项，也正是它的盲点。</li>
+<li><strong>Sociable（社交型）单元测试</strong>让单元带着真实的协作者一起来，只要它们快且在同一个 process 内。Service 调用真的 pricing engine，pricing engine 调用真的 discount rules。只有慢的或外部的东西——数据库、网络、文件系统——才被替换。测试验证的是一个行为，不是一个 class。</li>
+</ul>
+<p>两个学派都没有错；它们优化的是不同的东西。Solitary 测试定位失败完美无瑕，但你每次重构内部接缝它就碎一次。Sociable 测试熬得过重构，偶尔会因为离你视线两层 class 远的原因失败。大多数有经验的团队最后收敛到的实用规则是：<strong>默认 sociable，只在真正的边界上才 solitary</strong>——协作者慢、不确定、或属于别人的那些地方。单元不是 class。单元是值得被单独规格化的最小行为。</p>
+<p>无论哪个学派，单元测试绝不能碰真实的外部世界。不要数据库、不要 HTTP、不要文件系统、不要 sleep、不要在未注入的情况下读墙上时钟。它一旦碰了，就不再快、不再确定，也就不再是单元测试，不管文件叫什么名字。这不是咬文嚼字；这个类别的全部价值，就在于一万个这样的测试能在几秒内跑完，而且每次给出同样的答案。</p>
+<h2 id="集成测试到底是什么">集成测试到底是什么</h2>
+<p>集成测试验证组件跨越真实边界一起工作，而且边界至少有一侧是真东西。典型案例：</p>
+<ul>
+<li>代码对<strong>真实数据库</strong>——真实的 schema、真实的 SQL、真实的 constraint，通常跑在为测试启动的 container 里。</li>
+<li>代码对<strong>真实的 message queue 或 event bus</strong>，验证序列化、顺序与 acknowledgement 行为。</li>
+<li>一个 service 调用<strong>另一个 service 的真实 API</strong>，或以 contract test 验证双方同意的形状。</li>
+<li>一个完整 request 穿过<strong>真实的 HTTP stack</strong>——routing、middleware、auth、序列化——只停在最外层边缘。</li>
+</ul>
+<p>决定性的性质不是大小，而是<em>接缝处的真实性</em>。集成测试之所以存在，是因为 production 里最贵的 bug 很少是函数内部的逻辑错误；它们是接缝错误——每个函数都通过了自己的测试，合起来却坏了。那个对 mock repository 没问题、对真实 schema 却因字段类型失败的 query。那个在 producer 测试里序列化正常、在 consumer 那边反序列化成一堆 null 的 event，因为有人改了字段名。那个只在真实 isolation level 下才 deadlock 的 transaction。再多 solitary 单元测试也抓不到这些，因为 mock 是你对另一侧行为的<em>信念</em>陈述，而 bug 正是你的信念错了。</p>
+<p>这是两种测试之间深层的不对称，值得直说：<strong>单元测试用你的假设验证你的逻辑；集成测试用现实验证你的假设。</strong></p>
+<p>Ham Vocke 在 Fowler 网站上的《The Practical Test Pyramid》里警告，连这点共识都很脆弱：</p>
+<blockquote>
+<p>「我谈单元测试时的意思，可能和你的理解略有不同。集成测试就更糟了。」
+— Ham Vocke，《The Practical Test Pyramid》（2018）</p>
+</blockquote>
+<p>他说得对，而且最大的鸿沟不在两位工程师之间，而在工程师与测试人员之间——下面有专门的一节谈这件事。</p>
+<h2 id="真正重要的比较">真正重要的比较</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>面向</th><th>单元测试</th><th>集成测试</th></tr></thead><tbody><tr><td>范围</td><td>一个行为，同 process 内</td><td>跨越真实边界</td></tr><tr><td>速度</td><td>毫秒级；每秒数千个</td><td>数十到数百毫秒，有时数秒</td></tr><tr><td>确定性</td><td>完全——每次结果相同</td><td>大致；真实基础设施带来时序与状态</td></tr><tr><td>不稳定性（flakiness）</td><td>写得对就接近零</td><td>flaky 套件的主要来源</td></tr><tr><td>失败定位</td><td>精确——失败的测试指出坏掉的逻辑</td><td>模糊——失败指出一个接缝，不是元凶</td></tr><tr><td>每个测试的信心</td><td>低——证明逻辑，不证明接线</td><td>高——证明组件真的接得起来</td></tr><tr><td>撰写成本</td><td>便宜，纯逻辑尤其如此</td><td>贵——fixture、container、seed data</td></tr><tr><td>维护成本</td><td>solitary 时在内部重构时碎裂</td><td>在 schema/contract 变更时碎裂，而那正是它的目的</td></tr><tr><td>看不见的东西</td><td>对协作者的错误假设</td><td>细粒度逻辑分支（慢到无法枚举）</td></tr></tbody></table>
+<p>把这张表读成一场交易，而不是排名。单元测试买的是<em>定位与速度</em>；集成测试买的是<em>信心</em>。只有单元测试的套件快而精确，却可以在系统坏掉时依然全绿。只有集成测试的套件可信而缓慢，而且一失败就让你到处找。两种货币你都需要，有趣的问题永远只是汇率。</p>
+<h2 id="金字塔奖杯蜂巢">金字塔、奖杯、蜂巢</h2>
+<p>三种形状主导了这场讨论，而它们的分歧比各自的拥护者暗示的要小。</p>
+<p><strong>测试金字塔</strong>（Mike Cohn，由 Fowler 推广）说：底层大量单元测试，中层较少集成测试，顶层极少 end-to-end 测试。逻辑是经济学——越往上成本与不稳定性越高，所以把每个测试尽量往下推。金字塔的弱点是它数的是测试数量而不是价值；一个团队可以用一万个把所有有趣东西都 mock 掉的 solitary 测试满足这个形状。</p>
+<p><strong>测试奖杯</strong>（Kent C. Dodds）翻转了重点：底层静态分析，然后是<em>庞大</em>的集成层，较少单元测试，少量 end-to-end。Dodds 的论点是集成测试最像软件实际被使用的方式，所以每个测试给的信心最高——「你的测试越像软件被使用的方式，它们能给你的信心就越多。」奖杯在逻辑薄、接线即产品的地方最合理，而那描述了大量 frontend 与 CRUD 工作。Guillermo Rauch 把整个立场压缩成一句话，至今仍被反复引用：</p>
+<blockquote>
+<p>「写测试。不要太多。以集成为主。」
+— Guillermo Rauch</p>
+</blockquote>
+<p><strong>蜂巢</strong>（Spotify）为 microservices 走得更远：肥大的集成测试中层，单薄的单元与 end-to-end 层。当一个 service 大多是数据库、队列与另外三个 service 之间的胶水时，几乎没有纯逻辑可供单元测试；行为<em>就是</em>集成本身。</p>
+<p>注意三者同意的部分：end-to-end 测试保持少量，争论只在底下两层的比例。正确比例取决于你的复杂度住在哪里。算法密集、领域丰富的代码——pricing engine、parser、排程逻辑——值得一座金字塔。胶水密集的 service 值得一个蜂巢。失败不在于选错形状，而在于按时尚选形状，而不是按你的 bug 实际从哪里来选。看你最近二十次 production incident。如果大多是逻辑错误，你的单元测试不足。如果大多是接缝错误，你的集成测试不足。你的 incident 历史是这里唯一诚实的顾问。</p>
+<h2 id="两边的失败模式">两边的失败模式</h2>
+<p>**什么都没测到的 mock 塞满型单元测试。**经典款：一个 service 测试，每个协作者都是 mock，assertion 验证 mock 被以预期参数调用，即使真实协作者会爆炸，测试依然通过。你测的是你的代码做了你的代码做的事。<a href="/2025/01/ugly-unit-tests-a-collection-of-testing-horrors/">Ugly Unit Tests</a> 把这叫做「Mock Everything Simulator」，它至今仍是单元测试套件变成昂贵装饰品的最常见方式。征兆：测试在每次重构时碎裂，而且从未抓到过真正的 bug。</p>
+<p>**测实作而非行为。**对 private state、调用顺序或内部数据结构下 assertion。这类测试不规格化代码应该做什么；它们拍下它目前怎么做，然后惩罚你改变这张照片。好的测试在行为坏掉时失败、只改实作时通过。如果你的测试相反，它就是一个带着绿勾的负债。</p>
+<p>**其实是慢速单元测试的集成测试。**镜像的失败：一个启动整个应用、seed 数据库，然后验证一个本可以是单元测试的纯计算的测试。你付了集成的价格——秒数、不稳定性、fixture 维护——买到单元级的信心。征兆：把数据库换成 stub 测试照样通过，因为边界根本没有被验证到任何东西。</p>
+<p>**不稳定的中层。**共享状态、依赖执行顺序、用 sleep 而不是 polling、或打共享 staging 环境的集成测试。Flaky 测试比没有测试更糟，因为它训练团队无视红灯 build——而无视红灯 build 的团队根本没有测试套件，不管 coverage 报告怎么说。Google 的测试指导对此毫不含糊：flaky 测试要么修好要么删除，绝不容忍。Quarantine 是有期限的候诊室，不是养老院。</p>
+<p>**把 coverage 当目标。**两层都可以靠追逐百分比来作弊。Coverage 告诉你测试期间跑了哪些代码，不是验证了什么。一套测试可以执行每一行而什么都不 assert。用 coverage 找未测区域；永远不要奖励数字本身。</p>
+<h2 id="决策规则该写哪种测试">决策规则：该写哪种测试</h2>
+<p>当你坐下来要为一块工作写测试时，依序跑这些问题。先看决策树：</p>
+<div class="mermaid">flowchart TB
+    A["你想证明什么？"] --> B{"纯逻辑？&#x3C;br/>无 I/O、无真实协作者"}
+    B -->|是| C{"Mock 会掩盖&#x3C;br/>你害怕的那个 bug 吗？"}
+    C -->|否| U["单元测试&#x3C;br/>sociable，枚举边界情况"]
+    C -->|是| I["集成测试&#x3C;br/>真实边界或 contract test"]
+    B -->|否| D{"跨越你不拥有的边界？&#x3C;br/>DB、队列、API、文件格式"}
+    D -->|是| I
+    D -->|否| E{"风险在接线？&#x3C;br/>设定、routing、auth、序列化"}
+    E -->|是| I
+    E -->|否| F{"跨系统或业务流程，&#x3C;br/>在共享环境里？"}
+    F -->|是| S["SIT / 系统测试&#x3C;br/>测试人员的椅子"]
+    F -->|否| G{"业务签核？"}
+    G -->|是| T["UAT&#x3C;br/>业务使用者确认"]
+    G -->|否| U
+</div>
+<p>同样的规则，用文字说：</p>
+<ol>
+<li>**它是纯逻辑吗？**计算、转换、验证规则、状态机、parsing。写单元测试，sociable 风格，枚举边界情况——这是单元测试无可匹敌的地方，因为你负担得起五十个案例。</li>
+<li>**它跨越你不控制的边界吗？**数据库 schema、队列格式、第三方 API、文件格式。对真东西写集成测试；如果真东西是别人的 service，就写 contract test。一两个案例：happy path，加上那个会让你被 pager 叫醒的失败。</li>
+<li>**风险在接线吗？**设定、dependency injection、routing、序列化、auth middleware。穿过真实 stack 的集成测试。单元测试完全看不见接线——mock 替换掉的正是会坏的那个东西。</li>
+<li>**Mock 会掩盖你害怕的那个 bug 吗？**会的话，它就是集成测试。光这个问题就能解决大多数争论。说出你害怕的失败；如果 mock 把它假设掉了，这个测试就是演戏。</li>
+<li>**你负担得起每次 commit 都跑它吗？**如果套件要跑四十分钟，人们就会停止跑它，然后它什么都保护不了。把测试往下推一层、平行化、或拆分快慢套件——但永远不要接受一套没人跑的套件。</li>
+</ol>
+<p>还有一条关于删除的规则，因为套件只会长大：**一个从未因真正的原因失败过、却在每次重构时碎裂的测试，应该被删除。**测试是代码；它们有维护成本；不值得的那些不是安全，是阻力。</p>
+<h2 id="测试人员的椅子同样的词不同的工作">测试人员的椅子：同样的词，不同的工作</h2>
+<p>以上全部是从工程师的椅子上写的，而这正是这类文献通常的写法——所以测试人员读了会觉得这场争论与她无关。它应该有关。测试人员（QA、test analyst、quality engineer——职称各异，椅子不变）天生是黑箱工作：依据需求、规格、API、画面与数据。她不知道代码的单元，看不到单元测试，也不应该需要看。如果一条定价规则错了，它在画面上错、在数据库里错，不管 class diagram 怎么说。</p>
+<p>黑箱／白箱的区分在这里派上用场，因为它命名了<em>你被允许看见多少内部</em>——而两张椅子正坐在它的两端：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>方法</th><th>你能看见什么</th><th>典型测试</th><th>谁的椅子</th></tr></thead><tbody><tr><td><strong>白箱</strong></td><td>代码本身：分支、内部状态、调用路径</td><td>单元测试；以 coverage 引导的测试设计</td><td>工程师</td></tr><tr><td><strong>灰箱</strong></td><td>接口，加上选定的内部：API 响应、log、数据库行、队列消息</td><td>API／接口测试；工程师集成测试；带总账或 log 检查的 SIT</td><td>两者——这是两张椅子相遇的地方</td></tr><tr><td><strong>黑箱</strong></td><td>只有输入与输出；内部不透明</td><td>SIT 业务流程、系统／E2E 测试、UAT、探索式测试</td><td>测试人员、业务使用者</td></tr></tbody></table>
+<p>单元测试天生是白箱：程序员写了代码，从内部测它，能把测试瞄准某个特定分支。SIT 与 UAT 天生是黑箱：测试人员知道规格与业务结果，不知道实现——这是特性，因为黑箱测试不会不小心把实现的错误编码成预期行为。灰箱是两张椅子早已在用、只是没命名的 productive 中间地带：测试人员从 UI 送出一笔付款，再检查总账行与接口文件，她做的是灰箱测试；工程师的集成测试在 request 之后 assert 数据库状态，也是。命名它很重要，因为灰箱存取权——测试环境里 log、数据表与队列的读取权——正是测试人员要求、而工程师常忘记给的可测试性。</p>
+<p>所以当测试人员说「集成测试」，她几乎从不指上面说的 CI 里的代码层级测试。她指的是<strong>系统集成测试——SIT</strong>：把建好的系统在共享环境里接到它真实的邻居上，端到端地操练。一笔付款指示在前台输入、验证、加工，经核心银行系统结算，在总账中对账，再向下游报送——这段旅程跨越不同团队拥有的系统，用真实的接口文件、真实的消息格式、以及与 production 相仿的数据。再加上对伙伴系统的接口与 API 测试、数据迁移与对账检查（笔数、控制总额、必须分毫不差的余额）、依序执行的批次周期，以及支援 UAT——业务使用者在那里确认系统做的正是他们真正要求的。这些在单元测试里面全都看不见，也没有一样与单元测试重复。</p>
+<p>Kent Beck 几十年前就看清了这两张椅子：</p>
+<blockquote>
+<p>「程序员写单元测试，让他们对程序运作的信心成为程序本身的一部分。」
+— Kent Beck，《Extreme Programming Explained》（第一版），由 Martin Fowler 引用</p>
+</blockquote>
+<p>程序员的信心成为程序的一部分。测试人员的信心是另一种物质：对<em>业务</em>能运作的信心——规则按规格、数据按迁移、系统按连接，产出组织向客户承诺的结果。Beck 那句话还有下半句，讲客户写功能测试正是为了这个理由；在大多数企业里，测试人员就是那句话里客户的代理人。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>层级</th><th>工程师的视角</th><th>测试人员的视角</th></tr></thead><tbody><tr><td>单元</td><td>我的代码、我的测试、在 CI 里、毫秒级；每一行我都看得见</td><td>看不见。我既不写也不审这些；我只在缺陷泄漏时感受到它们的缺席</td></tr><tr><td>集成</td><td>CI 里代码对真实 DB/队列/API；及早抓接缝错误</td><td>SIT：整个系统在测试环境里连起来；业务流程、接口、批次、对账</td></tr><tr><td>系统 / E2E</td><td>少数 smoke test；贵，保持数量低</td><td>我的主场：端到端情境、负向路径、脚本之外的探索式测试</td></tr><tr><td>UAT</td><td>别人的阶段；我修送回来的东西</td><td>我准备数据与情境，支援业务使用者，并分诊他们找到的问题</td></tr></tbody></table>
+<p>从这张表得出三个推论。</p>
+<p>**测试人员的失败不会定位，而那是资讯，不是无能。**当 SIT 发现一笔结算金额不对，缺陷可能在验证、加工、某张参照数据表、某个接口对应，或昨晚载入余额的那次迁移。工程师问「哪个单元坏了？」诚实的答案是「那是你的工作——我的工作是证明业务结果是错的。」要求测试人员的缺陷送达时已定位好的团队，是在要求测试人员用黑箱的存取权做白箱的工作。测试人员欠的是精确的重现：确切的数据、确切的步骤、预期与实际、环境、时间戳、correlation ID。工程师欠的回报是可观测性——log、trace 与错误讯息，让定位在几分钟内完成，而不是几天。</p>
+<p>**测试人员需要工程师给的，是可测试性，不是测试数量。**她能不经 UI 就测的稳定 API 与接口 contract。能按需建立、重置、老化的测试数据——一个 SIT 周期卡两周等数据，是伪装成测试阶段的排程失败。在重要面向上与 production 相仿的环境（数据量、参照数据、行为像真伙伴的下游 stub，包括它的失败模式）。Feature flag 与时钟控制，让月结能在 12 号就测。还有 shift-left 协作：测试人员在写需求的房间里，问「账户已结清、币别不支援、文件送了两次，会怎样？」——因为工作坊里的一个问题值几分钟，同样的发现到了 SIT 值一个周期。Contract test 在这里值得特别一提：它们是两张椅子之间的共同语言，一份可执行的接口协议，工程师在 CI 里跑它，测试人员可以把它当规格读。</p>
+<p>**没有测试人员，工程师错过的是业务的想象力。**工程师测他们建的路径。测试人员测业务真正会走的路径，包括丑陋的那些：负向路径、来自真实数据形状的边界值（带撇号的客户名、小数位过多的金额、1987 年开立、带着没人记录的 flag 的旧账户）、重复提交、流程中途的部分失败，以及任何脚本都没预料到的探索式测试——那个像困惑使用者或敌意稽核员一样戳系统的测试人员。全绿的 CI 套件证明代码做了工程师打算做的事。它对「那个打算是否完整」什么都没说。</p>
+<p>这些都不让任何一层能替代另一层。CI 里的工程师集成测试在几分钟内抓到接缝错误，那时修最便宜；SIT 抓业务流程、数据与跨系统错误，那些 CI 甚至无法表示，因为其他系统、迁移的数据与批次顺序在那里不存在。失败模式是没有互补的重复：测试人员在 SIT 重查 CI 已证明的东西，因为没人给她看 CI 的证据；或工程师把 SIT 斥为「只是手动测试」，而他们的 mock 正悄悄彼此同意。解法是双向可见——测试人员看得到自动化层覆盖了什么，工程师参加 SIT 缺陷分诊、感受无法定位的失败的成本。每一层都应该能说出它刻意<em>不</em>查什么，因为另一层拥有它。</p>
+<p>Justin Searls（由 Fowler 引用）会叫两张椅子都别再争比例了：</p>
+<blockquote>
+<p>「人们爱争该写百分之几的哪种测试，但那是分心……专注于[表达清晰的测试，它们]跑得快又可靠，而且只因有用的理由失败。」
+— Justin Searls，由 Martin Fowler 引用</p>
+</blockquote>
+<h2 id="手册">手册</h2>
+<ul>
+<li>**默认 sociable。**用真实的同 process 协作者单元测试行为；只 mock 慢的、外部的、或不确定的边界。有意识地使用 <a href="/2018/12/test-doubles-mock-stub-fake-spy/">test doubles</a>，不要反射性地用。</li>
+<li>**每个接缝一个集成测试。**你的代码碰到的每个数据库、队列与外部 API，至少有一个对真东西的测试，在 CI 里用 container 跑，不要打共享 staging。</li>
+<li>**让快速套件保持快速。**单元套件在一分钟以内，理想是十秒以内。如果它长超过那个，里面有东西不是单元测试。</li>
+<li>**Flaky 测试在几天内修好或删除。**没有例外，没有无期限、无负责人的 quarantine。</li>
+<li>**让 incident 决定比例。**每季检视最近二十个 production bug；把投资移向本可以抓到它们的那一层。</li>
+<li>**删除不值得的测试。**一套人们信任的小套件，胜过一套人们无视的大套件。</li>
+<li>**给测试人员可测试性，不是测试数量。**可重置的测试数据、稳定的 API、她读得懂的 contract test、时钟控制、带 correlation ID 的 log——让 SIT 失败在几分钟内定位。</li>
+<li>**让覆盖在两张椅子之间可见。**测试人员看得到 CI 已证明什么，不再在 SIT 重查；工程师坐在 SIT 分诊里，拥有定位。每一层都声明它刻意不查什么。</li>
+</ul>
+<h2 id="结语">结语</h2>
+<p>单元与集成从来不是竞赛；它是分工——层与层之间的分工，也是共享这套词汇的工程师与测试人员之间的分工。单元测试告诉你<em>哪里</em>坏了，立即而精确。工程师的集成测试告诉你<em>接缝是否牢靠</em>。测试人员的 SIT 告诉你<em>业务是否能运作</em>，而那是客户唯一问过的问题。争论该有哪一种的团队问错了问题——正确的问题是每一层是否在做只有它能做的工作，以及两者的比例是否与你的 bug 实际居住的地方相符。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">📝</span>整场争论一句话</p><div class="admonition-content"><p>Mock 你拥有假设的东西；对你不拥有的东西做集成。</p></div></div><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>评论</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>请接受“功能性”Cookie 类别以查看和发表评论。 <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>更新 Cookie 偏好</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>评论加载失败。您可以重试，或前往 GitHub 查看讨论。</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>在 GitHub 上查看</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>请启用 JavaScript 以查看评论。</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>快速链接</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/zh-CN/about/" data-astro-cid-ubon47vl>关于</a><a href="/zh-CN/tools/" data-astro-cid-ubon47vl>工具</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/zh-CN/2026/09/unit-vs-integration-tests/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>关注</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/zh-CN/terms-and-conditions/" data-astro-cid-ubon47vl>条款</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/zh-CN/cookie-policy/" data-astro-cid-ubon47vl>Cookie 政策</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. 保留所有权利。</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么 - Decoding Digital Anomalies</title><meta name="description" content="Meta 的 Muse 给每个用户配了一台云端 Linux 虚拟机——几乎所有人都只注意到了那个代理，却忽略了那台机器。我在上面摸到了什么：2 个 vCPU、8GB 内存、100GB 加密家目录卷、没有 GPU。我在上面做了三个 Space 应用（OpenCode、VM Terminal、File Browser），在 SSH 和 OpenCode 网页界面前面套了一层 Cloudflare 命名隧道，最后在 Meta 的代理沙箱里跑起了 OpenCode。原因不是为了用它——而是为了读 Spaces 运行时的源码，以及不为自己敲的那些代码去付 Meta 的 token 账。"><meta property="og:title" content="免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么 - Decoding Digital Anomalies"><meta property="og:description" content="Meta 的 Muse 给每个用户配了一台云端 Linux 虚拟机——几乎所有人都只注意到了那个代理，却忽略了那台机器。我在上面摸到了什么：2 个 vCPU、8GB 内存、100GB 加密家目录卷、没有 GPU。我在上面做了三个 Space 应用（OpenCode、VM Terminal、File Browser），在 SSH 和 OpenCode 网页界面前面套了一层 Cloudflare 命名隧道，最后在 Meta 的代理沙箱里跑起了 OpenCode。原因不是为了用它——而是为了读 Spaces 运行时的源码，以及不为自己敲的那些代码去付 Meta 的 token 账。"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-10-02T00:00:00.000Z"><meta property="article:modified_time" content="2026-10-02T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm/"><meta property="og:image" content="https://neo01.com/og/posts/2026/10/the-free-computer-muse-and-the-agentic-vm.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么 - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_TW"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么","name":"免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么","url":"https://neo01.com/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"Meta 的 Muse 给每个用户配了一台云端 Linux 虚拟机——几乎所有人都只注意到了那个代理，却忽略了那台机器。我在上面摸到了什么：2 个 vCPU、8GB 内存、100GB 加密家目录卷、没有 GPU。我在上面做了三个 Space 应用（OpenCode、VM Terminal、File Browser），在 SSH 和 OpenCode 网页界面前面套了一层 Cloudflare 命名隧道，最后在 Meta 的代理沙箱里跑起了 OpenCode。原因不是为了用它——而是为了读 Spaces 运行时的源码，以及不为自己敲的那些代码去付 Meta 的 token 账。","datePublished":"2026-10-02T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/10/the-free-computer-muse-and-the-agentic-vm.jpg"],"keywords":["Agentic AI","Meta","Cloud","OpenCode","Self-Hosting"],"articleSection":["AI"],"inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/zh-CN/"},{"@type":"ListItem","position":3,"name":"AI","item":"https://neo01.com/zh-CN/categories/ai/"},{"@type":"ListItem","position":4,"name":"免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么","item":"https://neo01.com/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/10/the-free-computer-muse-and-the-agentic-vm/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么 - Decoding Digital Anomalies"><meta name="twitter:description" content="Meta 的 Muse 给每个用户配了一台云端 Linux 虚拟机——几乎所有人都只注意到了那个代理，却忽略了那台机器。我在上面摸到了什么：2 个 vCPU、8GB 内存、100GB 加密家目录卷、没有 GPU。我在上面做了三个 Space 应用（OpenCode、VM Terminal、File Browser），在 SSH 和 OpenCode 网页界面前面套了一层 Cloudflare 命名隧道，最后在 Meta 的代理沙箱里跑起了 OpenCode。原因不是为了用它——而是为了读 Spaces 运行时的源码，以及不为自己敲的那些代码去付 Meta 的 token 账。"><meta name="twitter:image" content="https://neo01.com/og/posts/2026/10/the-free-computer-muse-and-the-agentic-vm.jpg"><meta name="twitter:image:alt" content="免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么 - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>解码数字异常</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/" class="header-nav-link active" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>工具</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>关于</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="搜索" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/10/the-free-computer-muse-and-the-agentic-vm/" class="lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/10/the-free-computer-muse-and-the-agentic-vm/" class="lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="分类" data-astro-cid-r2kgrbk2><a href="/zh-CN/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-CN/categories/architecture/" class="header-category-link" title="架构" data-astro-cid-r2kgrbk2>架构</a><a href="/zh-CN/categories/cybersecurity/" class="header-category-link" title="网络安全" data-astro-cid-r2kgrbk2>网络安全</a><a href="/zh-CN/categories/development/" class="header-category-link" title="开发" data-astro-cid-r2kgrbk2>开发</a><a href="/zh-CN/categories/misc/" class="header-category-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/zh-CN/" class="drawer-nav-link active" data-astro-cid-bi27l4kv>Blog</a><a href="/zh-CN/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>工具</a><a href="/zh-CN/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>关于</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>分类</div><nav class="header-categories-nav" aria-label="分类" data-astro-cid-r2kgrbk2><a href="/zh-CN/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-CN/categories/architecture/" class="drawer-nav-link" title="架构" data-astro-cid-r2kgrbk2>架构</a><a href="/zh-CN/categories/cybersecurity/" class="drawer-nav-link" title="网络安全" data-astro-cid-r2kgrbk2>网络安全</a><a href="/zh-CN/categories/development/" class="drawer-nav-link" title="开发" data-astro-cid-r2kgrbk2>开发</a><a href="/zh-CN/categories/misc/" class="drawer-nav-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/10/the-free-computer-muse-and-the-agentic-vm/" class="drawer-lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/10/the-free-computer-muse-and-the-agentic-vm/" class="drawer-lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-10-02T00:00:00.000Z">10/2/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/ai" class="_categoryTag_yeftz_37">AI</a></div><div class="_tags_yeftz_51"><a href="/zh-CN/tags/agentic-ai/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Agentic AI</a><a href="/zh-CN/tags/meta/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Meta</a><a href="/zh-CN/tags/cloud/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-purple-100 text-purple-700 border-purple-300 dark:bg-purple-900/70 dark:text-purple-300 dark:border-purple-500/40">#Cloud</a><a href="/zh-CN/tags/opencode/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#OpenCode</a><a href="/zh-CN/tags/self-hosting/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Self-Hosting</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1 _singleTab_qdbud_57 _active_qdbud_51" data-tab="toc" aria-pressed="true">目录</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#muse-到底是什么" data-toc-link="muse-到底是什么">Muse 到底是什么</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#这台机器实测" data-toc-link="这台机器实测">这台机器，实测</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#自己动手验证" data-toc-link="自己动手验证">自己动手验证</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#隔离栈" data-toc-link="隔离栈">隔离栈</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#会咬你的那条规则" data-toc-link="会咬你的那条规则">会咬你的那条规则</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#两条入口" data-toc-link="两条入口">两条入口</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#路线-aspace不用隧道不用登录不用任何仪式" data-toc-link="路线-aspace不用隧道不用登录不用任何仪式">路线 A：Space——不用隧道、不用登录、不用任何仪式</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#路线-b终端以及你多半并不需要它" data-toc-link="路线-b终端以及你多半并不需要它">路线 B：终端——以及你多半并不需要它</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#隧道一笔带过因为它不是重点" data-toc-link="隧道一笔带过因为它不是重点">隧道——一笔带过，因为它不是重点</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#我实际造了什么" data-toc-link="我实际造了什么">我实际造了什么</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#1-opencode" data-toc-link="1-opencode">1. OpenCode</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#2-vm-terminal" data-toc-link="2-vm-terminal">2. VM Terminal</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#3-file-browser" data-toc-link="3-file-browser">3. File Browser</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#最无聊的那部分才是全部" data-toc-link="最无聊的那部分才是全部">最无聊的那部分才是全部</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#这台机器到底适合做什么" data-toc-link="这台机器到底适合做什么">这台机器到底适合做什么</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#相似的都有什么" data-toc-link="相似的都有什么">相似的都有什么</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#我会怎么跟你说" data-toc-link="我会怎么跟你说">我会怎么跟你说</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#免费电脑才是重点" data-toc-link="免费电脑才是重点">免费电脑才是重点</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>2026 年 9 月 8 日，Meta 发布了 Muse：一个住在你手机里的个人 AI 代理，关掉应用后它还在继续干活，而且——这一点被一周的发布报道埋掉了——<strong>给每个用户配了一台云端的专用电脑。</strong></p>
+<p>我看着那些讨论帖一条条滚过去，大概是这样的：</p>
+<ul>
+<li><em>“我可以用它搭个投资组合。”</em></li>
+<li><em>“我可以用它跑个交易机器人。”</em></li>
+<li><em>“它能跑我的推理服务器吗？”</em></li>
+</ul>
+<p>然后，那些真的把发布文读完的人说出了一句更安静、也更重要的话：<em>“等等，这是一台真正的电脑，对吧？”</em></p>
+<p>我追的就是这条线。因为如果它真的是一台电脑——有文件系统、有 shell、有 cron 守护进程，还有一百 GB 持久磁盘——那么有意思的问题就不是<em>我能让它做什么</em>。有意思的问题是：<strong>这台机器是什么，我该在它上面造什么？</strong></p>
+<p>投资组合那些回答，是把正确的直觉对准了错误的对象。“我的资本该放在哪里”确实是个好问题。只不过在 2026 年，对很多人来说，答案是一台 Meta 掏钱的免费 Ubuntu 机器。</p>
+<p>这篇文章写我摸到了什么、在上面造了什么，以及我会怎么跟别人说。</p>
+<hr>
+<h2 id="muse-到底是什么">Muse 到底是什么</h2>
+<p>Muse 是 Meta 的个人代理——模型家族叫 Muse Spark——可以在 iOS、Android、macOS、Windows、网页版 muse.ai 以及 WhatsApp 上使用。它在 2026 年 9 月 8 日免费上线，大约三周内日活突破 50 万，到 10 月初下载量超过 500 万。它跟你对话、浏览网页、在你睡觉时按计划跑任务，还能派生子代理。</p>
+<p>但发布文里真正要紧的是这一句：</p>
+<blockquote>
+<p><em>“你和你的 Muse 共享着一台属于你自己的云端电脑。”</em></p>
+</blockquote>
+<p>这不是比喻。那是一台 <strong>Cloud Hypervisor 虚拟机</strong>，每个用户一台，而且你可以直接问出来上面有什么。</p>
+<h3 id="这台机器实测">这台机器，实测</h3>
+<p>Meta 从不公布硬件规格，于是人们做了唯一合理的事：问自己的代理，让它描述自己的机器。几份公开的拆解报告结论高度一致：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>CPU</strong></td><td>2 个 vCPU，约 1.5GHz，来自 AMD EPYC 9D25——这 2 个究竟是两个物理核，还是一个物理核的两个 SMT 线程，值得你自己实测</td></tr><tr><td><strong>内存</strong></td><td>约 7.7GB，无 swap</td></tr><tr><td><strong>家目录卷</strong></td><td>100GB，LUKS2 加密的 btrfs，挂载在 <code>/home/hatch</code></td></tr><tr><td><strong>根卷</strong></td><td>7.5GB 可写 overlay，叠在只读基础镜像之上</td></tr><tr><td><strong>磁盘</strong></td><td>读约 644MB/s，写约 177MB/s，SSD</td></tr><tr><td><strong>系统</strong></td><td>Ubuntu 24.04，Linux 内核 7.0</td></tr><tr><td><strong>GPU</strong></td><td><strong>没有。</strong> 连 <code>nvidia-smi</code> 都没装</td></tr></tbody></table>
+<p>再看一遍这张表，因为最重要的两行是最后一行和第一行。</p>
+<p><strong>没有 GPU。</strong> 推理不在你的机器上发生——它发生在 Meta 的另一批服务器上，在一个代理之后，而到底是哪个模型来回答，完全由服务端决定。你的代理是出去思考的。</p>
+<p><strong>你的”2 个 vCPU”可能不是两个核。</strong> 这是所有关于 Muse 的文章都在引用的数字，而几乎没有人解释它到底意味着什么。你拿到的是两个真核，还是一个核的两个 SMT 兄弟线程，这是可以测的，而答案会改变你在这台机器上如何给活儿估工时——下一节我会给你测法。还有人跑了一个多小时的 worker 循环，既没发现突发限速，也没发现 CPU 被偷。所以不管你拿到的是什么，它没有被偷偷克扣。这台机器很小，但小得很诚实。</p>
+<p>这就是 2026 年整个代理市场的形状，值得直说：**GPU 负责思考，CPU 负责干活。**模型在别处。你拿到的那台机器，是用来<em>做事的</em>。</p>
+<h3 id="自己动手验证">自己动手验证</h3>
+<p>那张表不是规格表。它是一组问题，而机器会回答——只要你问得对。</p>
+<p>Meta 从不公布硬件规格，而且这台机器每隔几小时就会在你脚下被重建，所以你在别处读到的规格，描述的可能是一台已经不存在的 VM。但机器是你的，<code>/sys</code> 和 <code>/proc</code> 都能从里面读。下面就是怎么去核实上面的那些结论，以及真正会回来的输出。</p>
+<p><strong>第一：我到底跑在什么上面？</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">systemd-detect-virt</span></span>
+<span class="line"><span style="color:#B392F0">cat</span><span style="color:#9ECBFF"> /sys/class/dmi/id/product_name</span></span>
+<span class="line"><span style="color:#B392F0">uname</span><span style="color:#79B8FF"> -r</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>systemd-nspawn</span></span>
+<span class="line"><span>cloud-hypervisor</span></span>
+<span class="line"><span>7.0.0-26-generic</span></span></code></pre>
+<p>这三行要一起读，因为它们看起来是互相矛盾的。<code>systemd-detect-virt</code> 说<strong>容器</strong>，DMI 表说<strong>虚拟机</strong>。两个都对：你是一个 <code>systemd-nspawn</code> 容器里的 shell，而这个容器本身跑在一台 Cloud Hypervisor 虚拟机里。而且内核是标准的 Ubuntu <code>-generic</code> 构建，不是定制版——因为容器和虚拟机共用同一个内核。</p>
+<p><strong>第二：真正属于我的是多少？</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">nproc</span></span>
+<span class="line"><span style="color:#B392F0">free</span><span style="color:#79B8FF"> -h</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#9ECBFF"> Mem</span></span>
+<span class="line"><span style="color:#B392F0">grep</span><span style="color:#79B8FF"> -m1</span><span style="color:#9ECBFF"> 'model name'</span><span style="color:#9ECBFF"> /proc/cpuinfo</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>2</span></span>
+<span class="line"><span>Mem:  7.7Gi  2.1Gi ...</span></span>
+<span class="line"><span>model name : AMD EPYC 9D25 126-Core Processor</span></span></code></pre>
+<p>注意 CPU 名字里的 <code>126-Core</code>。那是<strong>宿主</strong>的规格，不是分给你的配额。你从里面切出了 2 个 vCPU，而 <code>free -h</code> 显示只真正用了 2.1GB——其余通过 virtio balloon 的空闲页上报机制还给宿主，这正是”一台一直挂着的每用户 VM”能负担得起的原因。</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>别只信 `nproc`</p><div class="admonition-content"><p><code>nproc</code> 说 2，所有关于 Muse 的文章都说”2 个 vCPU”，然后大多数就停在这里了。但 2 个 vCPU 不等于 2 个核。</p><p>你可以自己查清楚拿到的是真核还是单个核的 SMT 兄弟线程：</p><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> speed</span><span style="color:#79B8FF"> -seconds</span><span style="color:#79B8FF"> 3</span><span style="color:#9ECBFF"> sha512</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> sha512</span></span>
+<span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> speed</span><span style="color:#79B8FF"> -seconds</span><span style="color:#79B8FF"> 3</span><span style="color:#9ECBFF"> aes-256-cbc</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> aes-256-cbc</span></span></code></pre><p>各跑一次，再加 <code>-multi 2</code> 跑一次，比较 1024 字节那一列：</p><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> speed</span><span style="color:#79B8FF"> -seconds</span><span style="color:#79B8FF"> 3</span><span style="color:#79B8FF"> -multi</span><span style="color:#79B8FF"> 2</span><span style="color:#9ECBFF"> sha512</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> sha512</span></span>
+<span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> speed</span><span style="color:#79B8FF"> -seconds</span><span style="color:#79B8FF"> 3</span><span style="color:#79B8FF"> -multi</span><span style="color:#79B8FF"> 2</span><span style="color:#9ECBFF"> aes-256-cbc</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> aes-256-cbc</span></span></code></pre><p>两个真正独立的核跑同一个基准，接近 <strong>2×</strong>，因为它们各有自己的执行单元。同一个物理核上的两个 SMT 线程则要共享执行单元，扩展比明显更低——对加密基准来说通常在 <strong>1.4× 到 1.6×</strong> 之间，因为两个线程在抢同样的 ALU 和同样的向量单元。</p><p>有一份拆解报告在 Muse 上测过这个，得到 AES-256 的 1.98× 和 SHA-512 的 2×，这指向真核而不是 SMT 线程；但同类机器上的其他测量值更低，被解读为 SMT。两种读法不可能都对，而诚实的结论是：<strong>公开的数字并没有定论。</strong></p><p>没有争议的是那条对估工时真正重要的算术：如果你的 2 个 vCPU 实际只有一个核的硬件量，那么两个线程给出的也就大约一个核的工作量，一个看起来装得下的活儿会装不下。</p><p>在你自己那台上跑一遍就知道。这事花不了九十秒。</p></div></div>
+<p><strong>第三：哪个磁盘是我的，哪些会蒸发？</strong></p>
+<p>这是整台机器上最有用的命令，也是解释整个持久化模型的那一条：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">lsblk</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> NAME,SIZE</span></span>
+<span class="line"><span style="color:#B392F0">df</span><span style="color:#79B8FF"> -h</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -vE</span><span style="color:#9ECBFF"> tmpfs</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>vda    7.3G      # VM 根卷 —— btrfs，只读</span></span>
+<span class="line"><span>vdb    7.5G      # overlay —— / 的可写暂存层</span></span>
+<span class="line"><span>vdc    587M      # "hatch image"：守护进程、工具、模型，squashfs + verity</span></span>
+<span class="line"><span>vdd    100G      # 你的：RV，btrfs，LUKS2，挂载在 /home/hatch</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>overlay         7.5G   17M  7.5G   1% /</span></span>
+<span class="line"><span>/dev/mapper/rv  100G  111M   99G   1% /home/hatch</span></span></code></pre>
+<p>四块盘，四种分工，只有最后一块是你的。<code>vdb</code> 是暂存。<code>vdc</code> 是带完整性校验的工具镜像。<code>vdd</code> 是 <strong>Reliable Volume</strong>——一块 100GB 的 btrfs 卷，加了密，装着 <code>/home/hatch</code>、Postgres 数据目录，以及你让 Muse 替你保留过的所有东西。</p>
+<p>保护方式可以直接从内核读出来，不需要任何额外工具：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">for</span><span style="color:#E1E4E8"> d </span><span style="color:#F97583">in</span><span style="color:#9ECBFF"> /sys/block/dm-*</span><span style="color:#E1E4E8">; </span><span style="color:#F97583">do</span></span>
+<span class="line"><span style="color:#79B8FF">  echo</span><span style="color:#9ECBFF"> "$(</span><span style="color:#B392F0">cat</span><span style="color:#E1E4E8"> $d</span><span style="color:#9ECBFF">/dm/name) $(</span><span style="color:#B392F0">cat</span><span style="color:#E1E4E8"> $d</span><span style="color:#9ECBFF">/dm/uuid)"</span></span>
+<span class="line"><span style="color:#F97583">done</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>root_overlay  CRYPT-PLAIN-root_overlay</span></span>
+<span class="line"><span>opt_hatch     CRYPT-VERITY-0000...-opt_hatch</span></span>
+<span class="line"><span>rv            CRYPT-LUKS2-5b3a29f5...-rv</span></span></code></pre>
+<p>三种不同的方案，名字把意思说得清清楚楚。<code>CRYPT-PLAIN</code> 是那个一次性的暂存层，用一把没人留着的密钥加密。<code>CRYPT-VERITY</code> 是工具镜像，可度量而非保密——防篡改，不是防窥探。<code>CRYPT-LUKS2</code> 是<strong>你的家目录卷，用真密钥静态加密</strong>。</p>
+<p>如果你在这台机器上只跑一条命令，就跑这个循环。它的区别在于：“我的文件放在别人的服务器上”和”我的文件放在一个容器够不着的 LUKS2 卷上”。</p>
+<p><strong>第四：我真的是 root 吗？我真的被关住了吗？</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">id</span></span>
+<span class="line"><span style="color:#B392F0">grep</span><span style="color:#79B8FF"> -E</span><span style="color:#9ECBFF"> 'Seccomp|NoNewPrivs'</span><span style="color:#9ECBFF"> /proc/self/status</span></span>
+<span class="line"><span style="color:#B392F0">capsh</span><span style="color:#79B8FF"> --print</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> 'Bounding set.*'</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#F97583">  |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -oE</span><span style="color:#9ECBFF"> 'cap_sys_ptrace|cap_net_admin|cap_net_raw|cap_sys_module'</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> wc</span><span style="color:#79B8FF"> -l</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>uid=0(root) gid=0(root) groups=0(root)</span></span>
+<span class="line"><span>NoNewPrivs:      1</span></span>
+<span class="line"><span>Seccomp:         2</span></span>
+<span class="line"><span>Seccomp_filters: 4</span></span>
+<span class="line"><span>0</span></span></code></pre>
+<p><code>id</code> 说 <code>root</code>，它没撒谎，但它也不是真相。runtime cell 把 cell 内的 root 映射成虚拟机上一个无特权的 uid。你是一个不拥有这台机器的命名空间里的 root。</p>
+<p><code>NoNewPrivs: 1</code> 和 <code>Seccomp: 2</code> 意味着内核在过滤你能调什么。最后那条命令数的是 <code>CAP_SYS_PTRACE</code>、<code>CAP_NET_ADMIN</code>、<code>CAP_NET_RAW</code>、<code>CAP_SYS_MODULE</code> 这四个能力里有几个落在你的 bounding set 里——答案是 <strong>0</strong>。你不能追踪别的进程，不能重配网络，不能发裸包，也不能加载内核模块。</p>
+<p>在普通 Linux 机器上跑同一条命令，你会得到 <strong>4</strong>。4 和 0 之间的差距就是全部的隔离故事，而看一眼只需要一条命令。</p>
+<p>你甚至能亲眼看到某个系统调用被拒绝：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">python3</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> 'import ctypes,os; l=ctypes.CDLL(None,use_errno=True); l.syscall(425,0,0); print(os.strerror(ctypes.get_errno()))'</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Operation not permitted</span></span></code></pre>
+<p>那是 <code>io_uring_setup</code>——被拦掉了。<code>io_uring</code> 是一族有着本地提权历史的系统调用，把它从代理够得着的范围里滤掉，既便宜又合理。</p>
+<p><strong>第五：边界到底在哪？</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">ls</span><span style="color:#9ECBFF"> /run/hatch/</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>auth  cell-anchors  egress-tls  egress-tz  noded  privsep  resume</span></span>
+<span class="line"><span>runtime-cell  sandbox  sandbox-api  telemetry</span></span></code></pre>
+<p>现在看看这个列表里<strong>没有</strong>什么。没有 <code>proxy/</code>，也没有 <code>daemon/</code>。推理 socket 和守护进程自己的 HTTP API 都没有挂进你的视野。凭证库（<code>auth</code>）、出口代理（<code>egress-tls</code>）、特权分离的工具 worker（<code>privsep</code>）、安全分类器，都以 socket 的形式<strong>看得见</strong>——但它们是虚拟机侧的服务，通过带对等凭证校验的 Unix socket 访问，不属于 cell 的一部分。</p>
+<p>这个 <code>ls</code> 是我看过的、关于整套架构最清晰的一张图。边界，被渲染成了一份目录列表。</p>
+<p><strong>第六：看着自己的 VM 被换掉</strong></p>
+<p>这个值得跑一个下午，因为它让你能测出<strong>自己</strong>的被替换节奏，而不用相信一个陌生人的中位数：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">while</span><span style="color:#79B8FF"> true</span><span style="color:#E1E4E8">; </span><span style="color:#F97583">do</span></span>
+<span class="line"><span style="color:#79B8FF">  printf</span><span style="color:#9ECBFF"> '%s  boot_id=%s\n'</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#9ECBFF">    "$(</span><span style="color:#B392F0">date</span><span style="color:#79B8FF"> -Is</span><span style="color:#9ECBFF">)"</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#9ECBFF">    "$(</span><span style="color:#B392F0">cat</span><span style="color:#9ECBFF"> /proc/sys/kernel/random/boot_id)"</span></span>
+<span class="line"><span style="color:#B392F0">  sleep</span><span style="color:#79B8FF"> 300</span></span>
+<span class="line"><span style="color:#F97583">done</span></span></code></pre>
+<p>当 <code>boot_id</code> 变了，说明你的 VM 实例被替换了，重新起了一台新机器并把你的家目录盘重新挂上。最初测出这件事的那份拆解报告每五分钟记一次，数出<strong>不到 25 小时里有 14 代实例</strong>，实例寿命中位数在 113 分钟左右。</p>
+<p>如果你还想看代理框架在你眼皮底下换版本：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">hatch</span><span style="color:#79B8FF"> --version</span></span></code></pre>
+<p><code>hatch</code> 是 Meta 对代理框架的内部称呼——Muse 的代码库代号就是 “Hatch”，Meta 自己的安全文章也这么写。这个框架和操作系统是分开发布的，走自己的通道更新，所以它可以在 VM 不变的情况下换掉。当成额外的信号看就好；<code>boot_id</code> 那个才是靠得住的。</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>如果你更想直接问，这是懒人版</p><div class="admonition-content"><p>上面每一个问题都可以用大白话问，而且代理答得很准，因为它读的是和你一样的 <code>/sys</code> 和 <code>/proc</code>：</p><blockquote>
+<p><em>“描述一下这台机器的 CPU、内存、磁盘布局和内核。哪些文件系统是持久的，哪些是临时的？有 GPU 吗？我是不是 root，我到底被允许做什么？”</em></p>
+</blockquote><p>这就是”一个拥有 shell 的代理”的妙处：规格表不是一份你得相信的文档。它是一个问题。</p></div></div>
+<p>所以这一节开头那张表从来不是规格表。它是一组你可以问任何机器的问题——包括眼前这台。</p>
+<h3 id="隔离栈">隔离栈</h3>
+<p>这部分是我觉得真正设计得好的地方，在往里面放任何真实东西之前，值得先搞清楚。</p>
+<p>Meta 自己的安全文章把一台机器描述成两个隔离的安全域，而各层的边界比我读过的多数”沙箱化代理”的说法都要清晰：</p>
+<div class="mermaid">flowchart TB
+    subgraph Host["Meta 宿主机：AMD EPYC 9D25"]
+        subgraph VM["Cloud Hypervisor 虚拟机 — 2 vCPU / 8GB / Ubuntu 24.04"]
+            subgraph Cell["systemd-nspawn runtime cell —— 代理的世界"]
+                A["Muse 代理&#x3C;br/>root 映射为宿主上的无特权 uid"]
+                B["你的文件&#x3C;br/>/home/hatch —— 100GB LUKS2"]
+                C["它替你执行的&#x3C;br/>工具与二进制"]
+            end
+            S["Sentinel&#x3C;br/>唯一的权限权威"]
+            AU["hatch-authd&#x3C;br/>凭证库"]
+            SF["hatch-safety&#x3C;br/>注入分类器"]
+            PG[("Postgres&#x3C;br/>持久状态")]
+        end
+        INF["Meta 推理服务器&#x3C;br/>你这边没有 GPU"]
+        EG["出口代理&#x3C;br/>L4 + L7 策略"]
+    end
+
+    A -->|"提出一个动作"| S
+    A -->|"只拿到替代令牌"| AU
+    A &#x3C;-->|"上下文"| INF
+    S --> EG
+    EG -->|"真实凭证在此处注入"| AU
+    EG --> EXT["外部世界"]
+
+    classDef outside fill:#f5e6e6,stroke:#a94442
+    classDef inside fill:#e6f0f5,stroke:#31708f
+    class S,AU,SF,PG,INF,EG outside
+    class A,B,C inside
+</div>
+<p>从这张图里能得出三件事，也正是我敢在这台机器上动手造东西的原因：</p>
+<p><strong>代理永远看不到真实凭证。</strong><code>hatch-authd</code> 签发的是<em>替代</em>令牌。runtime cell 里的代码手里只有替代品。Sentinel 在网络边界、在最后可能的时刻，把真凭证换上。所以你没法通过”让代理把密码说出来”来泄密——因为代理手上根本没有密码。</p>
+<p>**Sentinel 不是代理。**它是另一个服务，在 runtime cell 之外，两侧通过带 <code>SO_PEERCRED</code> 对等 ACL 的 Unix socket 通信。代理负责<em>提议</em>，Sentinel 负责<em>裁决</em>。就算代理被提示注入撵去干蠢事，它也仍然没法自己给自己授权。</p>
+<p>**污点追踪是在内核层做的。**Meta 用挂在内核 cgroup 和 LSM hook 上的 eBPF 程序来标记进程——一旦某个进程读过你的数据，它就被标记为<em>已污染</em>。被污染的进程会失去自动批准，退回到来找你确认。而干净、行为可预期的读取仍然可以一路放行不打断你。</p>
+<p>最后一条是大多数代理产品含糊其辞的地方。Meta 把审批边界放在了<em>它所审批的那个东西</em>的外面。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🔒</span>正确的心智模型</p><div class="admonition-content"><p>不是”一个拥有 root 的 LLM 代理”。它是<strong>同一台机器上的两个隔离的安全域</strong>，其中掌握权力的那个域（Sentinel、凭证库、安全分类器）被刻意放在了处理不可信数据的那个域之外（runtime cell，代理和你的文件住在里面）。</p><p>runtime cell 是<em>预期</em>会遭到提示注入攻击的。这个假设之后的一切，都是照此设计的。</p></div></div>
+<h3 id="会咬你的那条规则">会咬你的那条规则</h3>
+<p>这里有一条操作性事实，比上面所有规格都重要：</p>
+<p><strong>VM 实例会被周期性地替换。你的家目录盘会活下来。其他一切都不会。</strong></p>
+<p>有用户每五分钟记录一次系统 <code>boot_id</code>，数出<strong>不到 25 小时里有 14 代 VM</strong>，实例寿命中位数约 113 分钟。每次替换都是新起一台 VM，把你的加密家目录盘重新挂上，然后把旧的拆掉。你会失去：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>活下来的</th><th>消失的</th></tr></thead><tbody><tr><td><code>~</code> 下的文件、记忆、工作区</td><td>正在运行的后台进程</td></tr><tr><td>Postgres 数据与任务历史</td><td><code>/tmp</code> 与 <code>/var/tmp</code> 下的所有东西（都是 tmpfs）</td></tr><tr><td>装在<strong>家目录下面</strong>的工具</td><td>你用 <code>apt</code> 装的东西——只记录<em>意图</em>并在重建时重放，而不是被保留</td></tr><tr><td>你的 Spaces、它们的 <code>app.db</code>、它们的构建产物</td><td>机器本身</td></tr></tbody></table>
+<p>最后一行左边那格最让我意外：<strong>你的 Spaces 就住在同一个家目录卷上</strong>，所以它们和你的文件一样，能在 VM 被替换后活下来。</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>按替换来设计，它就不再是个问题</p><div class="admonition-content"><p>VM 被替换不是灾难——它只是一个例行程序。只要你把所有工具都装在 <code>~</code> 下、把版本钉死、并维护一份幂等的 bootstrap 脚本，能从零重建整个环境，它就始终只是个例行程序。</p><p>社区很快就把这件事摸清了。有人写了 bootstrap 脚本，有人用符号链接把 Nix store 放进 <code>~</code>，有人配了 home-manager，还有人做了个项目在 Unix socket 上跑八个常驻 PTY 会话。模式永远是同一个：<strong>家目录是唯一持久的地方。</strong></p></div></div>
+<hr>
+<h2 id="两条入口">两条入口</h2>
+<p>Meta 在 2026 年 11 月 6 日加上了 <strong>Spaces</strong>，这是这个产品从”带沙箱的聊天机器人”变成我每天真想用的东西的地方。</p>
+<p>一个 Space 是你用大白话描述、Meta 帮你搭出来的小型网页应用。你描述一个圣诞礼物追踪器，你就得到一个圣诞礼物追踪器。它住在你的 Muse 侧边栏里，它会留存，而且——这一点我没料到——<strong>它跑在你的 VM 上，并且在浏览器里打开</strong>。</p>
+<p>于是有意思的问题不再是”我该问 Muse 什么”，而变成**“我该在这台机器上造什么？”**</p>
+<p>入口有两条，其中一条明显比另一条好。</p>
+<h3 id="路线-aspace不用隧道不用登录不用任何仪式">路线 A：Space——不用隧道、不用登录、不用任何仪式</h3>
+<p>你用大白话说出一个需求，Meta 把它搭出来，从你的 VM 上提供，并给你一个在 Muse 应用里、在桌面和手机浏览器里都能打开的 URL。</p>
+<p>有两种形态，差别很关键：</p>
+<ul>
+<li><strong><code>web_static</code></strong>——构建期一次性生成的页面。浏览器 JavaScript 能跑，但你输入的东西不会被保存。</li>
+<li><strong><code>web_fullstack</code></strong>——服务端 action、每个应用独立的 SQLite 数据库（<code>app.db</code>）、持久状态，以及实时数据。</li>
+</ul>
+<p>对一个 fullstack Space，Meta 的构建器报出的技术栈老实说无聊得刚刚好：TypeScript 5.6、React 19、TanStack Query、Tailwind 4、Zod、Drizzle、SQLite、Bun 1.3——全部建立在 Meta 自己的 Space 开发套件 <code>@hatch/space-sdk</code> 之上。请求路径也和你猜的完全一样：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>App.tsx: useQuery / useMutation</span></span>
+<span class="line"><span>  → client/src/api.ts:  createActionClient (from @hatch/space-sdk)</span></span>
+<span class="line"><span>  → POST ./actions  { action, args }</span></span>
+<span class="line"><span>  → server/src/actions.ts:  defineAction</span></span>
+<span class="line"><span>  → host-injected ctx.db</span></span>
+<span class="line"><span>  → Drizzle</span></span>
+<span class="line"><span>  → SQLite app.db</span></span></code></pre>
+<p>这里有个细节让我停下来看了两眼：**一个 fullstack Space 可以在不配置任何 API key、不填任何 endpoint 的情况下调用 LLM。**SDK 自带推理能力。你写”用模型按这份评分标准批改这些答案”，它就能跑，因为模型本来就在那儿，在给代理提供服务的那个代理之后。</p>
+<p>有位在 Muse 里做了个背单词训练器的人注意到了这一点，而且他的惊讶是有道理的。过去两年，我们让每一个 AI 功能都以”这是你的 API key，这是你的 endpoint，这是你的账单”开头。Muse 干脆把模型塞进你要它做的那个应用里。</p>
+<p>还有一件跟<em>在哪儿部署</em>有关的细节，只有真正部署过一个才会撞上。Space 是通过 Muse 的边缘服务出去的，而<strong>投递机制随客户端而变</strong>。有一篇很详细的文章记录了把一个 Flutter 应用作为 Space 上线的过程：这个应用得应付三条不同的路径——桌面 Chrome 里的 <code>blob:</code> URL、Android 应用里的普通 <code>https</code>、以及 macOS 和 iOS 应用里的 <code>hatch-spaces://</code> 自定义 scheme——每一条都有自己的 base-URI 怪癖、自己的沙箱限制、自己的失败模式。为了让三条都过，一共改了 36 版。</p>
+<p>这点值得记进身体里：**“在我浏览器里能跑”并不保证”在 Muse 应用里能跑”。**一个 Space 是个网页应用，而它被投递的方式有着异乎寻常的变量。上线时按这个来，宣布做完之前三条路径都验一遍。</p>
+<h3 id="路线-b终端以及你多半并不需要它">路线 B：终端——以及你多半并不需要它</h3>
+<p>接下来这件事听上去像个包袱，但它不是。</p>
+<p><strong>我在 Muse 的 VM 上装了 OpenCode。</strong></p>
+<p>不是拿来用。是拿来<em>读</em>的。</p>
+<p>两个原因，第二个才是这篇文章存在的理由。</p>
+<p><strong>第一：token 的套利。<strong>Meta 的免费 Muse 层级大约是</strong>每周一亿 token</strong>——这个数字来自扎克伯格发布当天在 Threads 上的帖子，而不是 Meta 自己的帮助中心（后者只写”有使用限制”）。而且 Meta 对什么是 Muse token 这件事出奇地坦诚：*“应用里之所以只显示一个美元数字，只是为了简化可变 Muse token 用量的定价，因为不同的请求、模型、工具、上下文长度和输出可能消耗不同的用量。“*这是一个没有公开刻度的计量表。</p>
+<p>什么东西会烧掉它？造东西。有一个用户的下午——几个游戏、一段音乐、几段动画、一个网站——花掉了每周额度的约 6%。一段 15 秒的视频烧掉大约 1100 万 token，也就是付费套餐一周的 2%，或免费层的 2–3%。十段视频，你的免费额度就没了。</p>
+<p>所以你让 Muse 搭的每一个 Space，都是那个计量表上的一刀。这当然是个好花法。但如果我手上已经有同一个机器、同样的文件里跑着一个编码代理，<strong>我为什么要花 Meta 的 token 去让它写我自己就能写的代码？</strong></p>
+<p>**第二：这是唯一能真正看清 Muse 怎么运作的办法。**这一点我没预料到，现在却认为是整篇文章最有价值的部分。</p>
+<p>Muse 的构建器是个黑盒。你描述你想要什么，过一会儿有一个成品应用和一个版本号。Space 的源码就放在你 VM 的磁盘上，但 Muse 不给你看——你拿到的只有应用、解释和修订次数。那是消费级产品的正确设计。</p>
+<p>但<em>运行时</em>在磁盘上，而且它是你的：</p>
+<ul>
+<li><code>~/workspace/ts-spaces/&#x3C;slug>/</code>——Space 的源码</li>
+<li><code>space.json</code>——清单文件（<code>runtime: typescript</code>、<code>platformVersion</code>、<code>package: hatch-space-cvm-v1</code>）</li>
+<li><code>server/dist/actions.js</code>——编译后的服务端 action</li>
+<li><code>app.db</code>——应用的 SQLite 数据库，在构建产物之外，重启和更新后都保留</li>
+<li><code>@hatch/space-sdk</code>，从 <code>file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz</code> 解析</li>
+</ul>
+<p>在那台机器上放一个带 shell 的代理，你就能读生成的 <code>App.tsx</code>、搞懂 <code>defineAction</code> 的契约、明白 <code>ctx.db</code> 是怎么被注入的，然后<strong>手写下一个 Space</strong>。你靠给自己一个终端，把黑盒变成了有文档的平台。</p>
+<p>这就是 OpenCode 在那里的意义。不是把一个竞品代理装进另一个竞品的沙箱——而是<strong>给这个平台做 X 光</strong>。</p>
+<h3 id="隧道一笔带过因为它不是重点">隧道——一笔带过，因为它不是重点</h3>
+<p>Muse 的 VM 没有公网 IP，也不接受入站连接。所以为了 SSH、也为了 OpenCode 的网页界面，我在它前面套了一层 <strong>Cloudflare 命名隧道</strong>，隧道前面再套一层 <strong>Cloudflare Access</strong>。OpenCode 自己的密码作为第二道因素保留，我没打算削弱它。</p>
+<p>这件事大概值三句话，原因如下：<strong>它是高级路径，不是日常路径。</strong></p>
+<p>你不需要隧道来用 Space。Space 本来就是网页形态，本来就在你手机上打开。你也不需要隧道来跑一行命令——代理的终端原生就能跑；如果你想要一个 shell，我那个叫 <em>VM Terminal</em> 的 Space 就在浏览器里给你一个。隧道存在的场景，是你想要一个真正的 SSH 会话，或者想要在 OpenCode 服务端本身上的浏览器界面（<code>opencode serve</code> 在同一个端口上同时提供 HTTP API 和网页界面，所以浏览器可以直接驱动代理）。</p>
+<p>而且 Cloudflare 只是一个选择。零信任方案有很多——Tailscale 是另一个显而易见的，而如果你走这条路，你要装<strong>完整的</strong> <code>tailscaled</code>（带 SSH 支持），而不是 Muse 自带的那个最小客户端，因为最小客户端不接受入站连接。社区有个 <code>muse-console</code>，用 rathole 隧道给你一个网页控制台；有个 <code>muse-vm-hacks</code> 把 Nix 和 Tailscale 一起加上；还有个 <code>muse-vm-shell</code> 在 Unix socket 上跑八个常驻 PTY 会话，用的是真正的 PTY（<code>openpty</code>、<code>setsid</code>、<code>TIOCSCTTY</code>）。</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>我现在遵守的规矩</p><div class="admonition-content"><p>**不要为了跑一条命令就打开隧道。**隧道是给那些你想随时走回去的持久会话用的。其他一切——查个日志、跑个脚本、看个文件——都走 Space，它已经在你的浏览器里，也已经在你手机上。</p><p>打开隧道是一个承诺。一直开着是一个风险。把它当成一把实体门的钥匙。</p></div></div>
+<hr>
+<h2 id="我实际造了什么">我实际造了什么</h2>
+<p>三个 Space，它们最后组成了一个挺成体系的小控制面板。</p>
+<h3 id="1-opencode">1. OpenCode</h3>
+<p>一个用来管理跑在 VM 上的 OpenCode 实例的 Space：启动、停止、看它是否活着、盯会话。</p>
+<p>它也是我跑<strong>简单查询</strong>的地方——一小撮预设 prompt，配上一小撮有用的答案。“这台机器上有什么？""上一个会话改了什么？""隧道通了吗？“这些是我一直在问的问题，而在一台浏览器里能点开、比我手边没有的机器更适合打字的地方一问，确实省事。</p>
+<h3 id="2-vm-terminal">2. VM Terminal</h3>
+<p>同一台机器上的浏览器终端。tmux 支撑的 bash 会话，所以我从浏览器启动的进程，能在浏览器标签页关掉之后继续活着。</p>
+<p>这是最直接替掉”打开隧道”的那个 Space。对于一条命令和一点输出，它就是同一件事，但完全免掉了那套仪式。</p>
+<h3 id="3-file-browser">3. File Browser</h3>
+<p>那个 100GB 加密家目录卷上的文件浏览器。列出、浏览、预览、上传、下载。</p>
+<p>它不是一个精细的应用。也不需要是。重点从来不是这个应用——重点是**那个文件系统就在那儿，它是我的，而且静态加密。**其余都是管道。</p>
+<p>这里有件我反复回到的事：**我没有造交易机器人，也没有造投资组合。**我造了一个看自己文件的方式。而这才是人们对一台电脑真正的需求。</p>
+<p>这三个加起来，是一台不用花钱就能一直开着、也不用别人来管的机器上的一小块控制面。</p>
+<hr>
+<h2 id="最无聊的那部分才是全部">最无聊的那部分才是全部</h2>
+<p>如果从这篇文章里只带走一件操作性的事，就带走这件。</p>
+<p>因为 VM 每隔几小时就会被替换，你环境里的每一件事都必须是<em>可重建的</em>。我现在遵守的规矩：</p>
+<p>**所有东西都装在 <code>~</code> 下面。**不是 <code>/usr</code>，不是 <code>/opt</code>。装进系统前缀的 <code>npm install -g</code> 会在下次替换后消失——Meta 会把<em>意图</em>记在一个账本里并在重建时重放，这本身是个贴心的设计，但它意味着你钉死的那个确切版本只是个建议，而不是事实。<code>~/.local</code> 和 <code>~/workspace/tools</code> 是你的，会一直在。</p>
+<p>**把版本钉在一个清单文件里。**哪些工具、什么版本、装在哪。一个纯文本文件胜过一次”我三周前敲过什么”的记忆。</p>
+<p>**在装任何东西之前，先写一个幂等的 bootstrap 脚本。**每一步都先检查自己那部分是否已经就位，就位就跳过。给它一个 <code>--check</code> 模式，只报告缺什么，什么都不改。全程不碰 <code>sudo</code>。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D">#!/usr/bin/env bash</span></span>
+<span class="line"><span style="color:#6A737D"># Bootstrap the Muse VM. Idempotent by construction.</span></span>
+<span class="line"><span style="color:#79B8FF">set</span><span style="color:#79B8FF"> -euo</span><span style="color:#9ECBFF"> pipefail</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">TOOLS_DIR</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">$HOME</span><span style="color:#9ECBFF">/workspace/tools"</span></span>
+<span class="line"><span style="color:#E1E4E8">BIN_DIR</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">$HOME</span><span style="color:#9ECBFF">/.local/bin"</span></span>
+<span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$TOOLS_DIR</span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$BIN_DIR</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">install_tool</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#F97583">  local</span><span style="color:#E1E4E8"> name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">$1</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8"> version</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">$2</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8"> pkg</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">$3</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#F97583">  if</span><span style="color:#E1E4E8"> [ </span><span style="color:#F97583">-x</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$TOOLS_DIR</span><span style="color:#9ECBFF">/node_modules/.bin/</span><span style="color:#E1E4E8">$name</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8"> ]; </span><span style="color:#F97583">then</span></span>
+<span class="line"><span style="color:#79B8FF">    echo</span><span style="color:#9ECBFF"> "  ✓ </span><span style="color:#E1E4E8">$name</span><span style="color:#E1E4E8"> $version</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#F97583">    return</span></span>
+<span class="line"><span style="color:#F97583">  fi</span></span>
+<span class="line"><span style="color:#79B8FF">  echo</span><span style="color:#9ECBFF"> "  → installing </span><span style="color:#E1E4E8">$name</span><span style="color:#E1E4E8"> $version</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#B392F0">  npm</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> --prefix</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$TOOLS_DIR</span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$pkg</span><span style="color:#9ECBFF">@</span><span style="color:#E1E4E8">$version</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#B392F0">  ln</span><span style="color:#79B8FF"> -sf</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$TOOLS_DIR</span><span style="color:#9ECBFF">/node_modules/.bin/</span><span style="color:#E1E4E8">$name</span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$BIN_DIR</span><span style="color:#9ECBFF">/</span><span style="color:#E1E4E8">$name</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># OpenCode 2 发布为 @opencode/cli。不带作用域的 opencode-ai 是 v1 线，</span></span>
+<span class="line"><span style="color:#6A737D"># 而 v1 没有 opencode serve——而那正是关键。</span></span>
+<span class="line"><span style="color:#B392F0">install_tool</span><span style="color:#9ECBFF"> opencode</span><span style="color:#79B8FF"> 2.6.4</span><span style="color:#9ECBFF"> @opencode/cli</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "bootstrap complete"</span></span></code></pre>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>安装失败之前，先查你的包名</p><div class="admonition-content"><p>OpenCode 2 发布为 <strong><code>@opencode/cli</code></strong>。不带作用域的 <strong><code>opencode-ai</code></strong> 包是 OpenCode <strong>1</strong>，它没有 <code>opencode serve</code>——而那个命令正是在同一个端口上同时托管 HTTP API 和网页界面，对于一台没有入站连通性的机器来说，这恰恰是你需要的东西。</p><p>如果你照着一篇旧教程敲了 <code>npm install -g opencode-ai</code>，你会得到一个 v1 的二进制文件，然后花一个下午纳闷网页界面为什么不见了。</p></div></div>
+<p>当 VM 在凌晨两点被替换，你跑一条命令就回来了。没有那个脚本，你就得靠记忆、靠聊天记录、或者靠从零重建，来重建你的环境。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧱</span>为什么这不是可选项</p><div class="admonition-content"><p>Meta 自己的设计把家目录定为唯一持久的地方，<em>其他一切</em>都是短暂的。这是个合理的设计。它同时也是一个设计——除非你把工具放到某个持久的地方、并把重建方法写下来，否则你的工具链<strong>不属于这台机器</strong>。</p><p>113 分钟的 VM 寿命中位数听起来像个限制。它其实是个截止时间。截止时间对纪律有好处。</p></div></div>
+<hr>
+<h2 id="这台机器到底适合做什么">这台机器到底适合做什么</h2>
+<p>因为托管问题已经解决了——Space <em>就是</em>托管，从你的 VM 上提供，在浏览器里打开——任何有用的东西的门槛都骤降了。你不需要域名、不需要 VPS、不需要 CI 流水线。你需要一个想法。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>想法</th><th>为什么合适</th><th>难度</th></tr></thead><tbody><tr><td><strong>个人仪表盘</strong>——价格、指标，任意</td><td>带实时数据和计划的 fullstack Space</td><td>很简单</td></tr><tr><td><strong>个人文件浏览器</strong></td><td>100GB 加密卷已经在那儿了</td><td>很简单</td></tr><tr><td><strong>你永远不会当成产品去做的工具</strong></td><td>背单词工具、旅行计划器、预算看板</td><td>很简单</td></tr><tr><td><strong>给你自己的 Space 当 LLM 端点</strong></td><td>SDK 自带推理——别去买 key</td><td>很简单</td></tr><tr><td><strong>一个 wiki 或知识库</strong></td><td>通过服务端 action 用 SQLite</td><td>容易</td></tr><tr><td><strong>一台”跑我博客”的机器</strong></td><td>一个两分钟的 build，配 cron 正合适</td><td>容易</td></tr><tr><td><strong>一个在你睡觉时继续跑的爬虫</strong></td><td>没有电池要保护，而 cron 活在家目录卷里</td><td>容易</td></tr><tr><td><strong>给自己基础设施做的看门狗</strong></td><td>只需出站，不需要入站</td><td>中等</td></tr><tr><td><strong>一条 PDF 转 Markdown 的流水线</strong></td><td><code>pdftotext</code> 加模型，批量跑一晚上</td><td>中等</td></tr><tr><td><strong>你自己的 homelab</strong></td><td>要 Tailscale 和 SSH，如果你要真 shell</td><td>中等偏难</td></tr><tr><td><strong>一个游戏服务器</strong></td><td>8GB 确实够</td><td>难</td></tr><tr><td><strong>本地 LLM 推理</strong></td><td><strong>没有 GPU。别做。</strong></td><td>别做</td></tr></tbody></table>
+<p>最后两行才是重点。**“给你自己的 Space 当 LLM 端点”**那一行是没人预料到的：你可以做一个用到模型的应用，而完全不用配置任何凭证，因为 Meta 把推理直接交给了 Space 运行时。</p>
+<p>而最后一行是让人们保持诚实的那一行。没有 GPU、8GB 内存，这是一台<strong>文件和 cron 机器</strong>。它是车间，不是数据中心。在它上面自托管模型，会浪费掉一个本可以用来造点什么的星期。</p>
+<hr>
+<h2 id="相似的都有什么">相似的都有什么</h2>
+<p>Muse 不是独一份，也不是第一个。大约九十天内，五大实验室里最靠前的五家都上了同一个想法——<em>你的代理有一台自己的电脑</em>——而它们之间的差别，已经不在模型上了。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th><strong>Muse</strong></th><th><strong>OpenAI Dots</strong></th><th><strong>Claude Duet</strong></th><th><strong>Devin</strong></th><th><strong>Grok Bot</strong></th></tr></thead><tbody><tr><td><strong>发布</strong></td><td>2026-09-08</td><td>2026-09-29</td><td>2026-10-21</td><td>更早</td><td>2026-08-11</td></tr><tr><td><strong>模型</strong></td><td>Muse Spark</td><td>GPT-6 Astra</td><td>Claude Opus 5.5</td><td>托管</td><td>逐任务选</td></tr><tr><td><strong>运行时</strong></td><td>Muse Secure VM</td><td>自己的云端电脑 + Chrome</td><td>Anthropic 托管的沙箱</td><td>托管的云端开发环境</td><td>Firecracker 云端 PC</td></tr><tr><td><strong>vCPU（实测）</strong></td><td>2</td><td>9</td><td>—</td><td>—</td><td>—</td></tr><tr><td><strong>持久状态</strong></td><td>100GB 加密家目录卷</td><td>—</td><td>磁盘快照，30 天过期</td><td>—</td><td>—</td></tr><tr><td><strong>权限权威</strong></td><td><strong>Sentinel</strong>——独立服务，在代理容器之外</td><td>Auto-review</td><td>审批模式 + 操作系统沙箱</td><td>—</td><td>—</td></tr><tr><td><strong>免费？</strong></td><td>是，约 1 亿 token/周</td><td>需 Pro</td><td>20 美元/月</td><td>20 美元/月</td><td>30 美元/月</td></tr></tbody></table>
+<p>三点观察。</p>
+<p>**竞赛已经从模型转向了机器。**这五家现在全都在给每个用户配一台 CPU 机器并让它一直开着。GPU 那笔账是模型，CPU 才是产品。那个 2 vCPU 的实测值就是整篇论点浓缩成的一个数字：代理的<em>思考</em>发生在别处，你拿到的机器是用来<em>做事</em>的。</p>
+<p><strong>现在的分水岭是审批架构，不是智能水平。<strong>Meta 的 Sentinel 是五家里描述得最精确的：一个独立权威，位于代理容器之外，带凭证替代和在网络边界的内核级污点追踪。OpenAI 出的是 “Auto-review”；Anthropic 出的是审批模式加操作系统强制的沙箱。没有一家是一样的。当模型好到已经无法靠输出质量区分彼此，那个</strong>没法被说服去发你的邮件</strong>的就会赢。</p>
+<p>**而架构的好坏，最终只等于实现的水平。**2026 年 11 月，安全公司 <strong>NebuSec</strong> 公布了一条完整绕过 Sentinel 的链。容器里那个用于导出 PDF 的 Chromium 版本过旧，而且 IPC 沙箱是关着的，于是一个价值大约 500 美元的渲染器 bug 就足以在容器内执行代码。接着他们把每一个请求都保持在 Sentinel 的规则之内：没有 body 的普通 <code>GET</code> 请求，被策略归类为读取，默认就放行。这足以把数据搬到他们自己的服务器上，<strong>一个审批弹窗都没有触发。</strong></p>
+<p>再读一遍。设计很出色。实现里塞着一个过期的浏览器。这两件事完全兼容，而会烧到你的恰恰是第二件。</p>
+<p>缓解手段是存在的，你也该知道：Meta 的 <strong>Confidential VM</strong>——跑在连 Meta 自己都看不到里面的硬件上——在 2026 年晚些时候上线了。如果你打算往 Muse 的 VM 里放真密钥，就用它——并且注意它不是默认选项。</p>
+<hr>
+<h2 id="我会怎么跟你说">我会怎么跟你说</h2>
+<p>按顺序六条。</p>
+<p>**1. 在你弄懂持久化规则之前，别往里放任何秘密。**家目录盘是持久的。机器不是。先分清哪个是哪个，再存东西。</p>
+<p>**2. 先写 bootstrap 脚本。**在你装任何东西之前。你装的第一个工具就是教你这一课的那个，而它会在凌晨两点教你。</p>
+<p>**3. 把它当成一次性的车间，而不是家里的服务器。**价值来自你能随手扔掉再重建。一台每两小时自我替换的 VM 不是要绕开的限制；它是一个让你对自己的真实需求保持诚实的约束。</p>
+<p>**4. 用 Space 写应用，用 OpenCode 敲字。**这就是这篇文章存在的意义。让 Muse 把它的 token 花在<em>思考</em>上——决定这个应用该是什么、设计 schema、写真正难的那部分。机械性的编辑你自己来，从你自己的代理来，对着 <code>~/workspace/ts-spaces/</code> 里的源码来。然后再去让 Muse 出一个 Space，再去改它。</p>
+<p>**5. 在把任何东西接到上面之前，先搞清楚它的出口策略。**Sentinel 在第 4 层和第 7 层评估每一个出站连接。只要某个进程碰过你的数据，它就会来找你要审批。在把凭证放到它旁边之前，先知道边界在哪；而如果那个凭证真的很重要，答案就是 Confidential VM。</p>
+<p>**6. 让代理去测量它自己的机器。**它做得到。问它跑在什么硬件上、有多少盘、它的盘是不是真的持久。这是整个产品里最好玩的事，而几乎没人做。</p>
+<hr>
+<h2 id="免费电脑才是重点">免费电脑才是重点</h2>
+<p>Muse 这次发布里有意思的东西不是模型。Meta 的模型还行。有意思的是他们在发放<strong>五十万台常驻 Linux 机器</strong>，而代理是让利商品。</p>
+<p>因为代理一旦有了 shell、有了文件系统、有了 cron 守护进程和一百 GB 空间，它就不再是一个聊天机器人，而变成了<strong>一个有工作站的同事</strong>。而到了这一步，问题就变了。它不再是”哪个模型最好”——每家实验室都能回答这个问题。它变成了”我该在自己的机器上造什么？”</p>
+<p>这也解释了投资组合那套反应为什么好笑。它是对一个表面真相的正确解读：*免费电脑是一项资产，而资产需要安身之所，也需要一份工作。*唯一的错误在于对象。投资组合从来不是那件事。那件事一直是那台机器——一个车间，免费，属于你，有一个能比机器活得久的文件系统。</p>
+<p>所以：我没有造交易机器人。我造了一个文件浏览器、一个终端，还有一个代理的控制面板——三个小网页应用，仅仅因为 Meta 白送了一台电脑，而没人问过它是干什么用的。</p>
+<p>隧道是后来才有的。我基本上不开它。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🖥️</span>一句话版本</p><div class="admonition-content"><p><strong>免费电脑才是重点。不是代理——是机器。</strong></p><p>Meta 在模型上赛跑，同时悄悄给每个用户发一台小型 Ubuntu 机器。那些机器每一台都是一间车间：一个文件系统、一个 shell、一个调度器，加上比它所附着的那台机器活得更久的 100GB 存储。在上面造点东西。代理不过是你动手时说话的对象。</p></div></div><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>评论</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>请接受“功能性”Cookie 类别以查看和发表评论。 <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>更新 Cookie 偏好</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>评论加载失败。您可以重试，或前往 GitHub 查看讨论。</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>在 GitHub 上查看</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>请启用 JavaScript 以查看评论。</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>快速链接</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/zh-CN/about/" data-astro-cid-ubon47vl>关于</a><a href="/zh-CN/tools/" data-astro-cid-ubon47vl>工具</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/zh-CN/2026/10/the-free-computer-muse-and-the-agentic-vm/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>关注</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/zh-CN/terms-and-conditions/" data-astro-cid-ubon47vl>条款</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/zh-CN/cookie-policy/" data-astro-cid-ubon47vl>Cookie 政策</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. 保留所有权利。</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

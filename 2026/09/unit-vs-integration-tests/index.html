@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>Unit vs Integration Tests: The Boundary Is the Whole Argument - Decoding Digital Anomalies</title><meta name="description" content="Every team argues about unit versus integration tests, and almost every argument is secretly about something else: what counts as a unit, what a mock is allowed to hide, how much confidence a green build should buy — and which profession is speaking, because a tester's integration test (SIT, black-box, in a test cycle) is not an engineer's integration test (code-level, in CI). This post defines both terms from both chairs, lays out the comparison that actually matters, walks the pyramid, trophy, and honeycomb, names the failure modes on both sides, and closes with decision rules."><meta property="og:title" content="Unit vs Integration Tests: The Boundary Is the Whole Argument - Decoding Digital Anomalies"><meta property="og:description" content="Every team argues about unit versus integration tests, and almost every argument is secretly about something else: what counts as a unit, what a mock is allowed to hide, how much confidence a green build should buy — and which profession is speaking, because a tester's integration test (SIT, black-box, in a test cycle) is not an engineer's integration test (code-level, in CI). This post defines both terms from both chairs, lays out the comparison that actually matters, walks the pyramid, trophy, and honeycomb, names the failure modes on both sides, and closes with decision rules."><meta property="og:type" content="article"><meta property="article:published_time" content="2026-09-05T00:00:00.000Z"><meta property="article:modified_time" content="2026-09-05T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/2026/09/unit-vs-integration-tests/"><meta property="og:image" content="https://neo01.com/og/posts/2026/09/unit-vs-integration-tests.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Unit vs Integration Tests: The Boundary Is the Whole Argument - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Unit vs Integration Tests: The Boundary Is the Whole Argument","name":"Unit vs Integration Tests: The Boundary Is the Whole Argument","url":"https://neo01.com/2026/09/unit-vs-integration-tests/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/2026/09/unit-vs-integration-tests/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"Every team argues about unit versus integration tests, and almost every argument is secretly about something else: what counts as a unit, what a mock is allowed to hide, how much confidence a green build should buy — and which profession is speaking, because a tester's integration test (SIT, black-box, in a test cycle) is not an engineer's integration test (code-level, in CI). This post defines both terms from both chairs, lays out the comparison that actually matters, walks the pyramid, trophy, and honeycomb, names the failure modes on both sides, and closes with decision rules.","datePublished":"2026-09-05T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/09/unit-vs-integration-tests.jpg"],"keywords":["Testing","Unit Tests","Integration Tests"],"articleSection":["Development"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/l/"},{"@type":"ListItem","position":3,"name":"Development","item":"https://neo01.com/categories/development/"},{"@type":"ListItem","position":4,"name":"Unit vs Integration Tests: The Boundary Is the Whole Argument","item":"https://neo01.com/2026/09/unit-vs-integration-tests"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/09/unit-vs-integration-tests/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/09/unit-vs-integration-tests/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/09/unit-vs-integration-tests/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/09/unit-vs-integration-tests/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/09/unit-vs-integration-tests/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Unit vs Integration Tests: The Boundary Is the Whole Argument - Decoding Digital Anomalies"><meta name="twitter:description" content="Every team argues about unit versus integration tests, and almost every argument is secretly about something else: what counts as a unit, what a mock is allowed to hide, how much confidence a green build should buy — and which profession is speaking, because a tester's integration test (SIT, black-box, in a test cycle) is not an engineer's integration test (code-level, in CI). This post defines both terms from both chairs, lays out the comparison that actually matters, walks the pyramid, trophy, and honeycomb, names the failure modes on both sides, and closes with decision rules."><meta name="twitter:image" content="https://neo01.com/og/posts/2026/09/unit-vs-integration-tests.jpg"><meta name="twitter:image:alt" content="Unit vs Integration Tests: The Boundary Is the Whole Argument - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>Decoding Digital Anomalies</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Tools</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>About</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="Search" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/09/unit-vs-integration-tests/" class="lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/09/unit-vs-integration-tests/" class="lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="header-category-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="header-category-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="header-category-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="header-category-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Blog</a><a href="/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Tools</a><a href="/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>About</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>Categories</div><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="drawer-nav-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="drawer-nav-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="drawer-nav-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="drawer-nav-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/09/unit-vs-integration-tests/" class="drawer-lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/09/unit-vs-integration-tests/" class="drawer-lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">Unit vs Integration Tests: The Boundary Is the Whole Argument</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-09-05T00:00:00.000Z">9/5/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/development" class="_categoryTag_yeftz_37">Development</a></div><div class="_tags_yeftz_51"><a href="/tags/testing/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Testing</a><a href="/tags/unit-tests/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Unit Tests</a><a href="/tags/integration-tests/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Integration Tests</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1 _singleTab_qdbud_57 _active_qdbud_51" data-tab="toc" aria-pressed="true">Contents</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-a-unit-test-actually-is" data-toc-link="what-a-unit-test-actually-is">What a Unit Test Actually Is</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-an-integration-test-actually-is" data-toc-link="what-an-integration-test-actually-is">What an Integration Test Actually Is</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-comparison-that-matters" data-toc-link="the-comparison-that-matters">The Comparison That Matters</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#pyramid-trophy-honeycomb" data-toc-link="pyramid-trophy-honeycomb">Pyramid, Trophy, Honeycomb</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#failure-modes-on-both-sides" data-toc-link="failure-modes-on-both-sides">Failure Modes on Both Sides</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#decision-rules-which-test-to-write" data-toc-link="decision-rules-which-test-to-write">Decision Rules: Which Test to Write</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-testers-chair-same-words-different-job" data-toc-link="the-testers-chair-same-words-different-job">The Tester’s Chair: Same Words, Different Job</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-playbook" data-toc-link="the-playbook">The Playbook</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#closing" data-toc-link="closing">Closing</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>Ask five engineers to define a unit test and you will get five definitions, three of which contradict each other. One says a unit test tests one class. Another says it tests one behaviour, however many classes that takes. A third says the defining feature is speed — if it runs in milliseconds and touches no network, it is a unit test. A fourth, usually the one who has been paged at 3 a.m., says the definition does not matter and what matters is whether the suite catches the bug before the customer does.</p>
+<p>Now ask a tester. She does not write unit tests and cannot see them — the code is a black box to her, and properly so. When she says “integration test” she means something else entirely: system integration testing, SIT, in a shared environment, weeks before release, walking a business flow from the UI through three systems and out the other side. Same words, different job, different building. Half the arguments about testing strategy are two professions using one vocabulary for two different activities and each assuming the other is being obtuse.</p>
+<p>Martin Fowler, who has been refereeing this argument for decades, concedes the terminology itself is part of the problem:</p>
+<blockquote>
+<p>“The terms ‘unit test’ and ‘integration test’ have always been rather murky, even by the slippery standards of most software terminology.”
+— Martin Fowler, <em>On the Diverse And Fantastical Shapes of Testing</em> (2021)</p>
+</blockquote>
+<p>The fourth engineer is closest to right, but only closest. The definition matters because it decides what you write on Monday morning. Teams that cannot agree on where the unit ends end up with suites that are simultaneously too slow to run and too shallow to trust: thousands of mock-heavy tests that verify nothing real, plus a handful of integration tests so broad that when one fails, nobody can tell which of the forty components involved actually broke.</p>
+<p>This post is the argument, settled as far as it can be settled. It defines both terms from the engineer’s chair and the tester’s chair, shows the comparison tables that should drive the choice, walks the three famous shapes — pyramid, trophy, honeycomb — names the failure modes on each side, and closes with decision rules. It complements two earlier posts on this site: <a href="/2025/01/ugly-unit-tests-a-collection-of-testing-horrors/">Ugly Unit Tests</a>, which catalogued how unit tests go wrong, and <a href="/2018/12/test-doubles-mock-stub-fake-spy/">Test Doubles</a>, which covered mocks, stubs, fakes, and spies. This one is about the boundary itself.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">📝</span>The one-sentence version</p><div class="admonition-content"><p>A <strong>unit test</strong> verifies one piece of logic in isolation, with its collaborators replaced or absent. An <strong>integration test</strong> verifies that real pieces work together across a real boundary — a database, a queue, an HTTP call, a file system. Everything else is commentary about where you draw the line.</p></div></div>
+<h2 id="what-a-unit-test-actually-is">What a Unit Test Actually Is</h2>
+<p>Martin Fowler’s definition remains the cleanest: a unit test is a test of a small piece of code, written by the programmer, fast to run. Three properties do the work in that sentence. <em>Small</em> — the scope is narrow enough that a failure points at one place. <em>Written by the programmer</em> — it lives next to the code, runs in the same loop, and is part of writing the code rather than auditing it afterwards. <em>Fast</em> — milliseconds, so the whole suite runs on every save, not on a schedule.</p>
+<p>The fight is over “small”. There are two schools, and Fowler named them years ago:</p>
+<ul>
+<li><strong>Solitary unit tests</strong> isolate the unit completely. Every collaborator is replaced with a test double. If the class under test talks to a repository, a clock, and a pricing engine, all three are mocked. The test verifies the unit’s logic and nothing else — which is precisely its strength and precisely its blindness.</li>
+<li><strong>Sociable unit tests</strong> let the unit bring its real collaborators along, as long as they are fast and in-process. The service calls the real pricing engine, which calls the real discount rules. Only the slow or external things — database, network, file system — are replaced. The test verifies a behaviour, not a class.</li>
+</ul>
+<p>Neither school is wrong; they optimise for different things. Solitary tests localise failure perfectly and break every time you refactor an internal seam. Sociable tests survive refactoring and occasionally fail for a reason two classes away from where you are looking. The practical rule most experienced teams converge on: <strong>default to sociable, go solitary only at genuine boundaries</strong> — the places where a collaborator is slow, non-deterministic, or owned by someone else. A unit is not a class. A unit is the smallest piece of behaviour worth specifying on its own.</p>
+<p>What a unit test must never do, in either school, is touch the real outside world. No database, no HTTP, no file system, no sleeping, no reading the wall clock without injecting it. The moment it does, it stops being fast and deterministic, and it stops being a unit test whatever the file is named. That is not pedantry; the entire value of the category is that ten thousand of them run in seconds and give the same answer every time.</p>
+<h2 id="what-an-integration-test-actually-is">What an Integration Test Actually Is</h2>
+<p>An integration test verifies that components work together across a real boundary, with the real thing on at least one side of it. The classic cases:</p>
+<ul>
+<li>Code against a <strong>real database</strong> — the actual schema, actual SQL, actual constraints, usually in a container spun up for the test.</li>
+<li>Code against a <strong>real message queue or event bus</strong>, verifying serialisation, ordering, and acknowledgement behaviour.</li>
+<li>One service calling <strong>another service’s real API</strong>, or a contract test verifying the shape both sides agreed.</li>
+<li>A full request through the <strong>real HTTP stack</strong> — routing, middleware, auth, serialisation — stopping only at the outermost edge.</li>
+</ul>
+<p>The defining property is not size, it is <em>realness at the seam</em>. Integration tests exist because the most expensive bugs in production are rarely logic errors inside a function; they are seam errors between functions that each passed their own tests. The query that works against the mock repository and fails against the real schema because of a column type. The event that serialises fine in the producer’s test and deserialises into nulls in the consumer because someone renamed a field. The transaction that deadlocks only under real isolation levels. No amount of solitary unit testing catches these, because the mock is a statement of what you <em>believe</em> the other side does, and the bug is that your belief is wrong.</p>
+<p>That is the deep asymmetry between the two test types, and it is worth stating plainly: <strong>a unit test verifies your logic against your assumptions; an integration test verifies your assumptions against reality.</strong></p>
+<p>Ham Vocke, in <em>The Practical Test Pyramid</em> on Fowler’s site, warns that even this much agreement is fragile:</p>
+<blockquote>
+<p>“What I mean when I talk about unit tests can be slightly different from your understanding. With integration tests it’s even worse.”
+— Ham Vocke, <em>The Practical Test Pyramid</em> (2018)</p>
+</blockquote>
+<p>He is right, and the widest gap is not between two engineers. It is between the engineer and the tester, which gets its own section below.</p>
+<h2 id="the-comparison-that-matters">The Comparison That Matters</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dimension</th><th>Unit tests</th><th>Integration tests</th></tr></thead><tbody><tr><td>Scope</td><td>One behaviour, in-process</td><td>Across a real boundary</td></tr><tr><td>Speed</td><td>Milliseconds; thousands per second</td><td>Tens to hundreds of milliseconds, sometimes seconds</td></tr><tr><td>Determinism</td><td>Total — same result every run</td><td>Mostly; real infrastructure adds timing and state</td></tr><tr><td>Flakiness</td><td>Near zero if written properly</td><td>The main source of flaky suites</td></tr><tr><td>Failure localization</td><td>Exact — the failing test names the broken logic</td><td>Fuzzy — the failure names a seam, not a culprit</td></tr><tr><td>Confidence per test</td><td>Low — proves logic, not wiring</td><td>High — proves the pieces actually connect</td></tr><tr><td>Cost to write</td><td>Cheap, especially for pure logic</td><td>Expensive — fixtures, containers, seed data</td></tr><tr><td>Cost to maintain</td><td>Breaks on internal refactoring if solitary</td><td>Breaks on schema/contract change, which is the point</td></tr><tr><td>What it cannot see</td><td>Wrong assumptions about collaborators</td><td>Fine-grained logic branches (too slow to enumerate)</td></tr></tbody></table>
+<p>Read the table as a trade, not a ranking. Unit tests buy <em>localization and speed</em>; integration tests buy <em>confidence</em>. A suite with only unit tests is fast and precise and can be green while the system is broken. A suite with only integration tests is trustworthy and slow and, when it fails, sends you hunting. You need both currencies, and the interesting question is only ever the exchange rate.</p>
+<h2 id="pyramid-trophy-honeycomb">Pyramid, Trophy, Honeycomb</h2>
+<p>Three shapes dominate the discussion, and they disagree less than their advocates suggest.</p>
+<p><strong>The test pyramid</strong> (Mike Cohn, popularised by Fowler) says: many unit tests at the base, fewer integration tests in the middle, very few end-to-end tests at the top. The logic is economic — cost and flakiness rise as you climb, so push every test as low as it can go. The pyramid’s weakness is that it counts tests rather than valuing them; a team can satisfy the shape with ten thousand solitary tests that mock away everything interesting.</p>
+<p><strong>The testing trophy</strong> (Kent C. Dodds) flips the emphasis: static analysis at the base, then a <em>large</em> integration layer, fewer unit tests, few end-to-end. Dodds’ argument is that integration tests resemble how the software is actually used, so they give the most confidence per test written — “the more your tests resemble the way your software is used, the more confidence they can give you.” The trophy makes most sense where the logic is thin and the wiring is the product, which describes a great deal of frontend and CRUD work. Guillermo Rauch compressed the whole position into one line that has been quoted ever since:</p>
+<blockquote>
+<p>“Write tests. Not too many. Mostly integration.”
+— Guillermo Rauch</p>
+</blockquote>
+<p><strong>The honeycomb</strong> (Spotify) goes further for microservices: a fat middle of integration tests, thin unit and end-to-end layers. When a service is mostly glue between a database, a queue, and three other services, there is barely any pure logic to unit test; the behaviour <em>is</em> the integration.</p>
+<p>Notice what all three agree on: end-to-end tests stay few, and the argument is only about the ratio between the bottom two layers. The right ratio depends on where your complexity lives. Algorithm-heavy, domain-rich code — pricing engines, parsers, scheduling logic — earns a pyramid. Glue-heavy services earn a honeycomb. The failure is not picking the wrong shape; it is picking a shape by fashion instead of by where your bugs actually come from. Look at your last twenty production incidents. If most were logic errors, you are under-unit-tested. If most were seam errors, you are under-integration-tested. Your incident history is the only honest consultant here.</p>
+<h2 id="failure-modes-on-both-sides">Failure Modes on Both Sides</h2>
+<p><strong>Mock-heavy unit tests that test nothing.</strong> The classic: a service test where every collaborator is a mock, the assertions verify the mocks were called with the expected arguments, and the test passes even if the real collaborators would explode. You have tested that your code does what your code does. <a href="/2025/01/ugly-unit-tests-a-collection-of-testing-horrors/">Ugly Unit Tests</a> called this the “Mock Everything Simulator”, and it remains the most common way unit suites become expensive decoration. The tell: the test breaks on every refactor and has never caught a real bug.</p>
+<p><strong>Testing implementation instead of behaviour.</strong> Asserting on private state, call order, or internal data structures. These tests do not specify what the code should do; they photograph how it currently does it, and then punish you for changing the photograph. A good test fails when behaviour breaks and passes when only implementation changes. If yours does the opposite, it is a liability with a green tick.</p>
+<p><strong>Integration tests that are slow unit tests.</strong> The mirror failure: a test that boots the whole application, seeds a database, and then verifies one pure calculation that could have been a unit test. You pay integration prices — seconds, flakiness, fixture maintenance — for unit-level confidence. The tell: the test would still pass if you replaced the database with a stub, because nothing about the boundary is actually being verified.</p>
+<p><strong>The flaky middle.</strong> Integration tests that share state, depend on execution order, sleep instead of polling, or hit a shared staging environment. A flaky test is worse than no test, because it trains the team to ignore red builds — and a team that ignores red builds has no suite at all, whatever the coverage report says. Google’s testing guidance is blunt about this: flaky tests get fixed or deleted, never tolerated. Quarantine is a waiting room with a deadline, not a retirement home.</p>
+<p><strong>Coverage as a target.</strong> Both layers can be gamed by chasing a percentage. Coverage tells you what code ran during tests, not what was verified. A suite can execute every line and assert nothing. Measure coverage to find untested areas; never reward the number itself.</p>
+<h2 id="decision-rules-which-test-to-write">Decision Rules: Which Test to Write</h2>
+<p>When you sit down to test a piece of work, run these in order. The decision tree first:</p>
+<div class="mermaid">flowchart TB
+    A["What are you trying to prove?"] --> B{"Pure logic?&#x3C;br/>No I/O, no real collaborators"}
+    B -->|Yes| C{"Would a mock hide&#x3C;br/>the bug you fear?"}
+    C -->|No| U["Unit test&#x3C;br/>sociable, enumerate edge cases"]
+    C -->|Yes| I["Integration test&#x3C;br/>real boundary or contract test"]
+    B -->|No| D{"Crosses a boundary you do not own?&#x3C;br/>DB, queue, API, file format"}
+    D -->|Yes| I
+    D -->|No| E{"Risk in the wiring?&#x3C;br/>config, routing, auth, serialisation"}
+    E -->|Yes| I
+    E -->|No| F{"Spans systems or a business flow&#x3C;br/>in a shared environment?"}
+    F -->|Yes| S["SIT / system test&#x3C;br/>the tester's chair"]
+    F -->|No| G{"Business sign-off?"}
+    G -->|Yes| T["UAT&#x3C;br/>business users confirm"]
+    G -->|No| U
+</div>
+<p>The same rules in words:</p>
+<ol>
+<li><strong>Is it pure logic?</strong> Calculations, transformations, validation rules, state machines, parsing. Unit test, sociable style, enumerate the edge cases — this is where unit tests are unbeatable, because you can afford fifty cases.</li>
+<li><strong>Does it cross a boundary you don’t control?</strong> Database schema, queue format, third-party API, file format. Integration test against the real thing, or a contract test if the real thing is someone else’s service. One or two cases, the happy path and the failure that would page you.</li>
+<li><strong>Is the risk in the wiring?</strong> Configuration, dependency injection, routing, serialisation, auth middleware. Integration test through the real stack. Unit tests cannot see wiring at all — the mocks replace exactly the thing that breaks.</li>
+<li><strong>Would a mock hide the bug you’re afraid of?</strong> If yes, it is an integration test. This single question resolves most arguments. Name the failure you fear; if the mock assumes it away, the test is theatre.</li>
+<li><strong>Can you afford to run it on every commit?</strong> If the suite takes forty minutes, people stop running it, and then it protects nothing. Push tests down a layer, parallelise, or split fast and slow suites — but never accept a suite nobody runs.</li>
+</ol>
+<p>And one rule about deletion, because suites only grow: <strong>a test that has never failed for a real reason and breaks on every refactor should be deleted.</strong> Tests are code; they carry maintenance cost; the ones that do not earn it are not safety, they are drag.</p>
+<h2 id="the-testers-chair-same-words-different-job">The Tester’s Chair: Same Words, Different Job</h2>
+<p>Everything above was written from the engineer’s chair, and that is exactly how most of this literature is written — which is why testers read it and feel the argument is not about them. It should be. A tester (QA, test analyst, quality engineer — the title varies, the chair does not) works black-box by design: from requirements, specifications, APIs, screens, and data. She does not know the code’s units, cannot see the unit tests, and should not need to. If a pricing rule is wrong, it is wrong at the screen and in the database, whatever the class diagram says.</p>
+<p>This is where the black-box / white-box distinction earns its keep, because it names <em>how much of the inside you are allowed to see</em> — and the two chairs sit at opposite ends of it:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>What you can see</th><th>Typical tests</th><th>Whose chair</th></tr></thead><tbody><tr><td><strong>White box</strong></td><td>The code itself: branches, internal state, call paths</td><td>Unit tests; coverage-guided test design</td><td>Engineer</td></tr><tr><td><strong>Grey box</strong></td><td>The interfaces, plus selected internals: API responses, logs, database rows, queue messages</td><td>API/interface tests; engineer integration tests; SIT with ledger or log checks</td><td>Both — this is where the chairs meet</td></tr><tr><td><strong>Black box</strong></td><td>Inputs and outputs only; the inside is opaque</td><td>SIT business flows, system/E2E tests, UAT, exploratory testing</td><td>Tester, business users</td></tr></tbody></table>
+<p>Unit testing is white-box by construction: the programmer wrote the code, tests it from inside, and can aim a test at a specific branch. SIT and UAT are black-box by construction: the tester knows the specification and the business outcome, not the implementation — which is a feature, because a black-box test cannot accidentally encode the implementation’s mistakes as expected behaviour. Grey box is the productive middle both chairs already use without naming it: the tester who submits a payment through the UI and then checks the ledger row and the interface file is doing grey-box testing; so is the engineer whose integration test asserts on database state after a request. Naming it matters because grey-box access — read access to logs, tables, and queues in the test environment — is exactly the testability testers ask for and engineers forget to grant.</p>
+<p>So when a tester says “integration test”, she almost never means the code-level test in CI described above. She means <strong>system integration testing — SIT</strong>: the phase where the built system is connected to its real neighbours in a shared environment and exercised end to end. A payment instruction entered in the front office, validated, enriched, settled through the core banking system, reconciled in the ledger, and reported downstream — that journey, across systems owned by different teams, with real interface files, real message formats, and data that resembles production. Add interface and API testing against partner systems, data migration and reconciliation checks (row counts, control totals, balances that must agree to the cent), batch cycles run in sequence, and support for UAT, where business users confirm the system does what they actually asked for. None of that is visible from inside a unit test, and none of it is redundant with one.</p>
+<p>Kent Beck saw the two chairs clearly, decades ago:</p>
+<blockquote>
+<p>“Programmers write unit tests so that their confidence in the operation of the program can become part of the program itself.”
+— Kent Beck, <em>Extreme Programming Explained</em> (1st edition), quoted by Martin Fowler</p>
+</blockquote>
+<p>The programmer’s confidence becomes part of the program. The tester’s confidence is a different substance: confidence that the <em>business</em> works — that the rules as specified, the data as migrated, and the systems as connected produce the outcome the organisation promised its customers. Beck’s sentence has a second half about customers writing functional tests for exactly that reason; in most enterprises, the tester is the customer’s proxy in that sentence.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Engineer’s view</th><th>Tester’s view</th></tr></thead><tbody><tr><td>Unit</td><td>My code, my tests, in CI, milliseconds; I see every line</td><td>Invisible. I neither write nor review these; I only feel their absence as defect leakage</td></tr><tr><td>Integration</td><td>Code against real DB/queue/API in CI; catches seam errors early</td><td>SIT: whole systems connected in a test environment; business flows, interfaces, batches, reconciliation</td></tr><tr><td>System / E2E</td><td>A few smoke tests; expensive, keep the count low</td><td>My home ground: end-to-end scenarios, negative paths, exploratory testing around the script</td></tr><tr><td>UAT</td><td>Someone else’s phase; I fix what comes back</td><td>I prepare data and scenarios, support business users, and triage what they find</td></tr></tbody></table>
+<p>Three consequences follow from the table.</p>
+<p><strong>A tester failure does not localise, and that is information, not incompetence.</strong> When SIT finds that a settlement amount is wrong, the defect could be in validation, enrichment, a reference-data table, an interface mapping, or the migration that loaded last night’s balances. The engineer asks “which unit broke?” and the honest answer is “that is your job to find out — mine was to prove the business outcome is wrong.” Teams that demand tester defects arrive pre-localised are asking testers to do white-box work with black-box access. What testers owe instead is a precise reproduction: exact data, exact steps, expected versus actual, environment, timestamps, correlation IDs. What engineers owe in return is observability — logs, traces, and error messages that make localisation possible in minutes rather than days.</p>
+<p><strong>What testers need from engineers is testability, not test counts.</strong> Stable APIs and interface contracts they can test against without the UI. Test data they can create, reset, and age on demand — a SIT cycle blocked for two weeks waiting for data is a schedule failure disguised as a testing phase. Environments that resemble production in the ways that matter (data volumes, reference data, downstream stubs that behave like the real partner, including its failure modes). Feature flags and clock control, so month-end can be tested on the 12th. And shift-left collaboration: the tester in the room when requirements are written, asking “what happens when the account is closed, the currency is unsupported, the file arrives twice?” — because a question in a workshop costs minutes and the same discovery in SIT costs a cycle. Contract tests deserve special mention here: they are the shared language between the chairs, an executable agreement about an interface that the engineer runs in CI and the tester can read as a specification.</p>
+<p><strong>What engineers miss without testers is the business’s imagination.</strong> Engineers test the paths they built. Testers test the paths the business will actually take, including the ugly ones: negative paths, boundary values from real data shapes (the customer name with an apostrophe, the amount with too many decimals, the legacy account opened in 1987 with a flag nobody documented), duplicate submissions, partial failures mid-flow, and the exploratory testing that no script anticipated — the tester who pokes at the system the way a confused user or a hostile auditor would. A green CI suite proves the code does what the engineers intended. It says nothing about whether the intention was complete.</p>
+<p>None of this makes one layer a substitute for the other. Engineer integration tests in CI catch seam errors in minutes, when they are cheap; SIT catches business-flow, data, and cross-system errors that CI cannot even represent, because the other systems, the migrated data, and the batch sequence do not exist there. The failure mode is duplication without complementarity: testers re-checking at SIT what CI already proved, because nobody showed them the CI evidence; or engineers dismissing SIT as “just manual testing” while their mocks quietly agree with each other. The fix is visibility in both directions — testers can see what the automated layers cover, engineers attend SIT defect triage and feel the cost of a non-localising failure. Each layer should be able to say what it deliberately does <em>not</em> check, because another layer owns it.</p>
+<p>Justin Searls, quoted by Fowler, would tell both chairs to stop arguing about ratios altogether:</p>
+<blockquote>
+<p>“People love debating what percentage of which type of tests to write, but it’s a distraction… Focus on [expressive tests that] run quickly &#x26; reliably, and only fail for useful reasons.”
+— Justin Searls, quoted by Martin Fowler</p>
+</blockquote>
+<h2 id="the-playbook">The Playbook</h2>
+<ul>
+<li><strong>Default sociable.</strong> Unit-test behaviours with real in-process collaborators; mock only slow, external, or non-deterministic boundaries. Reach for <a href="/2018/12/test-doubles-mock-stub-fake-spy/">test doubles</a> deliberately, not by reflex.</li>
+<li><strong>One integration test per seam.</strong> Every database, queue, and external API your code touches gets at least one test against the real thing, run in CI with containers, not against shared staging.</li>
+<li><strong>Keep the fast suite fast.</strong> Unit suite under a minute, ideally under ten seconds. If it grows past that, something in it is not a unit test.</li>
+<li><strong>Fix or delete flaky tests within days.</strong> No exceptions, no quarantine without a deadline and an owner.</li>
+<li><strong>Let incidents set the ratio.</strong> Review the last twenty production bugs quarterly; shift investment toward the layer that would have caught them.</li>
+<li><strong>Delete tests that don’t earn their keep.</strong> A smaller suite people trust beats a larger one people ignore.</li>
+<li><strong>Give testers testability, not test counts.</strong> Resettable test data, stable APIs, contract tests they can read, clock control, and logs with correlation IDs — so a SIT failure localises in minutes.</li>
+<li><strong>Make coverage visible across the chairs.</strong> Testers see what CI already proves and stop re-checking it in SIT; engineers sit in SIT triage and own localisation. Each layer states what it deliberately does not check.</li>
+</ul>
+<h2 id="closing">Closing</h2>
+<p>Unit versus integration was never a contest; it is a division of labour — between layers, and between the engineer and the tester who share the vocabulary. Unit tests tell you <em>where</em> it broke, instantly and precisely. Engineer integration tests tell you <em>whether the seams hold</em>. The tester’s SIT tells you <em>whether the business works</em>, which is the only question the customer ever asked. A team that argues about which one to have is asking the wrong question — the right question is whether each layer is doing the job only it can do, and whether the ratio between them matches where your bugs actually live.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">📝</span>The whole argument in one line</p><div class="admonition-content"><p>Mock the things you own the assumptions about; integrate against the things you don’t.</p></div></div><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>Comments</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>Please accept the &quot;Functionality&quot; cookie category to view and post comments. <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>Update cookie preferences</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>Comments failed to load. You can try again or view the discussion directly on GitHub.</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>View on GitHub</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>Please enable JavaScript to view comments.</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Quick Links</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/about/" data-astro-cid-ubon47vl>About</a><a href="/tools/" data-astro-cid-ubon47vl>Tools</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/2026/09/unit-vs-integration-tests/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Connect</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/terms-and-conditions/" data-astro-cid-ubon47vl>Terms</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/cookie-policy/" data-astro-cid-ubon47vl>Cookie Policy</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. All rights reserved.</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

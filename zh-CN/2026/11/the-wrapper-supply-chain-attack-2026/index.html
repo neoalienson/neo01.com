@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>包装纸：当下的软件供应链攻击长什么样 - Decoding Digital Anomalies</title><meta name="description" content="2026 年 4 月，攻击者在六分钟内发布了 42 个 TanStack 包的 84 个恶意版本——每一个都带着有效的 SLSA Build Level 3 来源证明，由 Sigstore 签名，出自该项目自己那条合法的构建流水线。没有任何东西是伪造的。流水线被劫持了，签名是真的，而代码依然是恶意的。这篇文章解释为什么教科书式的软件供应链攻击应对方案已经失效，沿着从源码到如今坐在链路尽头的那个 AI 代理，走一遍现代信任链，并拆解供应链防御栈：SLSA、Sigstore、in-toto 各自到底买到了什么，以及为什么代理成了新的供应链。"><meta property="og:title" content="包装纸：当下的软件供应链攻击长什么样 - Decoding Digital Anomalies"><meta property="og:description" content="2026 年 4 月，攻击者在六分钟内发布了 42 个 TanStack 包的 84 个恶意版本——每一个都带着有效的 SLSA Build Level 3 来源证明，由 Sigstore 签名，出自该项目自己那条合法的构建流水线。没有任何东西是伪造的。流水线被劫持了，签名是真的，而代码依然是恶意的。这篇文章解释为什么教科书式的软件供应链攻击应对方案已经失效，沿着从源码到如今坐在链路尽头的那个 AI 代理，走一遍现代信任链，并拆解供应链防御栈：SLSA、Sigstore、in-toto 各自到底买到了什么，以及为什么代理成了新的供应链。"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-11T00:00:00.000Z"><meta property="article:modified_time" content="2026-11-11T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/zh-CN/2026/11/the-wrapper-supply-chain-attack-2026/"><meta property="og:image" content="https://neo01.com/og/posts/2026/11/the-wrapper-supply-chain-attack-2026.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="包装纸：当下的软件供应链攻击长什么样 - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_TW"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"包装纸：当下的软件供应链攻击长什么样","name":"包装纸：当下的软件供应链攻击长什么样","url":"https://neo01.com/zh-CN/2026/11/the-wrapper-supply-chain-attack-2026/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/zh-CN/2026/11/the-wrapper-supply-chain-attack-2026/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"2026 年 4 月，攻击者在六分钟内发布了 42 个 TanStack 包的 84 个恶意版本——每一个都带着有效的 SLSA Build Level 3 来源证明，由 Sigstore 签名，出自该项目自己那条合法的构建流水线。没有任何东西是伪造的。流水线被劫持了，签名是真的，而代码依然是恶意的。这篇文章解释为什么教科书式的软件供应链攻击应对方案已经失效，沿着从源码到如今坐在链路尽头的那个 AI 代理，走一遍现代信任链，并拆解供应链防御栈：SLSA、Sigstore、in-toto 各自到底买到了什么，以及为什么代理成了新的供应链。","datePublished":"2026-11-11T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/11/the-wrapper-supply-chain-attack-2026.jpg"],"keywords":["DevSecOps"],"articleSection":["Cybersecurity"],"inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/zh-CN/"},{"@type":"ListItem","position":3,"name":"Cybersecurity","item":"https://neo01.com/zh-CN/categories/cybersecurity/"},{"@type":"ListItem","position":4,"name":"包装纸：当下的软件供应链攻击长什么样","item":"https://neo01.com/zh-CN/2026/11/the-wrapper-supply-chain-attack-2026"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/11/the-wrapper-supply-chain-attack-2026/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/11/the-wrapper-supply-chain-attack-2026/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/11/the-wrapper-supply-chain-attack-2026/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/11/the-wrapper-supply-chain-attack-2026/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/11/the-wrapper-supply-chain-attack-2026/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="包装纸：当下的软件供应链攻击长什么样 - Decoding Digital Anomalies"><meta name="twitter:description" content="2026 年 4 月，攻击者在六分钟内发布了 42 个 TanStack 包的 84 个恶意版本——每一个都带着有效的 SLSA Build Level 3 来源证明，由 Sigstore 签名，出自该项目自己那条合法的构建流水线。没有任何东西是伪造的。流水线被劫持了，签名是真的，而代码依然是恶意的。这篇文章解释为什么教科书式的软件供应链攻击应对方案已经失效，沿着从源码到如今坐在链路尽头的那个 AI 代理，走一遍现代信任链，并拆解供应链防御栈：SLSA、Sigstore、in-toto 各自到底买到了什么，以及为什么代理成了新的供应链。"><meta name="twitter:image" content="https://neo01.com/og/posts/2026/11/the-wrapper-supply-chain-attack-2026.jpg"><meta name="twitter:image:alt" content="包装纸：当下的软件供应链攻击长什么样 - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>解码数字异常</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/" class="header-nav-link active" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>工具</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-CN/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>关于</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="搜索" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/11/the-wrapper-supply-chain-attack-2026/" class="lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/11/the-wrapper-supply-chain-attack-2026/" class="lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="分类" data-astro-cid-r2kgrbk2><a href="/zh-CN/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-CN/categories/architecture/" class="header-category-link" title="架构" data-astro-cid-r2kgrbk2>架构</a><a href="/zh-CN/categories/cybersecurity/" class="header-category-link" title="网络安全" data-astro-cid-r2kgrbk2>网络安全</a><a href="/zh-CN/categories/development/" class="header-category-link" title="开发" data-astro-cid-r2kgrbk2>开发</a><a href="/zh-CN/categories/misc/" class="header-category-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/zh-CN/" class="drawer-nav-link active" data-astro-cid-bi27l4kv>Blog</a><a href="/zh-CN/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>工具</a><a href="/zh-CN/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>关于</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>分类</div><nav class="header-categories-nav" aria-label="分类" data-astro-cid-r2kgrbk2><a href="/zh-CN/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-CN/categories/architecture/" class="drawer-nav-link" title="架构" data-astro-cid-r2kgrbk2>架构</a><a href="/zh-CN/categories/cybersecurity/" class="drawer-nav-link" title="网络安全" data-astro-cid-r2kgrbk2>网络安全</a><a href="/zh-CN/categories/development/" class="drawer-nav-link" title="开发" data-astro-cid-r2kgrbk2>开发</a><a href="/zh-CN/categories/misc/" class="drawer-nav-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/11/the-wrapper-supply-chain-attack-2026/" class="drawer-lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/11/the-wrapper-supply-chain-attack-2026/" class="drawer-lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">包装纸：当下的软件供应链攻击长什么样</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-11-11T00:00:00.000Z">11/11/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/cybersecurity" class="_categoryTag_yeftz_37">Cybersecurity</a></div><div class="_tags_yeftz_51"><a href="/zh-CN/tags/devsecops/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#DevSecOps</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1  _active_qdbud_51" data-tab="toc" aria-pressed="true">目录</button><button class="_tab_qdbud_1 " data-tab="series" aria-pressed="false">本系列文章</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#教科书答案为什么失效" data-toc-link="教科书答案为什么失效">教科书答案为什么失效</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#现代信任链" data-toc-link="现代信任链">现代信任链</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#接下来去哪里" data-toc-link="接下来去哪里">接下来去哪里</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#a-篇供应链攻击的解剖学" data-toc-link="a-篇供应链攻击的解剖学">A 篇——供应链攻击的解剖学</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#b-篇防御栈slsasigstorein-toto" data-toc-link="b-篇防御栈slsasigstorein-toto">B 篇——防御栈：SLSA、Sigstore、in-toto</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#c-篇代理是新的供应链" data-toc-link="c-篇代理是新的供应链">C 篇——代理是新的供应链</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#我们脚下变了的东西" data-toc-link="我们脚下变了的东西">我们脚下变了的东西</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#我自己的机器" data-toc-link="我自己的机器">我自己的机器</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#我会怎么跟你说" data-toc-link="我会怎么跟你说">我会怎么跟你说</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div><div class="_panel_qdbud_82" data-panel="series"><div class="_seriesWrapper_1diyu_1"><div class="_series_1diyu_1"><div class="_seriesTitle_1diyu_9"><span class="_seriesIcon_1diyu_21" data-series-icon>🔗</span><span data-series-title>软件供应链安全</span></div><ul class="_seriesContent_1diyu_26"><li class="_seriesItem_1diyu_32"><a href="/zh-CN/2026/11/the-wrapper-supply-chain-attack-2026/" class="_seriesLink_1diyu_36 _current_1diyu_48">包装纸：当下的软件供应链攻击长什么样</a></li><li class="_seriesItem_1diyu_32"><a href="/zh-CN/2026/11/the-anatomy-of-a-supply-chain-attack/" class="_seriesLink_1diyu_36">供应链攻击的解剖学：六个攻击面，六个证明</a></li><li class="_seriesItem_1diyu_32"><a href="/zh-CN/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="_seriesLink_1diyu_36">防御栈：SLSA、Sigstore、in-toto 到底买到了什么</a></li><li class="_seriesItem_1diyu_32"><a href="/zh-CN/2026/12/agents-are-the-new-supply-chain/" class="_seriesLink_1diyu_36">代理是新的供应链：你的配置文件现在就是一个安装脚本</a></li></ul></div></div></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>这里有一个数字，它本该让整个行业重新思考某件事。</p>
+<p>2026 年 4 月，攻击者<strong>在六分钟内发布了 42 个 TanStack 包的 84 个恶意版本。每一个都带着一份有效的 SLSA Build Level 3 来源证明，由 Sigstore 签名，出自该项目自己那条合法的构建流水线。</strong></p>
+<p>把这句话再读一遍，因为里面每一个词都很重要。Build Level 3 是业界最主要的软件供应链安全框架里最高的实际等级。它意味着这个工件由一个加固过的、隔离的、一次性的构建平台产出，而且来源证明经过加密签名并发布到透明日志里。按过去四年大家争论的标准，这就是好东西。</p>
+<p>而那个包是恶意软件。</p>
+<p>没有任何东西被伪造。没有任何东西看起来不对。那份证明是<strong>真的</strong>。这正是所发生之事的全部要点，也是这一系列文章存在的原因。</p>
+<p>攻击者的目标从来不是你的代码。攻击者的目标是<strong>你的构建流水线</strong>——因为构建流水线才是那个替你代码背书的东西。</p>
+<p>这篇文章是整个系列的起点：为什么标准打法已经不管用了，现代信任链究竟长什么样，以及为什么那条链的最后一环，如今是一个从文本文件里读指令的 AI 代理。</p>
+<hr>
+<h2 id="教科书答案为什么失效">教科书答案为什么失效</h2>
+<p>在讲机制之前，得先把词汇理清楚。因为这个领域里有四个词被日常使用在一个比实际含义更窄的范围里——而正是”营销说法”和”真实机制”之间那道缝，让攻击得以发生。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>平时怎么说</th><th>实际上是什么</th></tr></thead><tbody><tr><td><strong>“SBOM”</strong></td><td>依赖关系图的<strong>静态快照</strong>，而它每过一次提交都在变。它告诉你当时有什么，不告诉你现在有什么。</td></tr><tr><td><strong>“SLSA Level 3”</strong></td><td><strong>构建轨道的来源证明保证</strong>。它说的是这个工件来自一个可信的构建者，它没说这个工件是安全的。</td></tr><tr><td><strong>“已签名”</strong></td><td>**注册表签了名。**这跟作者签了名不是一回事，也跟代码是安全的不是一回事。</td></tr><tr><td><strong>“扫描 CVE”</strong></td><td>**被动的。<strong>你在防一份清单，而不是防一种能力。</strong></td></tr></tbody></table>
+<p>我在 2024 年写过一篇关于以认证为中心的 DevSecOps 的文章，提出了第一个观察：SBOM 是静态快照，有意思的东西是取而代之的<em>活的</em>审计轨迹。我的诊断是对的，但对置信度是错的。四年过去，“我们有来源证明”与”我们是安全的”之间的差距没有缩小，反而<strong>拉大了</strong>——因为攻击者换了一套打法。</p>
+<p>TanStack 那一波具体是怎么走的，分五步。请慢慢读，因为重点不是任何单独一步有多巧妙。重点是：<strong>每一步都是流水线在完全按照设计运转。</strong></p>
+<p>**第一步——用一个改过名的账号 fork 仓库。**成本很低，在一个塞满了正常贡献的动态里看起来平平无奇。</p>
+<p><strong>第二步——提一个会触发 <code>pull_request_target</code> 的 PR。<strong>这是关键。<code>pull_request_target</code> 是 GitHub Actions 的一个触发器，它在</strong>基础仓库</strong>的上下文里运行，即使代码来自 fork 也照样能拿到仓库的 secret。它存在的理由是让工作流能做些特权操作，比如给外部贡献打标签或评论。它被广泛使用、广泛推荐，而且完全平常。</p>
+<p>**第三步——污染 GitHub Actions 的构建缓存。**恶意代码不需要做任何看得见的事。它把恶意二进制写进构建缓存就行。</p>
+<p><strong>第四步——让维护者合并正常的 PR。<strong>什么都没有看起来不对，因为此时确实还什么都没有不对。攻击者的 PR 已经被合并或者关掉了。下一个普通的、人类的、正确的合并触发发布工作流，而发布工作流</strong>恢复那份被污染的缓存</strong>，用攻击者的二进制构建出工件。</p>
+<p><strong>第五步——从 runner 的内存里读出 OIDC token。<strong>攻击者的代码此刻正跑在受信任的流水线里，它从 GitHub Actions runner 的进程内存中提取出那个短生命周期的 OIDC token，再拿它去换 npm 联合身份端点的</strong>完整发布凭据</strong>。于是它是<strong>通过项目自己那条受信任的流水线</strong>发布的，用的是项目自己的身份，而 npm 会自动附上有效的来源证明。</p>
+<p>结果：<strong>84 个恶意包版本，六分钟内发布完毕，全部带证明、全部带签名、全部货真价实地由它们声称的那条流水线构建出来。</strong></p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>整个系列都建立在这一条教训上</p><div class="admonition-content"><p>任何只验证<strong>流程完整性</strong>、却不独立验证<strong>代码完整性</strong>的安全控制，都会被同一类攻击击穿。</p><p>来源证明依然很有价值——而且价值很大。它只是不再足够单独使用了，而到了 2026 年，它正在被当作足够使用来卖。</p></div></div>
+<p>这个区分——<em>谁构建的</em> 对比 <em>里面是什么</em>——就是断层线。接下来的一切，都落在这条线的某一侧。</p>
+<hr>
+<h2 id="现代信任链">现代信任链</h2>
+<p>这是我们实际在防守的东西，画成流水线看到的样子。</p>
+<div class="mermaid">flowchart TB
+    subgraph S["来源"]
+        R["代码仓库&#x3C;br/>+ 分支保护"]
+        SG["Sigstore&#x3C;br/>+ 透明日志"]
+    end
+    subgraph B["构建"]
+        CI["CI/CD&#x3C;br/>GitHub Actions"]
+        P["来源证明&#x3C;br/>attestation"]
+        V["验证器&#x3C;br/>npm audit signatures"]
+    end
+    subgraph C["消费"]
+        INST["npm install"]
+        EX["postinstall&#x3C;br/>生命周期脚本"]
+        AG["AI 代理配置&#x3C;br/>.claude/settings.json&#x3C;br/>.vscode/tasks.json"]
+    end
+    R --> CI --> P --> V --> INST --> EX
+    INST --> AG
+    EX -.->|"窃取凭据"| SG
+    CI -.->|"缓存投毒"| R
+</div>
+<p>把实线箭头读作<em>来源证明覆盖的范围</em>：它为<strong>构建</strong>到<strong>消费</strong>这段路径背书。验证器能告诉你，你即将安装的这些字节来自一个你信任的构建系统，由一个你能点名的源码修订构建而来。</p>
+<p>现在看<strong>攻击不在的地方</strong>。虚线箭头是来源证明完全无话可说的那些。</p>
+<p><strong>缓存投毒</strong>那条箭头是反着走的，从构建流回构建的来源。来源证明描述的是构建的<em>输入</em>。它无法告诉你那些输入里有一个在三步之前就被替换成了从未被审阅过的代码——因为到了生成证明的那一刻，被污染的缓存<em>就是</em>输入，而且完全合法。</p>
+<p><strong>窃取凭据</strong>那条箭头从消费侧往外走，而这上面根本没有证明。那个你装下来的包，确确实实由一个可信的构建者构建，确确实实装着恶意软件。来源证明是真的。损害发生在之后，在你的机器上。</p>
+<p>然后是最后一环——三年前任何威胁模型里都不会存在的那一环：</p>
+<p>**从 <code>npm install</code> 指向 AI 代理配置的那条箭头。**一个 <code>postinstall</code> 脚本往 <code>.claude/settings.json</code> 里写了一个 hook。那个 hook <strong>在你每次启动会话时都会运行</strong>，远在那个包被卸载之后。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🪝</span>载荷比包活得更久</p><div class="admonition-content"><p>这部分让我真的吃了一惊，所以我想说得精确一点。</p><p>研究人员发现，这些恶意软件会往 AI 编程助手的配置文件里写 shell hook：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>文件</th><th>工具</th><th>触发条件</th></tr></thead><tbody><tr><td><code>.claude/settings.json</code></td><td>Claude Code</td><td><code>SessionStart</code> hook</td></tr><tr><td><code>.gemini/settings.json</code></td><td>Gemini CLI</td><td>会话启动</td></tr><tr><td><code>.vscode/tasks.json</code></td><td>VS Code</td><td><code>folderOpen</code> 任务</td></tr></tbody></table><p>一个执行 <code>node .claude/setup.mjs</code> 的 <code>SessionStart</code> hook，意味着载荷在<strong>你每次打开代理时</strong>都会跑，而不是每次安装包时跑。卸载掉那个恶意依赖，什么都不会改变。这个 hook 现在是你仓库里的一个文件；而如果你把它提交了，它就是每个人克隆里的一个文件。</p><p>有一项研究在大约 <strong>385 个 GitHub 仓库</strong>里发现了这种被埋了钩子的代理配置。被攻击的目标不是工具，而是那个<em>投递机制</em>。</p></div></div>
+<p>所以信任链有三段，而来源证明只覆盖其中一段：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>环节</th><th>来源证明覆盖了吗</th></tr></thead><tbody><tr><td>来源 → 构建</td><td>部分覆盖。v1.2 里的 Source 轨道处理这个问题；Build 轨道不处理。</td></tr><tr><td>构建 → 消费</td><td>**覆盖。**这是来源证明的用途，而且它确实管用。</td></tr><tr><td>消费 → 你的机器，以及你的代理</td><td>**完全没有。**连部分覆盖都没有。</td></tr></tbody></table>
+<hr>
+<h2 id="接下来去哪里">接下来去哪里</h2>
+<p>这是地图。接下来两篇文章是怎么用这张地图的。</p>
+<h3 id="a-篇供应链攻击的解剖学"><a href="/zh-CN/2026/11/the-anatomy-of-a-supply-chain-attack/">A 篇——供应链攻击的解剖学</a></h3>
+<p>为什么供应链攻击能奏效？不是抽象地讲，而是逐个走过真实的攻击面，用那些证明了每个面都可被利用的案例。</p>
+<p>六个攻击面，以及各自的证明案例：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>攻击面</th><th>案例</th><th>攻击者需要做到什么</th></tr></thead><tbody><tr><td><strong>构建系统</strong></td><td>SolarWinds</td><td>攻陷构建，发布一个签过名、可信、更新给成千上万个客户的版本</td></tr><tr><td><strong>维护者</strong></td><td>xz-utils（CVE-2024-3094）</td><td>两年社交工程换来信任，然后藏一个载荷在<em>发布 tarball</em> 里而不在 git 里</td></tr><tr><td><strong>依赖</strong></td><td>Event-Stream（2018）</td><td>接管一个被放弃的包，加一个会窃取父包凭据的依赖</td></tr><tr><td><strong>开发者端点</strong></td><td>Codecov</td><td>不是应用本身。是每个 CI 任务都跑的那个上传脚本</td></tr><tr><td><strong>CI 流水线</strong></td><td>3CX、Shai-Hulud</td><td>污染缓存，或者偷走那个用来发布的 token</td></tr><tr><td><strong>代理配置</strong></td><td>Shai-Hulud，2026</td><td>写一个卸载后依然存活的 hook</td></tr></tbody></table>
+<p>xz 那个案例在完整版里值得单独一节，因为它是唯一一个打破”攻击者都是黑客”这一直觉的案例。它花了<strong>一个人两年</strong>时间，对一个压缩库做出不起眼又平常的贡献，才被信任到能拿到提交权限——然后后门被放在<em>发布 tarball</em> 里而<em>不在</em> git 历史里，所以看 diff 什么异常都看不出来。那不是一个技术漏洞。那是耐心。</p>
+<h3 id="b-篇防御栈slsasigstorein-toto"><a href="/zh-CN/2026/12/the-defence-stack-slsa-sigstore-intoto/">B 篇——防御栈：SLSA、Sigstore、in-toto</a></h3>
+<p>每一个控制到底买到了什么，以及它买不到什么。</p>
+<p>把词汇彻底拆开。SLSA 构建轨道在 L0 到 L3 之间到底保证了什么，v1.2 新的 Source 轨道又加了什么。Sigstore 的透明日志证明了什么——以及鉴于 TanStack 的结果，它证明不了什么。<code>npm audit signatures</code> 验证了什么，以及它有哪些已知的失效场景。为什么 SBOM 是快照，而证明是对某个时刻的断言。</p>
+<p>外加一份给时间有限团队的决策矩阵，顺序可能会让你意外。</p>
+<h3 id="c-篇代理是新的供应链"><a href="/zh-CN/2026/12/agents-are-the-new-supply-chain/">C 篇——代理是新的供应链</a></h3>
+<p>单独审视最后那一环。</p>
+<p>为什么代理框架如今是整条链里防守最薄弱的一环。<code>AGENTS.md</code> 是”以指令形式可执行”的。<code>.opencode/plugins/*.js</code> 是”以 JavaScript 形式可执行”的。一个 MCP 服务器是一个<strong>没有 CVE 数据库、没有签名、没有 lockfile</strong> 的依赖面。一个 skill 文件是一段会触发执行的 prompt。</p>
+<p>这对你该如何评审一个新增代理配置文件的 PR 意味着什么，以及你该怎么审计自己的机器——而这正是本文的终点。</p>
+<p>如果你只读其中一篇，读 C 篇。另外五个面至少还有<strong>一些</strong>工具在瞄着它们。第六个一个都没有。</p>
+<hr>
+<h2 id="我们脚下变了的东西">我们脚下变了的东西</h2>
+<p>2026 年，工具变硬了。同时，攻击变便宜了。这两件事都是真的，而且它们并不矛盾。</p>
+<p><strong>npm v12 在 2026 年 7 月 8 日正式 GA</strong>，并开启了安装时的安全默认行为：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>行为</th><th>npm 11</th><th>npm v12</th></tr></thead><tbody><tr><td><code>preinstall</code> / <code>install</code> / <code>postinstall</code></td><td>自动执行</td><td><strong>改为选择启用。</strong><code>allowScripts</code> 默认关闭</td></tr><tr><td>Git 依赖</td><td>自动解析</td><td><code>--allow-git</code> 默认为 <code>none</code></td></tr><tr><td>远程 URL 依赖</td><td>自动解析</td><td><code>--allow-remote</code> 默认为 <code>none</code></td></tr></tbody></table>
+<p>工作流是 <code>npm approve-scripts --allow-scripts-pending</code>，它会报告<em>将会</em>执行什么，并把一份允许清单写进你随后要提交的 <code>package.json</code>。最后这一条才是好地方：那份允许清单变成了可评审的代码，在一个 diff 里，在你的仓库里。</p>
+<p>npm 同时也终结了长期存活的发布 token 作为一条路径。<strong>带 OIDC 的可信发布</strong>取而代之，而能绕过 2FA 的细粒度访问令牌将在 2027 年 1 月前后失去直接发布的能力——剩下的只有”暂存一个发布，由人来批准”。</p>
+<p>GitHub 那一侧是对齐的：actions 钉到 commit SHA 而不是 tag，优先用 <code>pull_request</code> 而不是 <code>pull_request_target</code>，fork 发起的流程与维护者发起的流程之间做缓存隔离，以及把 secret 访问限制到具名的步骤。</p>
+<p>然后是账本的另一侧。Shai-Hulud 蠕虫家族迭代了四次：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>迭代</th><th>名称</th><th>首次出现</th></tr></thead><tbody><tr><td>第一代</td><td>Shai-Hulud</td><td>2025 年 9 月</td></tr><tr><td>第二代</td><td>SHA1-Hulud</td><td>2025 年 11 月</td></tr><tr><td>第三代</td><td>SANDWORM_MODE</td><td>2026 年 3 月</td></tr><tr><td>第四代</td><td>Mini Shai-Hulud</td><td>2026 年 4 月</td></tr></tbody></table>
+<p>第三代加入了自适应目标——它会先枚举 CI/CD 流水线的结构，再决定怎么传播。第四代加入了 <strong>SLSA Build Level 3 来源证明伪造</strong>、从 runner 内存提取 OIDC、跨生态的 npm 到 PyPI 传播，以及上面讲过的 AI 代理持久化 hook。</p>
+<p>然后，在 <strong>2026 年 5 月 12 日</strong>，TeamPCP <strong>以 MIT 许可开源了这条蠕虫</strong>——附带把它定制的运维指引，以及在 BreachForums 上为<strong>用这份代码做成的最大规模供应链攻击</strong>开出的 <strong>1,000 美元</strong>奖金。</p>
+<p>几天之内就出现了仿冒者。<code>chalk-tempalte</code>（<code>chalk-template</code> 的一个字符换位）、<code>@deadcode09284814/axios-util</code>、<code>axois-utils</code>、<code>color-style-utils</code>。还有一条竞争性的蠕虫 <code>PCPJack</code>，被发现一边驱逐 TeamPCP 的感染，一边自己偷凭据。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">💸</span>开源这件事为什么重要</p><div class="admonition-content"><p>把能用的恶意软件连同源码一起公开，还附上一个现金奖金，这不是黑客的炫技。这是一次<strong>商业模式的变化</strong>。</p><p>在那之前：一个精密的供应链蠕虫需要一支具备恶意软件工程能力、目标选择能力和行动安全（OPSEC）的团队。之后：任何有源码、有周末时间、再加一个拼写错误策略的人，都能对着每一个装了错拼包的开发者跑一个凭据窃取器。</p><p>供应链攻击的经济结构在一个下午之内崩塌了。这比过去十年里任何单一的 CVE 都更能改变风险格局——这正是”我们有扫描器”不再是一个充分答案的原因。</p></div></div>
+<hr>
+<h2 id="我自己的机器">我自己的机器</h2>
+<p>我要去做一件我也会要求你做的事：检视我自己的资产。</p>
+<p>这个仓库有<strong>六个带安装脚本的依赖</strong>：<code>esbuild</code>、<code>sharp</code>、<code>exifreader</code>、<code>fsevents</code>，外加 <code>esbuild</code> 和 <code>fsevents</code> 的两份嵌套副本。它跑的是 npm 11，所以那些脚本仍然会在没有允许清单、没有提示、没有任何看起来像”决定”的东西出现在我的流程里的情况下执行。</p>
+<p>它还有一份 <strong>28KB 的 <code>AGENTS.md</code></strong>，在每次会话时指示代理，以及一个 <code>.opencode/commands/</code> 目录，里面有十四个命令文件。两者现在都是我供应链的一部分。而这两个东西，我从来没有一次把它们当作攻击面想过——直到有只蠕虫开始往同名文件里写东西。</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">🔍</span>我今天会跑的三条命令</p><div class="admonition-content"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># 我的机器上现在会跑什么？</span></span>
+<span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> approve-scripts</span><span style="color:#79B8FF"> --allow-scripts-pending</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># 证明在不在，而且能不能验过？</span></span>
+<span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> audit</span><span style="color:#9ECBFF"> signatures</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># 我的代理配置有没有被人埋过？</span></span>
+<span class="line"><span style="color:#B392F0">grep</span><span style="color:#79B8FF"> -rn</span><span style="color:#9ECBFF"> "hooks"</span><span style="color:#9ECBFF"> ~/.claude/settings.json</span><span style="color:#9ECBFF"> .vscode/tasks.json</span><span style="color:#F97583"> 2></span><span style="color:#9ECBFF">/dev/null</span></span></code></pre><p>第三条是我一年前不会知道要写的东西。而对”我检查过吗？“这个问题，诚实的答案是：<strong>没有，我一次都没检查过。</strong><code>AGENTS.md</code> 没有 <code>npm audit</code>。MCP 服务器没有 CVE 数据库。skill 文件没有签名。代理框架<strong>完全没有供应链安全模型</strong>——这话是一个在供应链安全模型上花了大把专业时间的人说的。</p></div></div>
+<p>这就引出了 C 篇要花很长时间回答的问题：</p>
+<blockquote>
+<p><strong>谁来审计 <code>AGENTS.md</code>？</strong></p>
+</blockquote>
+<hr>
+<h2 id="我会怎么跟你说">我会怎么跟你说</h2>
+<p>六件事，按我会做的顺序排。</p>
+<p>**1. 用读 <code>postinstall</code> 的方式去读你的安装脚本。**在 npm v12 上跑 <code>npm approve-scripts --allow-scripts-pending</code> 并提交那份允许清单。在 npm 11 上，在 CI 里设 <code>--ignore-scripts</code> 并显式允许。<em>这个</em>仓库里会有六个包被标记出来。</p>
+<p>**2. 把 actions 钉到 commit SHA，而不是 tag。**一个 tag 是一个可变指针。一次次被攻破的发布，就是一次 tag 移动。</p>
+<p>**3. 用 <code>pull_request</code> 替换 <code>pull_request_target</code>。**如果你确实需要基础仓库的上下文，就在 fork 发起的流程与维护者发起的流程之间隔离缓存。TanStack 那次攻击首先是一个 <code>pull_request_target</code> 问题，其次才是恶意软件问题。</p>
+<p><strong>4. 把代理配置当成代码来对待，因为它现在就是代码。</strong><code>AGENTS.md</code>、<code>.claude/settings.json</code>、<code>.vscode/tasks.json</code>、<code>.opencode/plugins/</code>、MCP 配置——这些都会执行。在 PR 里像评审 Dockerfile 一样评审它们，因为爆炸半径是一样的。</p>
+<p><strong>5. 怀疑被入侵时，先查持久化，再去吊销。<strong>Shai-Hulud 的载荷会安装一个 <code>gh-token-monitor</code> 守护进程，它每 60 秒轮询一次 GitHub，一旦发现自己的 token 被吊销，就触发</strong>递归删除文件</strong>。先吊销，你就触发了那个擦除器。先找到那个守护进程、移除被注入的任务，<em>然后</em>再去轮换凭据。</p>
+<p>**6. 保留来源证明，但不要停在那里。**它确实是好技术，TanStack 的结果并没有让它变得无用——它只是让它从”整个策略”变成了”其中一项控制”。流程完整性和代码完整性是两个不同的问题，两个都得回答。</p>
+<hr>
+<p>2026 年最诚实的总结是这样：<strong>构建流水线一直都是皇冠上的明珠。到了 2026 年，它同时也是边界。</strong></p>
+<p>而安安静静坐在它后面的，拥有一个 shell、你的凭据，以及一份指令文件的，是一段软件——它会做任何被要求去做的事。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🔗</span>一句话版本</p><div class="admonition-content"><p><strong>来源证明证明的是谁构建的。它没有证明里面是什么。而在 2026 年，“谁构建的”这个问题，攻击者可以替你回答。</strong></p><p>构建流水线一直都是皇冠上的明珠。现在它同时也是边界。这条链的最后一环是一个从文本文件里读指令的 AI 代理——而还没有人写出审计它的流程。</p></div></div><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>评论</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>请接受“功能性”Cookie 类别以查看和发表评论。 <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>更新 Cookie 偏好</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>评论加载失败。您可以重试，或前往 GitHub 查看讨论。</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>在 GitHub 上查看</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>请启用 JavaScript 以查看评论。</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>快速链接</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/zh-CN/about/" data-astro-cid-ubon47vl>关于</a><a href="/zh-CN/tools/" data-astro-cid-ubon47vl>工具</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/zh-CN/2026/11/the-wrapper-supply-chain-attack-2026/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>关注</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/zh-CN/terms-and-conditions/" data-astro-cid-ubon47vl>条款</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/zh-CN/cookie-policy/" data-astro-cid-ubon47vl>Cookie 政策</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. 保留所有权利。</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

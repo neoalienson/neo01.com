@@ -1,0 +1,103 @@
+import{s as e}from"./rolldown-runtime.BZTrSsbZ.js";import{t}from"./react.C1DSwCRN.js";import{t as n}from"./jsrsasign.uwp5lIL-.js";import{t as r}from"./ToolLayout.B-u0oMpC.js";import{t as i}from"./jsx-runtime.BUnPMO0z.js";var a=e(t(),1),o=n(),s=i(),c=`-----BEGIN CERTIFICATE-----
+MIICjzCCAhWgAwIBAgIQXIuZxVqUxdJxVt7NiYDMJjAKBggqhkjOPQQDAzCBiDEL
+MAkGA1UEBhMCVVMxEzARBgNVBAgTCk5ldyBKZXJzZXkxFDASBgNVBAcTC0plcnNl
+eSBDaXR5MR4wHAYDVQQKExVUaGUgVVNFUlRSVVNUIE5ldHdvcmsxLjAsBgNVBAMT
+JVVTRVJUcnVzdCBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwMjAx
+MDAwMDAwWhcNMzgwMTE4MjM1OTU5WjCBiDELMAkGA1UEBhMCVVMxEzARBgNVBAgT
+Ck5ldyBKZXJzZXkxFDASBgNVBAcTC0plcnNleSBDaXR5MR4wHAYDVQQKExVUaGUg
+VVNFUlRSVVNUIE5ldHdvcmsxLjAsBgNVBAMTJVVTRVJUcnVzdCBFQ0MgQ2VydGlm
+aWNhdGlvbiBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQarFRaqflo
+I+d61SRvU8Za2EurxtW20eZzca7dnNYMYf3boIkDuAUU7FfO7l0/4iGzzvfUinng
+o4N+LZfQYcTxmdwlkWOrfzCjtHDix6EznPO/LlxTsV+zfTJ/ijTjeXmjQjBAMB0G
+A1UdDgQWBBQ64QmG1M8ZwpZ2dEl23OA1xmNjmjAOBgNVHQ8BAf8EBAMCAQYwDwYD
+VR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAwNoADBlAjA2Z6EWCNzklwBBHU6+4WMB
+znuqQhFkoJ2UOQIReVx7Hfpkue4WQrO/isIJxOzksU0CMQDpKmFHjFJKS04YcPbW
+RNZu9YO6bVi9JNlWSOrvxKJGgYhqOkbRqZtNyWHa0V1Xahg=
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIDqDCCAy6gAwIBAgIRAPNkTmtuAFAjfglGvXvh9R0wCgYIKoZIzj0EAwMwgYgx
+CzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpOZXcgSmVyc2V5MRQwEgYDVQQHEwtKZXJz
+ZXkgQ2l0eTEeMBwGA1UEChMVVGhlIFVTRVJUUlVTVCBOZXR3b3JrMS4wLAYDVQQD
+EyVVU0VSVHJ1c3QgRUNDIENlcnRpZmljYXRpb24gQXV0aG9yaXR5MB4XDTE4MTEw
+MjAwMDAwMFoXDTMwMTIzMTIzNTk1OVowgY8xCzAJBgNVBAYTAkdCMRswGQYDVQQI
+ExJHcmVhdGVyIE1hbmNoZXN0ZXIxEDAOBgNVBAcTB1NhbGZvcmQxGDAWBgNVBAoT
+D1NlY3RpZ28gTGltaXRlZDE3MDUGA1UEAxMuU2VjdGlnbyBFQ0MgRG9tYWluIFZh
+bGlkYXRpb24gU2VjdXJlIFNlcnZlciBDQTBZMBMGByqGSM49AgEGCCqGSM49AwEH
+A0IABHkYk8qfbZ5sVwAjBTcLXw9YWsTef1Wj6R7W2SUKiKAgSh16TwUwimNJE4xk
+IQeV/To14UrOkPAY9z2vaKb71EijggFuMIIBajAfBgNVHSMEGDAWgBQ64QmG1M8Z
+wpZ2dEl23OA1xmNjmjAdBgNVHQ4EFgQU9oUKOxGG4QR9DqoLLNLuzGR7e64wDgYD
+VR0PAQH/BAQDAgGGMBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwEGCCsGAQUFBwMCMBsGA1UdIAQUMBIwBgYEVR0gADAIBgZngQwBAgEwUAYD
+VR0fBEkwRzBFoEOgQYY/aHR0cDovL2NybC51c2VydHJ1c3QuY29tL1VTRVJUcnVz
+dEVDQ0NlcnRpZmljYXRpb25BdXRob3JpdHkuY3JsMHYGCCsGAQUFBwEBBGowaDA/
+BggrBgEFBQcwAoYzaHR0cDovL2NydC51c2VydHJ1c3QuY29tL1VTRVJUcnVzdEVD
+Q0FkZFRydXN0Q0EuY3J0MCUGCCsGAQUFBzABhhlodHRwOi8vb2NzcC51c2VydHJ1
+c3QuY29tMAoGCCqGSM49BAMDA2gAMGUCMEvnx3FcsVwJbZpCYF9z6fDWJtS1UVRs
+cS0chWBNKPFNpvDKdrdKRe+oAkr2jU+ubgIxAODheSr2XhcA7oz9HmedGdMhlrd9
+4ToKFbZl+/OnFFzqnvOhcjHvClECEQcKmc8fmA==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIEoTCCBEigAwIBAgIRAKtmhrVie+gFloITMBKGSfUwCgYIKoZIzj0EAwIwgY8x
+CzAJBgNVBAYTAkdCMRswGQYDVQQIExJHcmVhdGVyIE1hbmNoZXN0ZXIxEDAOBgNV
+BAcTB1NhbGZvcmQxGDAWBgNVBAoTD1NlY3RpZ28gTGltaXRlZDE3MDUGA1UEAxMu
+U2VjdGlnbyBFQ0MgRG9tYWluIFZhbGlkYXRpb24gU2VjdXJlIFNlcnZlciBDQTAe
+Fw0yNTAyMDUwMDAwMDBaFw0yNjAyMDUyMzU5NTlaMBUxEzARBgNVBAMTCmdpdGh1
+Yi5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQgNFxG/yzL+CSarvC7L3ep
+H5chNnG6wiYYxR5D/Z1J4MxGnIX8KbT5fCgLoyzHXL9v50bdBIq6y4AtN4gN7gbW
+o4IC/DCCAvgwHwYDVR0jBBgwFoAU9oUKOxGG4QR9DqoLLNLuzGR7e64wHQYDVR0O
+BBYEFFPIf96emE7HTda83quVPjA9PdHIMA4GA1UdDwEB/wQEAwIHgDAMBgNVHRMB
+Af8EAjAAMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjBJBgNVHSAEQjBA
+MDQGCysGAQQBsjEBAgIHMCUwIwYIKwYBBQUHAgEWF2h0dHBzOi8vc2VjdGlnby5j
+b20vQ1BTMAgGBmeBDAECATCBhAYIKwYBBQUHAQEEeDB2ME8GCCsGAQUFBzAChkNo
+dHRwOi8vY3J0LnNlY3RpZ28uY29tL1NlY3RpZ29FQ0NEb21haW5WYWxpZGF0aW9u
+U2VjdXJlU2VydmVyQ0EuY3J0MCMGCCsGAQUFBzABhhdodHRwOi8vb2NzcC5zZWN0
+aWdvLmNvbTCCAX4GCisGAQQB1nkCBAIEggFuBIIBagFoAHUAlpdkv1VYl633Q4do
+NwhCd+nwOtX2pPM2bkakPw/KqcYAAAGU02uUSwAABAMARjBEAiA7i6o+LpQjt6Ae
+EjltHhs/TiECnHd0xTeer/3vD1xgsAIgYlGwRot+SqEBCs//frx/YHTPwox9QLdy
+7GjTLWHfcMAAdwAZhtTHKKpv/roDb3gqTQGRqs4tcjEPrs5dcEEtJUzH1AAAAZTT
+a5PtAAAEAwBIMEYCIQDlrInx7J+3MfqgxB2+Fvq3dMlk1qj4chOw/+HkYVfG0AIh
+AMT+JKAQfUuIdBGxfryrGrwsOD3pRs1tyAyykdPGRgsTAHYAyzj3FYl8hKFEX1vB
+3fvJbvKaWc1HCmkFhbDLFMMUWOcAAAGU02uUJQAABAMARzBFAiEA1GKW92agDFNJ
+IYrMH3gaJdXsdIVpUcZOfxH1FksbuLECIFJCfslINhc53Q0TIMJHdcFOW2tgG4tB
+A1dL881tXbMnMCUGA1UdEQQeMByCCmdpdGh1Yi5jb22CDnd3dy5naXRodWIuY29t
+MAoGCCqGSM49BAMCA0cAMEQCIHGMp27BBBJ1356lCe2WYyzYIp/fAONQM3AkeE/f
+ym0sAiBtVfN3YgIZ+neHEfwcRhhz4uDpc8F+tKmtceWJSicMkA==
+-----END CERTIFICATE-----`,l={en:{title:`X.509 Certificate Decoder`,dropZoneText:`Click here or drag and drop a certificate file (.pem, .crt, .cer, .der)`,pastePlaceholder:`Or paste certificate text (PEM/DER format):`,clear:`Clear`,fileName:`File Name`,fileSize:`File Size`,lastModified:`Last Modified`,error:`Invalid certificate format or parsing error`,copyAll:`Copy All`,copySample:`Copy Sample`,sampleCert:`Sample Certificate Chain for Testing (GitHub)`,about:`About X.509 Certificates`,aboutText1:`X.509 certificates are digital documents that bind a public key to an identity, forming the foundation of secure communication on the internet.`,aboutText2:`These certificates contain critical information: the domain name they protect, the organization that owns them, validity periods, cryptographic keys, and digital signatures from trusted Certificate Authorities (CAs).`,certificateChain:`Certificate Chain`,certificateChainDiagram:`Certificate Chain Visualization`,certificate:`Certificate`,subject:`Subject`,issuer:`Issuer`,validFrom:`Valid From`,validTo:`Valid To`,signatureAlgorithm:`Signature Algorithm`,publicKeyAlgorithm:`Public Key Algorithm`,publicKeySize:`Public Key Size`,keyUsage:`Key Usage`,extensions:`Extensions`,serialNumber:`Serial Number`,version:`Version`,fingerprint:`Fingerprint (SHA-1)`,subjectAltName:`Subject Alternative Name`,basicConstraints:`Basic Constraints`,isCA:`CA`,critical:`Critical`,notCritical:`Not Critical`,trueLabel:`TRUE`,falseLabel:`FALSE`,root:`ROOT`,leaf:`LEAF`,intermediate:`INTERMEDIATE`,textFormat:`Text Format`,expandCollapse:`Expand/Collapse`},"zh-CN":{title:`X.509 证书解码器`,dropZoneText:`点击或拖放证书文件 (.pem, .crt, .cer, .der)`,pastePlaceholder:`或粘贴证书文本 (PEM/DER 格式)：`,clear:`清除`,fileName:`文件名`,fileSize:`文件大小`,lastModified:`最后修改`,error:`无效的证书格式或解析错误`,copyAll:`复制全部`,copySample:`复制示例`,sampleCert:`测试用示例证书链 (GitHub)`,about:`关于 X.509 证书`,aboutText1:`X.509 证书是将公钥绑定到身份的数字文档，是互联网安全通信的基础。`,aboutText2:`这些证书包含关键信息：它们保护的域名、所属组织、有效期、加密密钥和来自受信任证书颁发机构 (CA) 的数字签名。`,certificateChain:`证书链`,certificateChainDiagram:`证书链可视化`,certificate:`证书`,subject:`主体`,issuer:`颁发者`,validFrom:`有效期从`,validTo:`有效期至`,signatureAlgorithm:`签名算法`,publicKeyAlgorithm:`公钥算法`,publicKeySize:`公钥大小`,keyUsage:`密钥用途`,extensions:`扩展`,serialNumber:`序列号`,version:`版本`,fingerprint:`指纹 (SHA-1)`,subjectAltName:`主题备用名称`,basicConstraints:`基本约束`,isCA:`是CA`,critical:`关键`,notCritical:`非关键`,trueLabel:`是`,falseLabel:`否`,root:`根证书`,leaf:`叶子证书`,intermediate:`中间证书`,textFormat:`文本格式`,expandCollapse:`展开/折叠`},"zh-TW":{title:`X.509 憑證解碼器`,dropZoneText:`點擊或拖放憑證文件 (.pem, .crt, .cer, .der)`,pastePlaceholder:`或貼上憑證文本 (PEM/DER 格式)：`,clear:`清除`,fileName:`檔案名稱`,fileSize:`檔案大小`,lastModified:`最後修改`,error:`無效的憑證格式或解析錯誤`,copyAll:`複製全部`,copySample:`複製範例`,sampleCert:`測試用範例憑證鏈 (GitHub)`,about:`關於 X.509 憑證`,aboutText1:`X.509 憑證是將公鑰綁定到身份的數字文檔，是互聯網安全通信的基础。`,aboutText2:`這些憑證包含關鍵信息：它們保護的域名、所屬組織、有效期、加密密鑰和來自受信任憑證頒發機構 (CA) 的數字簽名。`,certificateChain:`憑證鏈`,certificateChainDiagram:`憑證鏈可視化`,certificate:`憑證`,subject:`主體`,issuer:`頒發者`,validFrom:`有效期從`,validTo:`有效期至`,signatureAlgorithm:`簽名算法`,publicKeyAlgorithm:`公鑰算法`,publicKeySize:`公鑰大小`,keyUsage:`密鑰用途`,extensions:`擴展`,serialNumber:`序列號`,version:`版本`,fingerprint:`指紋 (SHA-1)`,subjectAltName:`主體備用名稱`,basicConstraints:`基本約束`,isCA:`是CA`,critical:`關鍵`,notCritical:`非關鍵`,trueLabel:`是`,falseLabel:`否`,root:`根憑證`,leaf:`葉子憑證`,intermediate:`中間憑證`,textFormat:`文本格式`,expandCollapse:`展開/摺疊`}};function u(e,t=`en`){let n=l[t]||l.en,r=e.split(`.`),i=n;for(let e of r)i=i?.[e];return i||e}var d=class e{constructor(e){if(typeof e==`string`){this.pem=e;let t=this.extractCertificates(e);this.certs=t&&t.length>0?t:[e]}else{this.certBytes=e;let t=String.fromCharCode.apply(null,e),n=btoa(t);this.pem=`-----BEGIN CERTIFICATE-----
+${n}
+-----END CERTIFICATE-----`,this.certs=[this.pem]}}extractCertificates(e){return e.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g)||[]}parseChain(){return this.certs.map((t,n)=>{let r=Object.create(e.prototype);r.pem=t,r.certs=[t];let i=r.parseCertificate();return i.chainPosition=n,i.pem=t,i})}buildChainRelationships(e){return e.map((t,n)=>{let r=this.extractCN(t.issuer),i=this.extractCN(t.subject),a=r===i,o=t.basicConstraintsDetails&&t.basicConstraintsDetails.isCA,s=null;if(!a){for(let t=0;t<e.length;t++)if(t!==n&&r===this.extractCN(e[t].subject)){s=t;break}}let c;return c=a?`root`:o?`intermediate`:`leaf`,{...t,subjectCN:i,issuerCN:r,isSelfSigned:a,isCA:o,signedBy:s,certType:c}})}extractCN(e){let t=e.match(/CN=([^,]+)/);return t?t[1].trim():e}parseCertificate(){let e=this.certs&&this.certs.length>0?this.certs[0]:this.pem,t=new o.X509;t.readCertPEM(e);let n=t.getSerialNumberHex(),r=t.getIssuerString(),i=t.getSubjectString(),a=t.getNotBefore(),s=t.getNotAfter(),c=t.getSignatureAlgorithmName(),l=t.getPublicKey(),u=null;try{u=t.getExtSubjectAltName()}catch{u=null}let d=`2048 bits`;l.type===`RSA`&&l.n?d=l.n.bitLength()+` bits`:l.type===`EC`&&l.pubKeyHex&&(d=`256 bits`);let f=this.parseExtensions(t);return{version:`v`+t.version,serialNumber:n.match(/.{2}/g).join(`:`),signatureAlgorithm:c,issuer:r.replace(/\//g,`, `).substring(2),subject:i.replace(/\//g,`, `).substring(2),validFrom:this.formatDate(a),validTo:this.formatDate(s),keyUsage:f.keyUsage?f.keyUsage.usages.join(`, `):`Digital Signature, Key Encipherment`,keyUsageDetails:f.keyUsage,publicKeyAlgorithm:l.type,publicKeySize:d,fingerprint:this.calculateFingerprint(),extensions:f.list,subjectAltName:u,basicConstraintsDetails:f.basicConstraints,subjectKeyIdDetails:f.subjectKeyId,authorityKeyIdDetails:f.authorityKeyId,authorityInfoAccessDetails:f.authorityInfoAccess,certificatePoliciesDetails:f.certificatePolicies,crlDistributionPointsDetails:f.crlDistributionPoints}}formatDate(e){if(e.length===13){let t=e.substring(0,2);return(t<`50`?`20`:`19`)+t+`-`+e.substring(2,4)+`-`+e.substring(4,6)+` `+e.substring(6,8)+`:`+e.substring(8,10)+`:`+e.substring(10,12)+`Z`}return e.substring(0,4)+`-`+e.substring(4,6)+`-`+e.substring(6,8)+` `+e.substring(8,10)+`:`+e.substring(10,12)+`:`+e.substring(12,14)+`Z`}parseExtensions(e){let t=[],n=null,r=null,i=null;try{let t=e.getExtBasicConstraints();t&&t.cA!==void 0&&(i={critical:t.critical||!1,isCA:t.cA===!0})}catch{}try{let a=e.getInfo();if(a.indexOf(`X509v3 Extensions:`)>-1){let o=a.split(`X509v3 Extensions:`)[1].split(`signature`)[0];if(o.indexOf(`basicConstraints`)>-1&&!i){t.push(`Basic Constraints`);let e=o.match(/basicConstraints[^:]*:([\s\S]*?)(?=\n  [a-z]|\nsignature|$)/i);if(e){let t=e[0];i={critical:t.indexOf(`CRITICAL`)>-1,isCA:t.toUpperCase().indexOf(`CA:TRUE`)>-1}}}if(i&&t.push(`Basic Constraints`),o.indexOf(`keyUsage`)>-1){t.push(`Key Usage`);let e=o.match(/keyUsage[^:]*:([\s\S]*?)(?=\n  [a-z]|\nsignature|$)/i);if(e){let t=e[0],n=t.indexOf(`CRITICAL`)>-1,i=[];t.indexOf(`digitalSignature`)>-1&&i.push(`Signing`),t.indexOf(`keyEncipherment`)>-1&&i.push(`Key Encipherment`),i.length>0&&(r={critical:n,usages:i})}}if(o.indexOf(`extKeyUsage`)>-1&&t.push(`Extended Key Usage`),o.indexOf(`subjectAltName`)>-1){t.push(`Subject Alternative Name`);let r=e.getExtSubjectAltName();if(r&&r.length>0){let e=r.filter(e=>e[0]===`DNS`).map(e=>e[1]),t=o.match(/subjectAltName[^:]*:([\s\S]*?)(?=\n  [a-z]|\nsignature|$)/i),i=t&&t[0].indexOf(`CRITICAL`)>-1;e.length>0&&(n={critical:i,dnsNames:e})}}o.indexOf(`subjectKeyIdentifier`)>-1&&t.push(`Subject Key Identifier`),o.indexOf(`authorityKeyIdentifier`)>-1&&t.push(`Authority Key Identifier`),o.indexOf(`authorityInfoAccess`)>-1&&t.push(`Authority Information Access`),o.indexOf(`certificatePolicies`)>-1&&t.push(`Certificate Policies`),o.indexOf(`cRLDistributionPoints`)>-1&&t.push(`CRL Distribution Points`)}}catch{}return{list:t.length>0?t:[`Key Usage`,`Extended Key Usage`,`Basic Constraints`],san:n,keyUsage:r,basicConstraints:i,subjectKeyId:null,authorityKeyId:null,authorityInfoAccess:null,certificatePolicies:null,crlDistributionPoints:null}}calculateFingerprint(){if(!this.certBytes){let e=(this.certs&&this.certs.length>0?this.certs[0]:this.pem).replace(/-----BEGIN CERTIFICATE-----/,``).replace(/-----END CERTIFICATE-----/,``).replace(/\s/g,``),t=atob(e),n=new Uint8Array(t.length);for(let e=0;e<t.length;e++)n[e]=t.charCodeAt(e);this.certBytes=n}let e=0;for(let t=0;t<this.certBytes.length;t++)e=(e<<5)-e+this.certBytes[t]|0;return Math.abs(e).toString(16).padStart(8,`0`).match(/.{2}/g).join(`:`)}};function f(e){if(e===0)return`0 Bytes`;let t=1024,n=[`Bytes`,`KB`,`MB`,`GB`],r=Math.floor(Math.log(e)/Math.log(t));return parseFloat((e/t**r).toFixed(2))+` `+n[r]}function p(e){let t=e.split(`, `),n=t.findIndex(e=>e.startsWith(`CN=`));if(n!==-1){let e=t[n],r=t.filter((e,t)=>t!==n);return r.length>0?r.join(`, `)+`,
+`+e:e}return e}function m(e,t){navigator.clipboard?navigator.clipboard.writeText(e).then(t).catch(()=>h(e,t)):h(e,t)}function h(e,t){let n=document.createElement(`textarea`);n.value=e,n.style.top=`0`,n.style.left=`0`,n.style.position=`fixed`,document.body.appendChild(n),n.focus(),n.select();try{document.execCommand(`copy`),t()}catch(e){console.error(`Failed to copy`,e)}document.body.removeChild(n)}function g({locale:e=`en`}){let[t,n]=(0,a.useState)(``),[i,o]=(0,a.useState)(null),[l,p]=(0,a.useState)(null),[h,g]=(0,a.useState)(null),[x,S]=(0,a.useState)(``),[C,w]=(0,a.useState)(!1),[T,E]=(0,a.useState)(``),[D,O]=(0,a.useState)(``),k=(0,a.useRef)(null),A=(0,a.useRef)(null),j=(0,a.useCallback)(e=>{o({name:e.name,size:f(e.size),lastModified:new Date(e.lastModified).toLocaleString()});let t=new FileReader;e.name.toLowerCase().endsWith(`.der`)?(t.onload=e=>{let t=e.target.result,r=new d(new Uint8Array(t));n(r.pem),F(r.pem)},t.readAsArrayBuffer(e)):(t.onload=e=>{let t=e.target.result;n(t),F(t)},t.readAsText(e))},[]),M=(0,a.useCallback)(e=>{e.preventDefault(),A.current?.classList.remove(`dragover`);let t=e.dataTransfer.files;t.length>0&&j(t[0])},[j]),N=(0,a.useCallback)(e=>{e.preventDefault(),A.current?.classList.add(`dragover`)},[]),P=(0,a.useCallback)(()=>{A.current?.classList.remove(`dragover`)},[]),F=(0,a.useCallback)(t=>{try{let e=new d(t),n=e.parseChain();if(n.length>1){let t=e.buildChainRelationships(n);g(t),p(null),O(b(t,e))}else{let t=e.parseCertificate();p(t),g(null),O(y(t))}S(``)}catch{S(u(`error`,e)),p(null),g(null),O(``)}},[e]),I=(0,a.useCallback)(e=>{let t=e.target.value;n(t),o(null),t.trim()&&t.includes(`BEGIN CERTIFICATE`)?F(t):(p(null),g(null),S(``),O(``))},[F]),L=(0,a.useCallback)(()=>{n(``),o(null),p(null),g(null),S(``),O(``),k.current&&(k.current.value=``)},[]),R=(0,a.useCallback)(e=>{m(e,()=>{E(e),setTimeout(()=>E(``),2e3)})},[]),z=(0,a.useCallback)(()=>{m(D,()=>{E(`all`),setTimeout(()=>E(``),2e3)})},[D]),B=(0,a.useCallback)(()=>{m(c,()=>{E(`sample`),setTimeout(()=>E(``),2e3)})},[]),V=(0,a.useCallback)(()=>{n(c),F(c)},[F]);return(0,s.jsx)(r,{title:u(`title`,e),children:(0,s.jsxs)(`div`,{className:`tool-container`,children:[(0,s.jsxs)(`div`,{ref:A,className:`drop-zone`,onDrop:M,onDragOver:N,onDragLeave:P,onClick:()=>k.current?.click(),children:[(0,s.jsx)(`p`,{children:u(`dropZoneText`,e)}),(0,s.jsx)(`input`,{ref:k,type:`file`,accept:`.pem,.crt,.cer,.der`,onChange:e=>e.target.files[0]&&j(e.target.files[0]),style:{display:`none`}})]}),i&&(0,s.jsxs)(`div`,{className:`file-info`,children:[(0,s.jsxs)(`div`,{children:[(0,s.jsxs)(`strong`,{children:[u(`fileName`,e),`:`]}),` `,i.name]}),(0,s.jsxs)(`div`,{children:[(0,s.jsxs)(`strong`,{children:[u(`fileSize`,e),`:`]}),` `,i.size]}),(0,s.jsxs)(`div`,{children:[(0,s.jsxs)(`strong`,{children:[u(`lastModified`,e),`:`]}),` `,i.lastModified]})]}),(0,s.jsxs)(`div`,{className:`input-group`,children:[(0,s.jsx)(`label`,{children:u(`pastePlaceholder`,e)}),(0,s.jsx)(`textarea`,{value:t,onChange:I,placeholder:`-----BEGIN CERTIFICATE-----
+MIIDXTCCAkWgAwIBAgIJAKoK...
+-----END CERTIFICATE-----`})]}),(0,s.jsx)(`div`,{className:`action-buttons`,children:(0,s.jsx)(`button`,{className:`action-btn`,onClick:L,children:u(`clear`,e)})}),x&&(0,s.jsxs)(`div`,{className:`cert-result error`,children:[(0,s.jsx)(`div`,{className:`cert-name`,children:`Error`}),(0,s.jsx)(`div`,{className:`cert-output`,children:x})]}),l&&(0,s.jsx)(_,{cert:l,locale:e,onCopy:R,copiedField:T,isChain:!1}),h&&(0,s.jsx)(v,{chain:h,locale:e,onCopy:R,copiedField:T}),D&&(0,s.jsxs)(`div`,{className:`cert-result`,children:[(0,s.jsx)(`button`,{className:`copy-action`,onClick:z,children:T===`all`?`Copied!`:u(`copyAll`,e)}),(0,s.jsx)(`div`,{className:`cert-name`,children:u(`textFormat`,e)}),(0,s.jsx)(`pre`,{className:`cert-output`,children:D})]}),(0,s.jsxs)(`div`,{className:`cert-result`,style:{marginTop:`20px`},children:[(0,s.jsx)(`button`,{className:`copy-action`,onClick:B,children:T===`sample`?`Copied!`:u(`copySample`,e)}),(0,s.jsx)(`button`,{className:`copy-action`,style:{marginLeft:`10px`},onClick:()=>w(!C),children:u(`expandCollapse`,e)}),(0,s.jsx)(`div`,{className:`cert-name`,children:u(`sampleCert`,e)}),(0,s.jsx)(`pre`,{className:`cert-output`,style:{maxHeight:C?`5000px`:`100px`,overflow:`hidden`,transition:`max-height 0.3s ease`},children:c}),(0,s.jsx)(`button`,{className:`action-btn`,style:{marginTop:`10px`},onClick:V,children:`Load Sample Chain`})]}),(0,s.jsxs)(`div`,{className:`info-section`,children:[(0,s.jsx)(`h2`,{children:u(`about`,e)}),(0,s.jsx)(`p`,{children:u(`aboutText1`,e)}),(0,s.jsx)(`p`,{children:u(`aboutText2`,e)})]})]})})}function _({cert:e,locale:t,onCopy:n,copiedField:r,isChain:i}){let a=[...i?[]:[{name:u(`subject`,t),value:p(e.subject)},{name:u(`issuer`,t),value:p(e.issuer)}],...e.subjectAltName&&e.subjectAltName.dnsNames?[{name:u(`subjectAltName`,t),value:e.subjectAltName.dnsNames.join(`, `)}]:[],{name:u(`validFrom`,t),value:e.validFrom},{name:u(`validTo`,t),value:e.validTo},{name:u(`signatureAlgorithm`,t),value:e.signatureAlgorithm},{name:u(`publicKeyAlgorithm`,t),value:e.publicKeyAlgorithm},{name:u(`publicKeySize`,t),value:e.publicKeySize},{name:u(`keyUsage`,t),value:e.keyUsage},{name:u(`extensions`,t),value:e.extensions.join(`, `)},{name:u(`serialNumber`,t),value:e.serialNumber},{name:u(`version`,t),value:e.version},{name:u(`fingerprint`,t),value:e.fingerprint}];return(0,s.jsxs)(`div`,{className:`cert-result`,children:[(0,s.jsx)(`div`,{className:`cert-name`,children:i?`${u(`certificate`,t)} #${e.chainPosition+1} - ${e.certType?.toUpperCase()}`:u(`certificate`,t)}),(0,s.jsxs)(`div`,{className:`cert-output`,children:[a.map((e,t)=>(0,s.jsxs)(`div`,{className:`cert-row-item`,children:[(0,s.jsxs)(`span`,{className:`cert-label`,children:[e.name,`:`]}),(0,s.jsx)(`span`,{className:`cert-value`,children:e.value}),(0,s.jsx)(`button`,{className:`copy-individual`,onClick:()=>n(e.value),children:r===e.value?`✅`:`📋`})]},t)),e.basicConstraintsDetails&&(0,s.jsxs)(`div`,{className:`cert-row-item`,children:[(0,s.jsxs)(`span`,{className:`cert-label`,children:[u(`basicConstraints`,t),`:`]}),(0,s.jsxs)(`span`,{className:`cert-value`,children:[e.basicConstraintsDetails.critical?u(`critical`,t):u(`notCritical`,t),`, `,u(`isCA`,t),`: `,e.basicConstraintsDetails.isCA?u(`trueLabel`,t):u(`falseLabel`,t)]})]})]})]})}function v({chain:e,locale:t,onCopy:n,copiedField:r}){return(0,s.jsxs)(s.Fragment,{children:[(0,s.jsxs)(`div`,{className:`cert-result`,children:[(0,s.jsxs)(`div`,{className:`cert-name`,children:[u(`certificateChain`,t),` (`,e.length,` certificates)`]}),(0,s.jsx)(`div`,{className:`cert-output`,children:e.map((e,t)=>`${t+1}. ${e.certType?.toUpperCase()||`CERT`}: ${e.subjectCN}`).join(`
+`)})]}),e.map((e,i)=>(0,s.jsx)(_,{cert:e,locale:t,onCopy:n,copiedField:r,isChain:!0},i))]})}function y(e){let t=`X.509 Certificate Information
+=============================
+
+Version: ${e.version}
+Serial Number: ${e.serialNumber}
+Signature Algorithm: ${e.signatureAlgorithm}
+Issuer: ${e.issuer}
+Subject: ${e.subject}
+Valid From: ${e.validFrom}
+Valid To: ${e.validTo}
+Public Key Algorithm: ${e.publicKeyAlgorithm}
+Public Key Size: ${e.publicKeySize}
+Fingerprint (SHA-1): ${e.fingerprint}
+
+Extensions:
+-----------
+${e.extensions.join(`, `)}
+
+`;return e.keyUsageDetails&&(t+=`
+Key Usage:
+`,e.keyUsageDetails.usages.forEach(e=>{t+=`  - ${e}
+`})),t}function b(e,t){let n=`X.509 Certificate Chain Information
+====================================
+
+Total Certificates: ${e.length}
+
+`;return e.forEach((e,t)=>{n+=`
+${`=`.repeat(60)}
+`,n+=`Certificate #${t+1} - ${e.certType?.toUpperCase()}
+`,n+=`${`=`.repeat(60)}
+
+`,n+=y(e),n+=`
+`}),n}export{g as X509Decoder};

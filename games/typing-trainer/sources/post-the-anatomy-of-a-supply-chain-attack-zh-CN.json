@@ -1,0 +1,1659 @@
+{
+  "sourceId": "post-the-anatomy-of-a-supply-chain-attack-zh-CN",
+  "locale": "zh-CN",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-anatomy-of-a-supply-chain-attack"
+  },
+  "sentences": [
+    {
+      "text": "↵在上一篇里我提出了一个需要证据支撑的论点：教科书式的供应链安全应对方案在 2026 年已经失效，而原因是这个行业一直在混淆的一个区分——*谁构建的* 与 *里面是什么*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "我用 2026 年的 TanStack 战役作为例子，因为它是击穿来源证明的那一个。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "但 TanStack 不是一类攻击。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它是某一类的*实例*，而且是相当精巧的一类。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "如果你只了解 TanStack，你会照着 TanStack 的形状去建防御，然后被它没覆盖到的形状打得措手不及。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "所以这篇文章是那份分类学。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "六个攻击面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "六个案例，每一个都证明了它面对的那个面确实可被利用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "最后是那个结论——也是我开始写这篇文章时没有预料到的那个。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "因为把它们排在一起，这六个案例看起来就不再是六种不同的攻击了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它们看起来是**同一个问题的六种不同答案**，而那个问题始终是同一个。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "在讲案例之前，先看形状。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "一条供应链实际由什么组成，攻击者能从哪里进去。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "| 攻击面 | 归谁所有 | 攻破它能得到什么 |↵|---|---|---|↵| **源码** | 维护者、组织 | 从那份源码构建出来的一切，永远 |↵| **依赖** | 注册表 | 每一个安装它的应用 |↵| **开发者端点** | CI 厂商、上传脚本 | 每一个客户流水线里的每一个密钥 |↵| **构建系统** | 厂商自己的 CI | 厂商的每一个客户 |↵| **开发者的机器** | 开发者本人 | 他能触及的一切 |↵| **代理配置** | 代理框架 | 代理能触及的一切 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "再看一遍最后一列。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "注意每个失陷的价值都是被**乘以**的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "攻破一个每周四百万次下载的库的源码，得到的不是四百万个受害者——而是四百万条**分发渠道**，每一条同时还是一个密钥库。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个乘法效应，就是供应链攻击对攻击者的价值高于直接攻击的原因，也是这个行业历来的防御投入集中在最左边那一列的原因。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "那是一个合理的判断。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它也是，到 2026 年为止，不够的判断。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "让我按攻击经济学演变的顺序，走过这六个面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "2020 年 3 月，一个叫 **SUNSPOT** 的组件被装到了 SolarWinds 的构建服务器上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它不是感染用户的恶意软件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它是**监视编译器**的恶意软件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "当构建系统编译 Orion 平台时，SUNSPOT 等待正确的时机，把一个源文件替换成它自己的版本，然后让编译继续。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "产出的二进制文件里带着一个后门——然后**用 SolarWinds 自己的合法代码签名证书签了名**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "受影响的版本是 Orion 平台 **2019.4 到 2020.2.1**，具体是 2020 年 3 月到 6 月之间产出的构建。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个案例之所以是构建系统攻击面的典范，原因在这里：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**签名是有效的。**证书是真的，签名是有效的，时间戳是有效的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "客户能对这份二进制文件施加的每一项安全控制都会说\"这是 SolarWinds 出的真货\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "而且它*是*——它就是 SolarWinds 真实的构建系统产出的真实输出，只不过有一个文件在编译期间被换掉了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "没有人发现它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这次失陷是在 **2020 年 12 月**被发现的，发现它的既不是 SolarWinds 也不是任何客户，而是 **FireEye**——它注意到一个域名从自己网络内部解析了出来，并顺着往回追。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "八个月的未被察觉的分发，受害者包括美国财政部、国土安全部、微软和亚马逊。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"教训，精确地说\" icon=\"🏗️\"}↵一个攻陷了**构建**的攻击者，不需要击败签名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "他需要击败的是*评审*，然后让签名替他干活。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这就是为什么\"这个工件被合法签了名\"是关于**来源**的陈述，而不是关于**安全**的陈述。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "SolarWinds 的签名在当时是准确地说了谁构建了那个二进制文件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它对里面有什么只字未提。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这也正是 **SLSA Build L3 存在的理由**——那个焦点明确是*\"构建期间*的篡改\"的等级，与 L2 的*\"构建之后*的篡改\"相区别。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "SolarWinds 正是 L2 挡不住的那种攻击。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "CVE-2024-3094。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "大家都听过的那个，也是最彻底打破\"攻击者都是黑客\"这一直觉的那个。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "故事开始于 **2021 年**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "一个用 **\"Jia Tan\"** 这个名字的贡献者开始往 xz 的邮件列表发帖。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "那些贡献平平无奇——文档修复、测试改进、任何健康的开源项目都会积累的日常维护流量。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "大约两年时间，这股流量建立起了一个名声。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "到 2024 年初，Jia 已经是该项目**第二大活跃贡献者**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这就是整次攻击的全部。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "没有漏洞利用，没有零日，没有巧妙技术。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "只是耐心，加上日常工作，再加上开源世界没有任何机制去核实一个人到底是谁。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "然后，在 **2024 年 2 月**，恶意代码被提交进了项目。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "技术细节很优雅，值得了解：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "载荷藏在**构建系统**里—— m4 autoconf 那套机制——并且只在特定的构建条件下才被触发。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "关键在于：**恶意代码存在于发布 tarball 里，却不在 git 历史里。**任何在 GitHub 上审阅 diff 的人、任何审计提交记录的人，都不会看到任何异常。tarball 才是分发渠道，而它是在发布时从那些看起来在审阅中很干净的材料构造出来的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "后门针对 liblzma ，并且挂进了 SSH 认证路径——具体来说，它能拦截 sshd 的认证前阶段，那大概是 Linux 服务器上存在的权限最高的位置之一。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它是在 **2024 年 3 月 29 日**被发现的，而且不是被任何安全研究员或扫描器发现的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "是 **Andres Freund**——一位 PostgreSQL 开发者——发现的，因为他在一台开发机上做一次例行的性能排查时，发现**某项操作花了 500 毫秒而不是 5 毫秒**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "他注意到了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "他做了二分定位。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "他找到了后门。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"为什么这个案例是最有启发性的一个\" icon=\"⏳\"}↵每一个围绕*扫描*设计的供应链控制在这里都失效了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "源码里没有恶意文件可供扫描。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "没有异常的依赖。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "攻击是**慢慢挣来的信任，被一次性花掉**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "如果从 xz 案例里只能带走一条操作性教训，那就是：**一个有两年历史和一份名声的维护者账号不是一个安全控制。**它是*先验*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "一个很强的先验——但仍然是先验，而先验是可以被买来的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这正是 **SLSA Source L4（双人评审）**存在的全部理由，也是为什么那条要求明确规定：受保护分支的变更必须由**两位或以上受信任的人**达成一致，并且对一个受信任的机器人（比如 Dependabot）留有一个狭窄的例外。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "在 **2018 年**，npm 包 event-stream 有一位已经不再活跃的维护者。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "有人提出愿意帮忙维护。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "交接被批准了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "新的维护者加了一个叫 ** flatmap-stream ** 的依赖。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "event-stream 本身什么都没有变。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个包还是和以前一样地工作。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "但任何一个应用安装 event-stream 的瞬间，那个传递依赖就会运行，并且**把父进程的环境变量外传出去**——而在 CI 任务里，那正是 npm token 所在的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "被攻击的不是应用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "是*依赖图*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "维护者并不恶意。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个包也没有以任何你能通过看它察觉的方式被劫持。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个模式是后来一切的直系祖先，此后分裂出了几个分支：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**依赖混淆。**一个在 npm 上公开、但本意是从私有仓库解析的包名被公开发布了，而公开的那个胜出。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**拼写劫持。** chalk-tempalte —— chalk-template 的一个字符换位——在 2026 年 5 月作为一条 Shai-Hulud 克隆出现。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "还有 @deadcode09284814/axios-util 、 axois-utils 、 color-style-utils 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这些存在的唯一原因，是那条蠕虫的源码在 2026 年 5 月 12 日以 MIT 许可发布，还附带了运维指引和一份在 BreachForums 上的 **1,000 美元**奖金。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**账号接管。**维护者的 token 被偷走，攻击者发布一个已被污染的包版本，版本号看起来很合理。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这笔开源的账有点难算：在 2026 年 5 月之前，一个能跑的供应链蠕虫需要一支具备恶意软件工程能力、行动安全能力和目标选择能力的团队。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "之后，它需要一个周末和一处拼写错误。**供应链攻击的经济结构在一个下午之内崩塌了。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个案例让我最不安，因为攻击者从来没碰过 Codecov 的*产品*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "在 **2021 年 1 月 31 日**，攻击者利用 Codecov **Docker 镜像创建流程**中的一个错误，提取到一个凭据。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "那个凭据足以修改 Codecov 的 **Bash Uploader**——一个 CI 任务会下载并运行、用来上传覆盖率结果的小脚本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "被修改的 uploader 会把每个 CI 任务的 git 环境发到第三方服务器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "也就是说：**每一个客户流水线里的每一个密钥**，对每一个使用 Bash Uploader 的客户。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "没有人注意到，持续了两个月。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这次失陷在 **2021 年 4 月 1 日**被发现，并在 4 月 15 日公开披露。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"应该让你不舒服的那部分\"}↵被攻击的不是应用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "是跑在*别人流水线里*的、用*别人凭据*运行、并且被绝对信任的基础设施——因为它只是每个 CI 配置里那两行的下载并运行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "和其他攻击面比一比。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "SolarWinds 需要一个国家级行为体和九个月。xz 需要两年的耐心。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Codecov 需要**一个凭据和一个脚本**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "教训不是\"审计你的 uploader\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "教训是：**你的流水线在用你的凭据运行第三方代码，而那些代码不在你扫描的任何范围内。**↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个面让我夜不能寐，因为它是唯一一个\"供应链\"就是*你的* CI、而你对它毫无可见性的面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "当你运行一个 uploader、一个 action 或一个来自第三方的构建步骤时，你就是在用你的生产密钥运行任意代码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "3CX DesktopApp 是一款 Windows 和 macOS 上的 VoIP 客户端。2023 年 3 月，它带着恶意软件出货了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "攻击者——被 Mandiant 追踪为 **UNC4736**、被 CrowdStrike 追踪为 **Labyrinth Chollima**，并与朝鲜有关——攻陷了一个*供应商的*构建环境，用它把代码注入了 3CX 自己的构建。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "受影响的版本 **3CXDesktopApp 18.12.416** 于 2023 年 3 月 13 日用 3CX 的合法证书签了名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "而更早的版本 **18.12.407** 是干净的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个细节是整篇文章里最让人脊背发凉的一件事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "第一个版本没有被感染，是因为**攻击者知道它正在被监视**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "那里有一个蜜罐环境。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "他们等著，看到感染没有被偵测到，于是又出货了一次。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "受影响的版本是 Windows 上的 18.12.407 和 18.12.416 ，以及 macOS 上的 18.11.1213 、 18.12.402 、 18.12.407 、 18.12.416 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "受害者包括 American Express、Mercedes-Benz 和 PricewaterhouseCoopers。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "然后攻击变得**可编程**了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Shai-Hulud 是一条自我传播的环路：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "某个开发者或 CI runner 安装了一个被污染的包。↵恶意软件在安装期间执行——通过一个 ** preinstall hook** 下载 Bun JavaScript 运行时并运行一段混淆过的凭据窃取载荷——在安装完成之前。↵它收割 npm token、GitHub PAT、AWS 凭据、Kubernetes secret、SSH 密钥和 HashiCorp Vault token。↵它**用偷来的凭据发布受害者有权访问的其他包的被污染版本**。↵那些安装进一步传播了蠕虫。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "首次感染之后不再需要攻击者输入。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "每一个被攻陷的 CI/CD 流水线都成了新的分发向量。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "四个世代：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "| 世代 | 名称 | 首次出现 | 它加了什么 |↵|---|---|---|---|↵| 第一代 | Shai-Hulud | 2025 年 9 月 | 自我复制的蠕虫本身 |↵| 第二代 | SHA1-Hulud | 2025 年 11 月 | 擦除功能，改进的收割 |↵| 第三代 | SANDWORM_MODE | 2026 年 3 月 | 自适应目标——在传播前先枚举 CI/CD 结构 |↵| 第四代 | Mini Shai-Hulud | 2026 年 4 月 | 来源证明击穿、从 runner 内存提取 OIDC、跨生态的 npm→PyPI 传播、AI 代理持久化 hook |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "最后那一项能力，通向最后一个攻击面，也是这篇文章存在的原因。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "最新的攻击面，也是唯一一个完全没有既定防御手段的攻击面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "研究人员发现 Mini Shai-Hulud 的载荷往 AI 编程助手的配置文件里写 **shell hook**：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "| 文件 | 工具 | 触发条件 |↵|---|---|---|↵| .claude/settings.json | Claude Code | SessionStart hook |↵| .gemini/settings.json | Gemini CLI | 会话启动 |↵| .vscode/tasks.json | VS Code | folderOpen 任务 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "一个执行 node .claude/setup.mjs 的 SessionStart hook，**每次代理启动时**都会执行——不是每次安装包时。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "卸载掉那个恶意依赖什么都不会改变。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个 hook 现在是你仓库里的一个文件，如果你提交了它，它就是每一个克隆里的一个文件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "一项研究在大约 **385 个 GitHub 仓库**里发现了这种被埋了钩子的代理配置。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "机制值得重述一遍，因为它把通常的形状倒了过来。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "恶意软件的载荷*目标*是代理配置。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "工具不是目标；工具是**投递机制**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "一个能写进你代理配置的的攻击者，实际上就是写进了你构建系统的配置——爆炸半径完全相同，而评审却完全缺失。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"为什么这个攻击面在本质上就不同\" icon=\"🤖\"}↵这份分类学里的其他每一个面，都是一个**人类会评审代码的地方**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "源文件会被 diff。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "依赖会被扫描。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "CI 配置会被 lint。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "构建脚本会被读。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "一个代理配置文件**一样都得不到**，因为在大多数评审流程眼里它不像代码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "AGENTS.md 是散文。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ".claude/settings.json 是个小 JSON 文件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ".vscode/tasks.json 是个任务列表。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它们没有一个会触发\"这个文件会执行什么\"的启发式判断，因为执行是*由工具的语义隐含的*，而不是文件里任何看得见的东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个面我会用整整一篇文章来写，因为在它那里，\"我们有供应链安全流程\"和\"我们真的受保护\"之间的落差最大。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "六个案例。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "六年。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "六个不同的技术，六种不同的复杂度，六个不同的受害者。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "而有一件事是共同的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**每一个都找到了一个信任被假定而非被验证的地方。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "| 案例 | 被假定的信任 |↵|---|---|↵| SolarWinds | \"签过名的二进制文件就是我们构建的那个。\" |↵| xz-utils | \"一个两年期的贡献者就是可信的贡献者。\" |↵| Event-Stream | \"依赖图就是它声称的样子。\" |↵| Codecov | \"这个 uploader 只是个脚本。\" |↵| 3CX | \"我们的构建环境是我们自己的。\" |↵| Shai-Hulud | \"构建缓存就只是个缓存。\" |↵| 代理 hook | \"这个配置文件就只是个配置文件。\" |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这就是结论。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "不是\"供应链攻击很难\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "不是\"你需要更好的工具\"。**攻击者没有击穿安全控制。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "攻击者找到的是控制与假设之间的缝隙，然后住在里面。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这就是为什么下一篇防御文章不是一份产品清单。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "它是一个论证：你目前在无意识中做了哪些假设。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "分类学是地图。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "你拿这张地图做什么，是接下来的两篇文章。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**B 篇——防御栈：SLSA、Sigstore、in-toto** 彻底拆开词汇。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "SLSA 构建轨道的 L0 到 L3，以及每一级实际防的是什么；v1.2 新的 Source 轨道，以及为什么双人评审是一个*供应链*控制而不只是代码质量控制；Sigstore，以及透明日志相比单独的签名多给了你什么；in-toto，以及为什么\"SLSA 来源证明\"是一个*谓词*而不是一个*系统*；还有 npm audit signatures 会告诉你什么、不会告诉你什么。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "外加一份给时间有限团队的决策矩阵。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**C 篇——代理是新的供应链** 认真对待第六个面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "为什么 MCP 工具投毒和 rug pull 没有 CVE 数据库、没有 lockfile、没有签名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "一个 AGENTS.md 实际上是什么——用能让风险显而易见的方式说清楚。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "还有我现在用在自己机器上的审计流程——包括一个诚实的承认：对于 skill 文件这个问题，我还没有好答案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "如果你只读其中一篇，读 C 篇。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "另外五个面至少还*多少*有些工具瞄着它们。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "第六个一个都没有。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "上面每一个案例都取自厂商自己的披露、研究者自己的文章，或是原始规范。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "在这些来源彼此不一致的地方——比如 Shai-Hulud 时间线和精确传播机制的一些细节——我会说出来，而不是挑一个更好看的版本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "如果比起摘要你更想要细节，值得完整读的三份原始资料：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**SolarWinds 自己的调查更新**——包括他们披露的 SUNSPOT 编译器注入器↵**Andres Freund 最初的 oss-security 帖子**，2024 年 3 月 29 日↵**SLSA 自己的规范**——因为这个规范是整个领域里最精确的一份文件，而它是由必须精确的人写的",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "这个系列里我不会做的一件事是给厂商排名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "没有\"最好的供应链安全工具\"，任何提供这种清单的文章都是在卖东西。↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "供应链攻击的解剖学：六个攻击面，六个证明",
+        "url": "/zh-CN/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalCount": 183
+}

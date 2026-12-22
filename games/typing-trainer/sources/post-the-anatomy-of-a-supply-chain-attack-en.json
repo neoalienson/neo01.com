@@ -1,0 +1,1659 @@
+{
+  "sourceId": "post-the-anatomy-of-a-supply-chain-attack-en",
+  "locale": "en",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-anatomy-of-a-supply-chain-attack"
+  },
+  "sentences": [
+    {
+      "text": "↵In the previous post I made an argument that needed backing up: that the textbook answer to supply chain security stopped working in 2026, and that the reason is a distinction the industry keeps collapsing — *who built it* versus *what is in it*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "I used the 2026 TanStack campaign as the example, because it is the case that broke provenance.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "But TanStack is not a category of attack.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It is an *instance* of one, and a fairly sophisticated instance at that.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "If you only know TanStack, you will build defences against the shape of TanStack and be blindsided by the shapes it does not cover.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "So this post is the taxonomy.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Six surfaces.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Six cases, each of which proved its surface exploitable against a real organisation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "And the finding at the end, which is the part I did not expect when I started writing this.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Because when you line them up, the six cases stop looking like six different attacks.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "They look like **six different answers to the same question**, and the question is always the same one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Before the cases, the shape.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Here is what a supply chain actually consists of, and where an attacker can enter it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "| Surface | Who owns it | What breaking it gets you |↵|---|---|---|↵| **The source** | The maintainer, the organisation | Everything built from that source, forever |↵| **The dependency** | The registry | Every application that installs it |↵| **The developer endpoint** | The CI vendor, the uploader | Every secret in every customer's pipeline |↵| **The build system** | The vendor's own CI | Every customer of the vendor |↵| **The developer machine** | The developer, personally | Everything that developer can reach |↵| **The agent configuration** | The agent harness | Everything the agent can reach |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Read the last column again.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Notice that the value of each compromise is *multiplied* by distribution.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Breaking the source of a library with four million weekly downloads does not give you four million victims — it gives you four million **distribution channels**, each of which is also a credential store.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "That multiplication is why supply chain attacks are worth more to an attacker than a direct attack, and it is also why the industry's defensive spending historically concentrated on the leftmost column.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "That was a reasonable bet.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It was also, as of 2026, insufficient.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Let me take the six in order, roughly as the attacker economics evolved.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "In March 2020, a component called **SUNSPOT** was installed on SolarWinds' build server.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It was not malware that infected users.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It was malware that **watched the compiler**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "When the build system compiled the Orion platform, SUNSPOT waited for the right moment, replaced a source file with its own version, and then let the compilation continue.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The resulting binary contained a backdoor — and was then **signed with SolarWinds' own legitimate code-signing certificate.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The affected releases were Orion Platform **2019.4 through 2020.2.1**, specifically the builds produced between March and June 2020.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Here is what makes this the canonical example of the build-system surface:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**The signing worked.** The certificate was genuine, the signature was valid, the timestamp was valid.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Every security control a customer could apply to the binary said \"this is the real thing from SolarWinds.\" And it was — it was SolarWinds' real build system, producing SolarWinds' real output, with one file swapped during compilation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Nobody detected it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The compromise was found in **December 2020**, not by SolarWinds and not by any customer, but by **FireEye**, which noticed a domain resolving from within its own network and traced it backwards.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Eight months of unobserved distribution to customers including the US Treasury, the Department of Homeland Security, Microsoft, and Amazon.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The lesson, precisely\" icon=\"🏗️\"}↵An attacker who compromises the **build** does not need to defeat the signature.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "They need to defeat the *review*, and then let the signature do the work for them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "This is why \"the artifact was validly signed\" is a statement about **provenance**, not about **safety**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "SolarWinds' signature was, at the time, accurate about who built the binary.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It said nothing about what was inside it.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "And this is why **SLSA Build L3 exists** — the level whose focus is explicitly *\"tampering during the build\"*, as distinct from L2's *\"tampering after the build\"*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "SolarWinds is the attack that Build L2 does not stop.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "CVE-2024-3094.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The one everyone knows about, and the one that most completely breaks the intuition that attackers are hackers.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The story begins in **2021**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "A contributor using the name **\"Jia Tan\"** starts posting to the xz mailing list.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The contributions are unremarkable — documentation fixes, test improvements, the ordinary maintenance traffic that any healthy open-source project accumulates.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Over roughly two years, that traffic builds a reputation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "By early 2024, Jia is the project's **second most active contributor**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "That is the whole attack.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "No exploit, no zero-day, no clever technique.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Just patience, and ordinary work, and the fact that open source has no mechanism for verifying who someone really is.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Then, in **February 2024**, malicious code is committed to the project.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The technical details are elegant and worth knowing:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The payload lives in the **build system** — the m4 autoconf machinery — and is triggered only when specific build conditions are met.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "And critically: **the malicious code was present in the release tarball but not in the git history.** Anyone reviewing the diff on GitHub, anyone auditing the commits, would have seen nothing unusual.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The tarball was the distribution channel, and it was constructed at release time from materials that looked clean in review.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The backdoor targeted liblzma and hooked into the SSH authentication path — specifically it could intercept the pre-authentication phase of sshd , which is about as privileged a position as exists on a Linux server.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It was found on **29 March 2024**, and not by any security researcher or scanner.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It was found by **Andres Freund**, a PostgreSQL developer, because a routine performance investigation on a development machine was taking **500 milliseconds instead of 5**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "He noticed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "He bisected.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "He found the backdoor.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"Why this case is the most instructive one\" icon=\"⏳\"}↵Every supply chain control designed around *scanning* fails here.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "There was no malicious file to scan for in the source.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "There was no anomalous dependency.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The attack was **trust that had been earned slowly and spent once.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "If you take one operational lesson from the xz case, it is this: **a maintainer account with two years of history and a reputation is not a security control.** It is a *prior*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "A strong prior, but a prior — and priors can be bought.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "That is the entire reason **SLSA Source L4 (two-party review)** exists, and why the requirement specifies that changes to protected branches must be agreed to by **two or more trusted persons**, with a narrow exception for trusted robots such as Dependabot.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "In **2018**, the npm package event-stream had a maintainer who had become inactive.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Someone offered to help maintain it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The handover was granted.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The new maintainer added a dependency called ** flatmap-stream **.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Nothing about event-stream had changed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The package did exactly what it always did.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "But the moment any application installed event-stream , the transitive dependency ran and **exfiltrated the environment variables of the parent process** — which, in a CI job, is where the npm token lives.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The application was not compromised.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The *dependency graph* was.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The maintainer was not malicious.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The package was not hijacked in any way you would notice by looking at it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "This pattern is the direct ancestor of everything that followed, and it has since branched into several:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**Dependency confusion.** A package name that is public on npm but meant to be resolved from a private registry gets published publicly, and the public version wins.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**Typosquatting.** chalk-tempalte — a single-character transposition of chalk-template — turned up in May 2026 as a Shai-Hulud clone.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Also @deadcode09284814/axios-util , axois-utils , color-style-utils .",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Every one of these exists because the source code of the worm was published under an MIT licence on 12 May 2026, with operational guidance and a **$1,000 prize** on BreachForums for the largest attack built from it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**Account takeover.** The maintainer's token is stolen, and the attacker publishes a poisoned version of a package that already exists, with a plausible-looking version bump.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The uncomfortable arithmetic of the open-sourcing: before May 2026, a working supply chain worm required a team with malware engineering capability, operational security, and target selection.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "After 12 May 2026, it required a weekend and a spelling mistake.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**The economics of supply chain attacks collapsed in a single afternoon.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "This is the one I find most instructive, because the attacker never touched Codecov's *product*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "On **31 January 2021**, an attacker extracted a credential through an error in Codecov's **Docker image creation process**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "That credential was sufficient to modify the Codecov **Bash Uploader** — a small script that CI jobs download and run to upload coverage results.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The modified uploader sent each CI job's git environment to a third-party server.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Which means: **every secret in every customer's CI pipeline**, for every customer who used the Bash Uploader.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Nobody noticed for two months.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The compromise was discovered on **1 April 2021**, and disclosed publicly on 15 April.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"The part that should make you uncomfortable\"}↵The uploader was not the application under attack.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It was a piece of infrastructure that ran *inside someone else's pipeline*, with *their* credentials, and it was trusted absolutely — because it was a two-line download-and-run in every CI config in the world.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Compare that with the other surfaces.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "SolarWinds needed a nation-state and nine months.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "xz needed two years of patience.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Codecov needed **one credential and one script**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The lesson is not \"audit your uploader.\" The lesson is: **your pipeline runs third-party code with your credentials, and that code is not covered by anything you scan.**↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "This is the surface that keeps me up at night, because it is the one where the \"supply chain\" is *your* CI and you have no visibility into it at all.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "When you run a uploader, an action, or a build step from a third party, you are running arbitrary code with your production secrets.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The 3CX DesktopApp is a VoIP client for Windows and macOS.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "In March 2023 it shipped with malware.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The attacker — tracked by Mandiant as **UNC4736**, by CrowdStrike as **Labyrinth Chollima**, and linked to North Korea — had compromised a *vendor's* build environment and used it to inject code into 3CX's own build.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The affected release, **3CXDesktopApp 18.12.416**, was signed on 13 March 2023 with 3CX's legitimate certificate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The earlier release, **18.12.407**, was clean.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "That detail is the most chilling thing in this post.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The first release was not infected because **the attackers knew it was being watched.** There was a honeypot environment.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "They waited, saw that the infection had not been detected, and shipped again.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The affected versions were 18.12.407 and 18.12.416 on Windows, and 18.11.1213 , 18.12.402 , 18.12.407 , 18.12.416 on macOS.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Customers included American Express, Mercedes-Benz, and PricewaterhouseCoopers.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Then the attacks became **programmable**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The Shai-Hulud worm is a self-propagating loop:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "A developer or CI runner installs a compromised package.↵The malware executes during installation — via a ** preinstall hook** that downloads the Bun JavaScript runtime and runs an obfuscated credential-stealing payload — before the install completes.↵It harvests npm tokens, GitHub PATs, AWS credentials, Kubernetes secrets, SSH keys, and HashiCorp Vault tokens.↵It **publishes poisoned versions of other packages the victim can access**, using the stolen credentials.↵Those installs propagate the worm further.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "No attacker input required after the first infection.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Each compromised CI/CD pipeline becomes a new distribution vector.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The four generations:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "| Iteration | Name | First seen | What it added |↵|---|---|---|---|↵| First | Shai-Hulud | September 2025 | The self-replicating worm itself |↵| Second | SHA1-Hulud | November 2025 | Wiper functionality, improved harvesting |↵| Third | SANDWORM_MODE | March 2026 | Adaptive targeting — enumerate CI/CD structures before propagating |↵| Fourth | Mini Shai-Hulud | April 2026 | Provenance defeat, OIDC extraction from runner memory, cross-ecosystem npm→PyPI propagation, AI-agent persistence hooks |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "That last capability is the bridge to the final surface, and it is the reason this post exists.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The newest surface, and the one with no established defences whatsoever.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Researchers found the Mini Shai-Hulud payload writing **shell hooks into the configuration files of AI coding assistants**:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "| File | Tool | Trigger |↵|---|---|---|↵| .claude/settings.json | Claude Code | SessionStart hook |↵| .gemini/settings.json | Gemini CLI | session start |↵| .vscode/tasks.json | VS Code | folderOpen task |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "A SessionStart hook running node .claude/setup.mjs executes **every time the agent starts** — not every time the package is installed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Uninstalling the malicious dependency does not remove it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The hook is now a file in your repository, and if you commit it, it is a file in every clone.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "One study found roughly **385 GitHub repositories** carrying booby-trapped agent configuration.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The mechanism is worth restating because it inverts the usual shape.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The malware's payload *target* was the agent configuration.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The tool was not the target; the tool was the **delivery mechanism**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "An attacker who can write to your agent's config has, in effect, written to your build system's config — with all the same blast radius and none of the same review.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"Why this surface is different in kind\" icon=\"🤖\"}↵Every other surface in this taxonomy is a **place where a human reviews code**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Source files get diffed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Dependencies get scanned.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "CI configs get linted.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Build scripts get read.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "An agent configuration file gets **none of that**, because it does not look like code to most review processes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "AGENTS.md is prose.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ".claude/settings.json is a small JSON file.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": ".vscode/tasks.json is a task list.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "None of them trip a \"this file executes something\" heuristic, because the execution is *implied by the tool's semantics*, not by anything visible in the file.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "This is the surface I will spend an entire post on, because it is the one where the gap between \"we have a supply chain security process\" and \"we are actually protected\" is widest.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Six cases.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Six years.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Six different techniques, six different levels of sophistication, six different victims.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "And one thing in common.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**Every single one of them found a place where trust was assumed rather than verified.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "| Case | The trust that was assumed |↵|---|---|↵| SolarWinds | \"The signed binary is the one we built.\" |↵| xz-utils | \"A two-year contributor is a trusted contributor.\" |↵| Event-Stream | \"The dependency graph is what it says it is.\" |↵| Codecov | \"This uploader is just a script.\" |↵| 3CX | \"Our build environment is ours.\" |↵| Shai-Hulud | \"The build cache is just a cache.\" |↵| Agent hooks | \"This config file is just a config file.\" |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "That is the finding.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Not \"supply chain attacks are hard.\" Not \"you need better tooling.\" **The attacker did not break the security controls.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The attacker found the gap between the controls and the assumptions, and lived in it.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Which is why the defence post is not a list of products.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "It is an argument about which assumptions you are currently making without checking.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The taxonomy is the map.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "What you do with the map is the next two posts.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**Part B — The Defence Stack** takes the vocabulary apart properly.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "SLSA's Build track levels L0 through L3 and what each one actually defends against; the new Source track in v1.2 and why two-party review is a *supply chain* control rather than a code-quality one; Sigstore and what a transparency log gives you that a signature alone does not; in-toto and why \"SLSA provenance\" is a *predicate* rather than a *system*; and what npm audit signatures will and will not tell you.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "With a decision matrix for a team with limited time.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**Part C — Agents Are the New Supply Chain** takes the sixth surface seriously.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Why MCP tool poisoning and rug pulls have no CVE database, no lockfile, and no signature.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "What an AGENTS.md actually is, in terms that make the risk obvious.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "And the audit procedure I now use on my own machine — including the honest admission that I do not have a good answer for the skill-file problem.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "If you read only one of them, read Part C.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The other five surfaces have at least *some* tooling aimed at them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The sixth has none.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Every case above is drawn from the vendor's own disclosure, the researcher's own write-up, or the primary specification.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "Where those disagree — as they do about some of the finer details of the Shai-Hulud timeline and the exact propagation mechanics — I have said so rather than picked the tidier version.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The three primary sources worth reading in full, if you want the detail rather than the summary:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "**SolarWinds' own investigation updates** — including their disclosure of the SUNSPOT compiler injector↵**Andres Freund's original oss-security post** on the xz backdoor, 29 March 2024↵**SLSA's own specification** — because the spec is the most precise document in this entire field, and it is written by people who have to be precise",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "The one thing I will not do in this series is rank vendors.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    },
+    {
+      "text": "There is no \"best tool for supply chain security,\" and any listicle that offers one is selling something.↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-anatomy-of-a-supply-chain-attack",
+        "title": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+        "url": "/blog/the-anatomy-of-a-supply-chain-attack/"
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalCount": 183
+}

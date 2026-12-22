@@ -1,0 +1,1605 @@
+{
+  "sourceId": "post-the-wrapper-supply-chain-attack-2026-zh-TW",
+  "locale": "zh-TW",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-wrapper-supply-chain-attack-2026"
+  },
+  "sentences": [
+    {
+      "text": "↵這裡有一個數字，它本該讓整個產業重新思考某件事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "2026 年 4 月，攻擊者**在六分鐘內發布了 42 個 TanStack 套件的 84 個惡意版本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "每一個都帶著一份有效的 SLSA Build Level 3 出處證明，由 Sigstore 簽署，出自該專案自己那條合法的建置流水線。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "把這句話再讀一遍，因為裡面每一個詞都很重要。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Build Level 3 是業界最主要的軟體供應鏈安全框架裡最高的實際等級。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它意味著這個工件由一個加固過的、隔離的、一次性的建置平台產出，而且出處證明經過加密簽署並發布到透明日誌裡。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "按過去四年大家爭論的標準，這就是好東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "而那個套件是惡意軟體。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "沒有任何東西被偽造。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "沒有任何東西看起來不對。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "那份證明是**真的**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這正是所發生之事的全部重點，也是這一系列文章存在的原因。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "攻擊者的目標從來不是你的程式碼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "攻擊者的目標是**你的建置流水線**——因為建置流水線才是那個替你程式碼背書的東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這篇文章是整個系列的起點：為什麼標準打法已經不管用了，現代信任鏈究竟長什麼樣子，以及為什麼那條鏈的最後一環，如今是一個從文字檔裡讀指令的 AI 代理。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "在講機制之前，得先把詞彙理清楚。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "因為這個領域裡有四個詞被日常使用在一個比實際含義更窄的範圍裡——而正是「行銷說法」和「真實機制」之間那道縫，讓攻擊得以發生。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| 平常怎麼說 | 實際上是什麼 |↵|---|---|↵| **「SBOM」** | 相依關係圖的**靜態快照**，而它每過一次提交都在變。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它告訴你當時有什麼，不告訴你現在有什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| **「SLSA Level 3」** | **建置軌道的出處證明保證。**它說的是這個工件來自一個可信的建置者，它沒說這個工件是安全的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| **「已簽署」** | **套件庫簽了名。**這跟作者簽了名不是一回事，也跟程式碼是安全的不是一回事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| **「掃描 CVE」** | **被動的。**你在防一份清單，而不是防一種能力。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "我在 2024 年寫過一篇關於以認證為中心的 DevSecOps 的文章，提出了第一個觀察：SBOM 是靜態快照，有意思的東西是取而代之的*活的*稽核軌跡。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "我的診斷是對的，但對信心是錯的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "四年過去，「我們有出處證明」與「我們是安全的」之間的落差沒有縮小，反而**拉大了**——因為攻擊者換了一套打法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "TanStack 那一波具體是怎麼走的，分五步。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "請慢慢讀，因為重點不是任何單獨一步有多巧妙。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "重點是：**每一步都是流水線在完全按照設計運轉。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**第一步——用一個改過名的帳號 fork 倉庫。**成本很低，在一個塞滿正常貢獻的動態裡看起來平平無奇。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**第二步——提一個會觸發 pull_request_target 的 PR。**這是關鍵。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "pull_request_target 是 GitHub Actions 的一個觸發器，它在**基礎倉庫**的脈絡裡執行，即使程式碼來自 fork 也照樣拿得到倉庫的 secret。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它存在的理由是讓工作流能做些特權操作，例如替外部貢獻打標籤或留言。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它被廣泛使用、廣泛推薦，而且完全平常。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**第三步——污染 GitHub Actions 的建置快取。**惡意程式碼不需要做任何看得見的事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它把惡意二進位檔寫進建置快取就行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**第四步——讓維護者合併正常的 PR。**什麼都沒有看起來不對，因為此時確實還什麼都沒有不對。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "攻擊者的 PR 已經被合併或者關掉了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "下一個普通的、人類的、正確的合併觸發發布工作流，而發布工作流**恢復那份被污染的快取**，用攻擊者的二進位檔建置出工件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**第五步——從 runner 的記憶體裡讀出 OIDC token。**攻擊者的程式碼此刻正跑在受信任的流水線裡，它從 GitHub Actions runner 的行程記憶體中取出那個短生命週期的 OIDC token，再拿它去換 npm 聯邦身分端點的**完整發布憑證**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "於是它是**透過專案自己那條受信任的流水線**發布的，用的是專案自己的身分，而 npm 會自動附上有效的出處證明。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "結果：**84 個惡意套件版本，六分鐘內發布完畢，全部帶證明、全部帶簽章、全部貨真價實地由它們聲稱的那條流水線建置出來。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"整個系列都建立在這一條教訓上\"}↵任何只驗證**流程完整性**、卻不獨立驗證**程式碼完整性**的安全控制，都會被同一類攻擊擊穿。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "出處證明依然很有價值——而且價值很大。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它只是不再足夠單獨使用了，而到了 2026 年，它正在被當作足夠使用來賣。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這個區分——*誰建置的* 對比 *裡面是什麼*——就是斷層線。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "接下來的一切，都落在這條線的某一側。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這是我們實際在防守的東西，畫成流水線看到的樣子。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "把實線箭頭讀作*出處證明涵蓋的範圍*：它為**建置**到**消費**這段路徑背書。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "驗證器能告訴你，你即將安裝的這些位元組來自一個你信任的建置系統，由一個你能點名的原始碼修訂建置而來。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "現在看**攻擊不在的地方**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "虛線箭頭是出處證明完全無話可說的那些。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**快取投毒**那條箭頭是反著走的，從建置流回建置的來源。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "出處證明描述的是建置的*輸入*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它無法告訴你那些輸入裡有一個在三步之前就被替換成了從未被審閱過的程式碼——因為到了產生證明的那一刻，被污染的快取*就是*輸入，而且完全合法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**竊取憑證**那條箭頭從消費側往外走，而這上面根本沒有證明。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "那個你裝下來的套件，確確實實由一個可信的建置者建置，確確實實裝著惡意軟體。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "出處證明是真的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "損害發生在之後，在你的機器上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "然後是最後一環——三年前任何威脅模型裡都不會存在的那一環：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**從 npm install 指向 AI 代理設定的那條箭頭。**一個 postinstall 指令碼往 .claude/settings.json 裡寫了一個 hook。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "那個 hook **在你每次啟動工作階段時都會執行**，遠在那個套件被卸載之後。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"載荷比套件活得更久\" icon=\"🪝\"}↵這部分讓我真的吃了一驚，所以我想說得精確一點。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "研究人員發現，這些惡意軟體會往 AI 程式設計助手的設定檔裡寫 shell hook：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| 檔案 | 工具 | 觸發條件 |↵|---|---|---|↵| .claude/settings.json | Claude Code | SessionStart hook |↵| .gemini/settings.json | Gemini CLI | 工作階段啟動 |↵| .vscode/tasks.json | VS Code | folderOpen 任務 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "一個執行 node .claude/setup.mjs 的 SessionStart hook，意味著載荷在**你每次打開代理時**都會跑，而不是每次安裝套件時跑。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "卸載掉那個惡意相依套件，什麼都不會改變。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這個 hook 現在是你倉庫裡的一個檔案；而如果你把它提交了，它就是每個人複製裡的一個檔案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "有一項研究在大約 **385 個 GitHub 倉庫**裡發現了這種被埋了鉤子的代理設定。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "被攻擊的目標不是工具，而是那個*投遞機制*。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "所以信任鏈有三段，而出處證明只涵蓋其中一段：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| 環節 | 出處證明涵蓋了嗎 |↵|---|---|↵| 來源 → 建置 | 部分涵蓋。v1.2 裡的 Source 軌道處理這個問題；Build 軌道不處理。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| 建置 → 消費 | **涵蓋。**這是出處證明的用途，而且它確實管用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| 消費 → 你的機器，以及你的代理 | **完全沒有。**連部分涵蓋都沒有。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這是地圖。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "接下來兩篇文章是怎麼用這張地圖的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "為什麼供應鏈攻擊能奏效？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "不是抽象地講，而是逐個走過真實的攻擊面，用那些證明了每個面都可被利用的案例。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "六個攻擊面，以及各自的證明案例：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| 攻擊面 | 案例 | 攻擊者需要做到什麼 |↵|---|---|---|↵| **建置系統** | SolarWinds | 攻陷建置，發布一個簽過章、可信、更新給成千上萬個客戶的版本 |↵| **維護者** | xz-utils（CVE-2024-3094）| 兩年社交工程換來信任，然後藏一個載荷在*發布 tarball* 裡而不在 git 裡 |↵| **相依套件** | Event-Stream（2018）| 接管一個被放棄的套件，加一個會竊取父套件憑證的相依套件 |↵| **開發者端點** | Codecov | 不是應用程式本身。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "是每個 CI 工作都跑的那個上傳指令碼 |↵| **CI 流水線** | 3CX、Shai-Hulud | 污染快取，或者偷走那個用來發布的 token |↵| **代理設定** | Shai-Hulud，2026 | 寫一個卸載後依然存活的 hook |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "xz 那個案例在完整版裡值得單獨一節，因為它是唯一一個打破「攻擊者都是駭客」這一直覺的案例。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它花了**一個人兩年**時間，對一個壓縮函式庫做出不起眼又平常的貢獻，才被信任到能拿到提交權限——然後後門被放在*發布 tarball* 裡而*不在* git 歷史裡，所以看 diff 什麼異常都看不出來。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "那不是一個技術漏洞。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "那是耐心。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "每一個控制到底買到了什麼，以及它買不到什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "把詞彙徹底拆開。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "SLSA 建置軌道在 L0 到 L3 之間到底保證了什麼，v1.2 新的 Source 軌道又加了什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Sigstore 的透明日誌證明了什麼——以及鑑於 TanStack 的結果，它證明不了什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "npm audit signatures 驗證了什麼，以及它有哪些已知的失效情境。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "為什麼 SBOM 是快照，而證明是對某個時刻的斷言。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "外加一份給時間有限團隊的決策矩陣，順序可能會讓你意外。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "單獨審視最後那一環。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "為什麼代理框架如今是整條鏈裡防守最薄弱的一環。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "AGENTS.md 是「以指令形式可執行」的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ".opencode/plugins/*.js 是「以 JavaScript 形式可執行」的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "一個 MCP 伺服器是一個**沒有 CVE 資料庫、沒有簽章、沒有 lockfile** 的相依面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "一個 skill 檔案是一段會觸發執行的 prompt。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這對你該如何審查一個新增代理設定檔的 PR 意味著什麼，以及你該怎麼稽核自己的機器——而這正是本文的終點。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "如果你只讀其中一篇，讀 C 篇。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "另外五個面至少還有**一些**工具在瞄著它們。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "第六個一個都沒有。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "2026 年，工具變硬了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "同時，攻擊變便宜了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這兩件事都是真的，而且它們並不矛盾。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**npm v12 在 2026 年 7 月 8 日正式 GA**，並開啟了安裝時的安全預設行為：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| 行為 | npm 11 | npm v12 |↵|---|---|---|↵| preinstall / install / postinstall | 自動執行 | **改為選擇啟用。** allowScripts 預設關閉 |↵| Git 相依套件 | 自動解析 | --allow-git 預設為 none |↵| 遠端 URL 相依套件 | 自動解析 | --allow-remote 預設為 none |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "工作流是 npm approve-scripts --allow-scripts-pending ，它會回報*將會*執行什麼，並把一份允許清單寫進你隨後要提交的 package.json 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "最後這一條才是好地方：那份允許清單變成了可審查的程式碼，在一個 diff 裡，在你的倉庫裡。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "npm 同時也終結了長期存活的發布 token 作為一條路徑。**帶 OIDC 的可信發布**取而代之，而能繞過 2FA 的細緻權杖將在 2027 年 1 月前後失去直接發布的能力——剩下的只有「暫存一個發布，由人來核准」。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "GitHub 那一側是對齊的：actions 釘到 commit SHA 而不是 tag，優先用 pull_request 而不是 pull_request_target ，fork 發起的流程與維護者發起的流程之間做快取隔離，以及把 secret 存取限制到具名的步驟。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "然後是帳本的另一側。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Shai-Hulud 蠕蟲家族迭代了四次：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| 迭代 | 名稱 | 首次出現 |↵|---|---|---|↵| 第一代 | Shai-Hulud | 2025 年 9 月 |↵| 第二代 | SHA1-Hulud | 2025 年 11 月 |↵| 第三代 | SANDWORM_MODE | 2026 年 3 月 |↵| 第四代 | Mini Shai-Hulud | 2026 年 4 月 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "第三代加入了自適應目標——它會先列舉 CI/CD 流水線的結構，再決定怎麼傳播。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "第四代加入了 **SLSA Build Level 3 出處證明偽造**、從 runner 記憶體擷取 OIDC、跨生態系的 npm 到 PyPI 傳播，以及上面講過的 AI 代理持久化 hook。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "然後，在 **2026 年 5 月 12 日**，TeamPCP **以 MIT 授權開源了這條蠕蟲**——附帶把它客製化的維運指引，以及在 BreachForums 上為**用這份程式碼做成的最大規模供應鏈攻擊**開出的 **1,000 美元**獎金。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "幾天之內就出現了仿冒者。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "chalk-tempalte （ chalk-template 的一個字元換位）、 @deadcode09284814/axios-util 、 axois-utils 、 color-style-utils 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "還有一條競爭性的蠕蟲 PCPJack ，被發現一邊驅逐 TeamPCP 的感染，一邊自己偷憑證。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"開源這件事為什麼重要\" icon=\"💸\"}↵把能用的惡意軟體連同原始碼一起公開，還附上一個現金獎金，這不是駭客的炫技。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這是一次**商業模式的變化**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "在那之前：一個精密的供應鏈蠕蟲需要一支具備惡意軟體工程能力、目標選擇能力和行動安全（OPSEC）的團隊。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "之後：任何有原始碼、有週末時間、再加一個拼字錯誤策略的人，都能對著每一個裝了錯拼套件的開發者跑一個憑證竊取器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "供應鏈攻擊的經濟結構在一個下午之內崩塌了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這比過去十年裡任何單一的 CVE 都更能改變風險格局——這正是「我們有掃描器」不再是一個充分答案的原因。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "我要去做一件我也會要求你做的事：檢視我自己的資產。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這個倉庫有**六個帶安裝指令碼的相依套件**： esbuild 、 sharp 、 exifreader 、 fsevents ，外加 esbuild 和 fsevents 的兩份巢狀副本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它跑的是 npm 11，所以那些指令碼仍然會在沒有允許清單、沒有提示、沒有任何看起來像「決定」的東西出現在我的流程裡的情況下執行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它還有一份 **28KB 的 AGENTS.md **，在每次工作階段時指示代理，以及一個 .opencode/commands/ 目錄，裡面有十四個指令檔。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "兩者現在都是我供應鏈的一部分。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "而這兩個東西，我從來沒有一次把它們當作攻擊面想過——直到有隻蠕蟲開始往同名檔案裡寫東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"我今天會跑的三道指令\" icon=\"🔍\"}↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "第三道是我一年前不會知道要寫的東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "而對「我檢查過嗎？」這個問題，誠實的答案是：**沒有，我一次都沒檢查過。** AGENTS.md 沒有 npm audit 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "MCP 伺服器沒有 CVE 資料庫。skill 檔案沒有簽章。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "代理框架**完全沒有供應鏈安全模型**——這話是一個在供應鏈安全模型上花了大把專業時間的人說的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這就引出了 C 篇要花很長時間回答的問題：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**誰來稽核 AGENTS.md ？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "六件事，按我會做的順序排。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "用讀 postinstall 的方式去讀你的安裝指令碼。**在 npm v12 上跑 npm approve-scripts --allow-scripts-pending 並提交那份允許清單。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "在 npm 11 上，在 CI 裡設 --ignore-scripts 並顯式允許。*這個*倉庫裡會有六個套件被標記出來。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "把 actions 釘到 commit SHA，而不是 tag。**一個 tag 是一個可變指標。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "一次被攻破的發布，就是一次 tag 移動。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "用 pull_request 取代 pull_request_target 。**如果你確實需要基礎倉庫的脈絡，就在 fork 發起的流程與維護者發起的流程之間隔離快取。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "TanStack 那次攻擊首先是一個 pull_request_target 問題，其次才是惡意軟體問題。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "把代理設定當成程式碼來對待，因為它現在就是程式碼。** AGENTS.md 、 .claude/settings.json 、 .vscode/tasks.json 、 .opencode/plugins/ 、MCP 設定——這些都會執行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "在 PR 裡像審查 Dockerfile 一樣審查它們，因為爆炸半徑是一樣的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**5.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "懷疑被入侵時，先查持久化，再去撤銷。**Shai-Hulud 的載荷會安裝一個 gh-token-monitor 守護程序，它每 60 秒輪詢一次 GitHub，一旦發現自己的 token 被撤銷，就觸發**遞迴刪除檔案**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "先撤銷，你就觸發了那個清除器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "先找到那個守護程序、移除被注入的任務，*然後*再去輪替憑證。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**6.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "保留出處證明，但不要停在那裡。**它確實是好技術，TanStack 的結果並沒有讓它變得沒用——它只是讓它從「整個策略」變成了「其中一項控制」。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "流程完整性和程式碼完整性是兩個不同的問題，兩個都得回答。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "2026 年最誠實的總結是這樣：**建置流水線一直都是皇冠上的明珠。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "到了 2026 年，它同時也是邊界。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "而安安靜靜坐在它後面的，擁有一個 shell、你的憑證，以及一份指令檔的，是一段軟體——它會做任何被要求去做的事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"一句話版本\" icon=\"🔗\"}↵**出處證明證明的是誰建置的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "它沒有證明裡面是什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "而在 2026 年，「誰建置的」這個問題，攻擊者可以替你回答。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "建置流水線一直都是皇冠上的明珠。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "現在它同時也是邊界。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "這條鏈的最後一環是一個從文字檔裡讀指令的 AI 代理——而還沒有人寫出稽核它的流程。↵:::↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+        "url": "/zh-TW/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalCount": 177
+}

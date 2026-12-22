@@ -1,0 +1,1551 @@
+{
+  "sourceId": "post-unit-vs-integration-tests-zh-TW",
+  "locale": "zh-TW",
+  "source": {
+    "kind": "single-post",
+    "postId": "unit-vs-integration-tests"
+  },
+  "sentences": [
+    {
+      "text": "↵請五位工程師定義單元測試，你會得到五個定義，其中三個互相矛盾。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "一位說單元測試測的是一個 class。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "另一位說測的是一個行為，不管牽涉多少個 class。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "第三位說關鍵特徵是速度——如果它以毫秒計執行、不碰網路，它就是單元測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "第四位，通常是那個凌晨三點被 pager 叫醒過的人，說定義不重要，重要的是測試套件能不能在客戶發現之前先抓到 bug。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "現在去問一位測試人員。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "她不寫單元測試，也看不到單元測試——程式碼對她是黑箱，而且本該如此。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "當她說「整合測試」，她指的完全是另一回事：系統整合測試（SIT），在共享環境裡、上線前幾週，走一條業務流程，從 UI 穿過三個系統、從另一端出來。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "同樣的詞，不同的工作，不同的大樓。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "關於測試策略的爭論有一半，是兩個職業用一套詞彙談兩種活動，還各自以為對方在裝糊塗。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Martin Fowler 幾十年來一直在為這場爭論當裁判，他承認術語本身就是問題的一部分：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "「『單元測試』與『整合測試』這兩個詞一直都相當含糊，即使以軟體術語一貫滑溜的標準來看也是如此。」↵— Martin Fowler，《On the Diverse And Fantastical Shapes of Testing》（2021）",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "第四位工程師最接近正確，但也只是最接近。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "定義之所以重要，是因為它決定你星期一早上寫什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "無法就「單元到哪裡為止」達成共識的團隊，最後會得到一套同時太慢跑不動、又太淺不可信的測試：成千上萬個 mock 塞滿、什麼真東西都沒驗證的測試，外加少數幾個範圍大到一旦失敗、沒人分得清四十個牽涉元件裡到底哪個壞了的整合測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "本文就是這場爭論，能定案的部分一次定案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "它從工程師的椅子與測試人員的椅子上定義這兩個名詞，給出應該主導選擇的比較表，走過三種著名形狀——金字塔、獎盃、蜂巢——點名兩邊的失敗模式，最後以決策規則作結。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "它與本站兩篇舊文互補：Ugly Unit Tests 盤點了單元測試如何出錯，Test Doubles 談了 mock、stub、fake 與 spy。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "這一篇談的是邊界本身。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"一句話版本\"}↵**單元測試**在隔離狀態下驗證一小塊邏輯，協作者被替換或不存在。**整合測試**驗證真實的元件跨越真實的邊界一起工作——資料庫、佇列、HTTP 呼叫、檔案系統。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "其餘一切，都是關於你把線畫在哪裡的註解。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Martin Fowler 的定義仍然最乾淨：單元測試是程式設計師寫的、針對一小塊程式碼、執行快速的測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "那句話裡有三個性質在起作用。*小*——範圍窄到失敗能指向一個地方。*程式設計師寫的*——它住在程式碼旁邊，在同一個迴圈裡執行，是寫程式的一部分，而不是事後審計。*快*——毫秒級，所以整套測試在每次存檔時都跑，而不是排程跑。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "爭論在「小」字上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "有兩個學派，Fowler 多年前就給它們取了名字：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**Solitary（孤立型）單元測試**把單元完全隔離。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "每個協作者都被 test double 替換。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "如果受測 class 會跟 repository、clock 和 pricing engine 講話，三個全部 mock 掉。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "測試只驗證該單元的邏輯，其他什麼都不驗——這正是它的強項，也正是它的盲點。↵**Sociable（社交型）單元測試**讓單元帶著真實的協作者一起來，只要它們快且在同一個 process 內。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Service 呼叫真的 pricing engine，pricing engine 呼叫真的 discount rules。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "只有慢的或外部的東西——資料庫、網路、檔案系統——才被替換。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "測試驗證的是一個行為，不是一個 class。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "兩個學派都沒有錯；它們最佳化的是不同的東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Solitary 測試定位失敗完美無瑕，但你每次重構內部接縫它就碎一次。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Sociable 測試熬得過重構，偶爾會因為離你視線兩層 class 遠的原因失敗。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "大多數有經驗的團隊最後收斂到的實用規則是：**預設 sociable，只在真正的邊界上才 solitary**——協作者慢、不確定、或屬於別人的那些地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "單元不是 class。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "單元是值得被單獨規格化的最小行為。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "無論哪個學派，單元測試絕不能碰真實的外部世界。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "不要資料庫、不要 HTTP、不要檔案系統、不要 sleep、不要在未注入的情況下讀牆上時鐘。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "它一旦碰了，就不再快、不再確定，也就不再是單元測試，不管檔案叫什麼名字。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "這不是咬文嚼字；這個類別的全部價值，就在於一萬個這樣的測試能在幾秒內跑完，而且每次給出同樣的答案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "整合測試驗證元件跨越真實邊界一起工作，而且邊界至少有一側是真東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "典型案例：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "程式碼對**真實資料庫**——真實的 schema、真實的 SQL、真實的 constraint，通常跑在為測試啟動的 container 裡。↵程式碼對**真實的 message queue 或 event bus**，驗證序列化、順序與 acknowledgement 行為。↵一個 service 呼叫**另一個 service 的真實 API**，或以 contract test 驗證雙方同意的形狀。↵一個完整 request 穿過**真實的 HTTP stack**——routing、middleware、auth、序列化——只停在最外層邊緣。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "決定性的性質不是大小，而是*接縫處的真實性*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "整合測試之所以存在，是因為 production 裡最貴的 bug 很少是函式內部的邏輯錯誤；它們是接縫錯誤——每個函式都通過了自己的測試，合起來卻壞了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "那個對 mock repository 沒問題、對真實 schema 卻因欄位型別失敗的 query。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "那個在 producer 測試裡序列化正常、在 consumer 那邊反序列化成一堆 null 的 event，因為有人改了欄位名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "那個只在真實 isolation level 下才 deadlock 的 transaction。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "再多 solitary 單元測試也抓不到這些，因為 mock 是你對另一側行為的*信念*陳述，而 bug 正是你的信念錯了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "這是兩種測試之間深層的不對稱，值得直說：**單元測試用你的假設驗證你的邏輯；整合測試用現實驗證你的假設。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Ham Vocke 在 Fowler 網站上的《The Practical Test Pyramid》裡警告，連這點共識都很脆弱：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "「我談單元測試時的意思，可能和你的理解略有不同。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "整合測試就更糟了。」↵— Ham Vocke，《The Practical Test Pyramid》（2018）",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "他說得對，而且最大的鴻溝不在兩位工程師之間，而在工程師與測試人員之間——下面有專門的一節談這件事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "| 面向 | 單元測試 | 整合測試 |↵|---|---|---|↵| 範圍 | 一個行為，同 process 內 | 跨越真實邊界 |↵| 速度 | 毫秒級；每秒數千個 | 數十到數百毫秒，有時數秒 |↵| 確定性 | 完全——每次結果相同 | 大致；真實基礎設施帶來時序與狀態 |↵| 不穩定性（flakiness） | 寫得對就接近零 | flaky 套件的主要來源 |↵| 失敗定位 | 精確——失敗的測試指出壞掉的邏輯 | 模糊——失敗指出一個接縫，不是元兇 |↵| 每個測試的信心 | 低——證明邏輯，不證明接線 | 高——證明元件真的接得起來 |↵| 撰寫成本 | 便宜，純邏輯尤其如此 | 貴——fixture、container、seed data |↵| 維護成本 | solitary 時在內部重構時碎裂 | 在 schema/contract 變更時碎裂，而那正是它的目的 |↵| 看不見的東西 | 對協作者的錯誤假設 | 細粒度邏輯分支（慢到無法枚舉） |",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "把這張表讀成一場交易，而不是排名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "單元測試買的是*定位與速度*；整合測試買的是*信心*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "只有單元測試的套件快而精確，卻可以在系統壞掉時依然全綠。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "只有整合測試的套件可信而緩慢，而且一失敗就讓你到處找。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "兩種貨幣你都需要，有趣的問題永遠只是匯率。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "三種形狀主導了這場討論，而它們的分歧比各自的擁護者暗示的要小。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**測試金字塔**（Mike Cohn，由 Fowler 推廣）說：底層大量單元測試，中層較少整合測試，頂層極少 end-to-end 測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "邏輯是經濟學——越往上成本與不穩定性越高，所以把每個測試盡量往下推。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "金字塔的弱點是它數的是測試數量而不是價值；一個團隊可以用一萬個把所有有趣東西都 mock 掉的 solitary 測試滿足這個形狀。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**測試獎盃**（Kent C.",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Dodds）翻轉了重點：底層靜態分析，然後是*龐大*的整合層，較少單元測試，少量 end-to-end。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Dodds 的論點是整合測試最像軟體實際被使用的方式，所以每個測試給的信心最高——「你的測試越像軟體被使用的方式，它們能給你的信心就越多。」獎盃在邏輯薄、接線即產品的地方最合理，而那描述了大量 frontend 與 CRUD 工作。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Guillermo Rauch 把整個立場壓縮成一句話，至今仍被反覆引用：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "「寫測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "不要太多。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "以整合為主。」↵— Guillermo Rauch",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**蜂巢**（Spotify）為 microservices 走得更遠：肥大的整合測試中層，單薄的單元與 end-to-end 層。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "當一個 service 大多是資料庫、佇列與另外三個 service 之間的膠水時，幾乎沒有純邏輯可供單元測試；行為*就是*整合本身。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "注意三者同意的部分：end-to-end 測試保持少量，爭論只在底下兩層的比例。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "正確比例取決於你的複雜度住在哪裡。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "演算法密集、領域豐富的程式碼——pricing engine、parser、排程邏輯——值得一座金字塔。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "膠水密集的 service 值得一個蜂巢。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "失敗不在於選錯形狀，而在於按時尚選形狀，而不是按你的 bug 實際從哪裡來選。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "看你最近二十次 production incident。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "如果大多是邏輯錯誤，你的單元測試不足。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "如果大多是接縫錯誤，你的整合測試不足。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "你的 incident 歷史是這裡唯一誠實的顧問。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**什麼都沒測到的 mock 塞滿型單元測試。**經典款：一個 service 測試，每個協作者都是 mock，assertion 驗證 mock 被以預期參數呼叫，即使真實協作者會爆炸，測試依然通過。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "你測的是你的程式碼做了你的程式碼做的事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Ugly Unit Tests 把這叫做「Mock Everything Simulator」，它至今仍是單元測試套件變成昂貴裝飾品的最常見方式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "徵兆：測試在每次重構時碎裂，而且從未抓到過真正的 bug。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**測實作而非行為。**對 private state、呼叫順序或內部資料結構下 assertion。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "這類測試不規格化程式碼應該做什麼；它們拍下它目前怎麼做，然後懲罰你改變這張照片。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "好的測試在行為壞掉時失敗、只改實作時通過。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "如果你的測試相反，它就是一個帶著綠勾的負債。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**其實是慢速單元測試的整合測試。**鏡像的失敗：一個啟動整個應用、seed 資料庫，然後驗證一個本可以是單元測試的純計算的測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "你付了整合的價格——秒數、不穩定性、fixture 維護——買到單元級的信心。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "徵兆：把資料庫換成 stub 測試照樣通過，因為邊界根本沒有被驗證到任何東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**不穩定的中層。**共享狀態、依賴執行順序、用 sleep 而不是 polling、或打共享 staging 環境的整合測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Flaky 測試比沒有測試更糟，因為它訓練團隊無視紅燈 build——而無視紅燈 build 的團隊根本沒有測試套件，不管 coverage 報告怎麼說。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Google 的測試指導對此毫不含糊：flaky 測試要嘛修好要嘛刪除，絕不容忍。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Quarantine 是有期限的候診室，不是養老院。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**把 coverage 當目標。**兩層都可以靠追逐百分比來作弊。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Coverage 告訴你測試期間跑了哪些程式碼，不是驗證了什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "一套測試可以執行每一行而什麼都不 assert。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "用 coverage 找未測區域；永遠不要獎勵數字本身。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "當你坐下來要為一塊工作寫測試時，依序跑這些問題。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "先看決策樹：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "同樣的規則，用文字說：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**它是純邏輯嗎？**計算、轉換、驗證規則、狀態機、parsing。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "寫單元測試，sociable 風格，枚舉邊界情況——這是單元測試無可匹敵的地方，因為你負擔得起五十個案例。↵**它跨越你不控制的邊界嗎？**資料庫 schema、佇列格式、第三方 API、檔案格式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "對真東西寫整合測試；如果真東西是別人的 service，就寫 contract test。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "一兩個案例：happy path，加上那個會讓你被 pager 叫醒的失敗。↵**風險在接線嗎？**設定、dependency injection、routing、序列化、auth middleware。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "穿過真實 stack 的整合測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "單元測試完全看不見接線——mock 替換掉的正是會壞的那個東西。↵**Mock 會掩蓋你害怕的那個 bug 嗎？**會的話，它就是整合測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "光這個問題就能解決大多數爭論。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "說出你害怕的失敗；如果 mock 把它假設掉了，這個測試就是演戲。↵**你負擔得起每次 commit 都跑它嗎？**如果套件要跑四十分鐘，人們就會停止跑它，然後它什麼都保護不了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "把測試往下推一層、平行化、或拆分快慢套件——但永遠不要接受一套沒人跑的套件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "還有一條關於刪除的規則，因為套件只會長大：**一個從未因真正的原因失敗過、卻在每次重構時碎裂的測試，應該被刪除。**測試是程式碼；它們有維護成本；不值得的那些不是安全，是阻力。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "以上全部是從工程師的椅子上寫的，而這正是這類文獻通常的寫法——所以測試人員讀了會覺得這場爭論與她無關。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "它應該有關。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "測試人員（QA、test analyst、quality engineer——職稱各異，椅子不變）天生是黑箱工作：依據需求、規格、API、畫面與資料。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "她不知道程式碼的單元，看不到單元測試，也不應該需要看。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "如果一條定價規則錯了，它在畫面上錯、在資料庫裡錯，不管 class diagram 怎麼說。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "黑箱／白箱的區分在這裡派上用場，因為它命名了*你被允許看見多少內部*——而兩張椅子正坐在它的兩端：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "| 方法 | 你能看見什麼 | 典型測試 | 誰的椅子 |↵|---|---|---|---|↵| **白箱** | 程式碼本身：分支、內部狀態、呼叫路徑 | 單元測試；以 coverage 引導的測試設計 | 工程師 |↵| **灰箱** | 介面，加上選定的內部：API 回應、log、資料庫列、佇列訊息 | API／介面測試；工程師整合測試；帶總帳或 log 檢查的 SIT | 兩者——這是兩張椅子相遇的地方 |↵| **黑箱** | 只有輸入與輸出；內部不透明 | SIT 業務流程、系統／E2E 測試、UAT、探索式測試 | 測試人員、業務使用者 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "單元測試天生是白箱：程式設計師寫了程式碼，從內部測它，能把測試瞄準某個特定分支。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "SIT 與 UAT 天生是黑箱：測試人員知道規格與業務結果，不知道實作——這是特性，因為黑箱測試不會不小心把實作的錯誤編碼成預期行為。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "灰箱是兩張椅子早已在用、只是沒命名的 productive 中間地帶：測試人員從 UI 送出一筆付款，再檢查總帳列與介面檔案，她做的是灰箱測試；工程師的整合測試在 request 之後 assert 資料庫狀態，也是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "命名它很重要，因為灰箱存取權——測試環境裡 log、資料表與佇列的讀取權——正是測試人員要求、而工程師常忘記給的可測試性。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "所以當測試人員說「整合測試」，她幾乎從不指上面說的 CI 裡的程式碼層級測試。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "她指的是**系統整合測試——SIT**：把建好的系統在共享環境裡接到它真實的鄰居上，端到端地操練。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "一筆付款指示在前台輸入、驗證、加工，經核心銀行系統結算，在總帳中對帳，再向下游報送——這段旅程跨越不同團隊擁有的系統，用真實的介面檔案、真實的訊息格式、以及與 production 相仿的資料。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "再加上對夥伴系統的介面與 API 測試、資料遷移與對帳檢查（筆數、控制總額、必須分毫不差的餘額）、依序執行的批次週期，以及支援 UAT——業務使用者在那裡確認系統做的正是他們真正要求的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "這些在單元測試裡面全都看不見，也沒有一樣與單元測試重複。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Kent Beck 幾十年前就看清了這兩張椅子：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "「程式設計師寫單元測試，讓他們對程式運作的信心成為程式本身的一部分。」↵— Kent Beck，《Extreme Programming Explained》（第一版），由 Martin Fowler 引用",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "程式設計師的信心成為程式的一部分。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "測試人員的信心是另一種物質：對*業務*能運作的信心——規則按規格、資料按遷移、系統按連接，產出組織向客戶承諾的結果。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Beck 那句話還有下半句，講客戶寫功能測試正是為了這個理由；在大多數企業裡，測試人員就是那句話裡客戶的代理人。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "| 層級 | 工程師的視角 | 測試人員的視角 |↵|---|---|---|↵| 單元 | 我的程式碼、我的測試、在 CI 裡、毫秒級；每一行我都看得見 | 看不見。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "我既不寫也不審這些；我只在缺陷洩漏時感受到它們的缺席 |↵| 整合 | CI 裡程式碼對真實 DB/佇列/API；及早抓接縫錯誤 | SIT：整個系統在測試環境裡連起來；業務流程、介面、批次、對帳 |↵| 系統 / E2E | 少數 smoke test；貴，保持數量低 | 我的主場：端到端情境、負向路徑、腳本之外的探索式測試 |↵| UAT | 別人的階段；我修送回來的東西 | 我準備資料與情境，支援業務使用者，並分診他們找到的問題 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "從這張表得出三個推論。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**測試人員的失敗不會定位，而那是資訊，不是無能。**當 SIT 發現一筆結算金額不對，缺陷可能在驗證、加工、某張參照資料表、某個介面對應，或昨晚載入餘額的那次遷移。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "工程師問「哪個單元壞了？」誠實的答案是「那是你的工作——我的工作是證明業務結果是錯的。」要求測試人員的缺陷送達時已定位好的團隊，是在要求測試人員用黑箱的存取權做白箱的工作。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "測試人員欠的是精確的重現：確切的資料、確切的步驟、預期與實際、環境、時間戳、correlation ID。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "工程師欠的回報是可觀測性——log、trace 與錯誤訊息，讓定位在幾分鐘內完成，而不是幾天。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**測試人員需要工程師給的，是可測試性，不是測試數量。**她能不經 UI 就測的穩定 API 與介面 contract。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "能按需建立、重置、老化的測試資料——一個 SIT 週期卡兩週等資料，是偽裝成測試階段的排程失敗。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "在重要面向上與 production 相仿的環境（資料量、參照資料、行為像真夥伴的下游 stub，包括它的失敗模式）。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Feature flag 與時鐘控制，讓月結能在 12 號就測。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "還有 shift-left 協作：測試人員在寫需求的房間裡，問「帳戶已結清、幣別不支援、檔案送了兩次，會怎樣？」——因為工作坊裡的一個問題值幾分鐘，同樣的發現到了 SIT 值一個週期。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Contract test 在這裡值得特別一提：它們是兩張椅子之間的共同語言，一份可執行的介面協議，工程師在 CI 裡跑它，測試人員可以把它當規格讀。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**沒有測試人員，工程師錯過的是業務的想像力。**工程師測他們建的路徑。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "測試人員測業務真正會走的路徑，包括醜陋的那些：負向路徑、來自真實資料形狀的邊界值（帶撇號的客戶名、小數位過多的金額、1987 年開立、帶著沒人記錄的 flag 的舊帳戶）、重複提交、流程中途的部分失敗，以及任何腳本都沒預料到的探索式測試——那個像困惑使用者或敵意稽核員一樣戳系統的測試人員。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "全綠的 CI 套件證明程式碼做了工程師打算做的事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "它對「那個打算是否完整」什麼都沒說。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "這些都不讓任何一層能替代另一層。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "CI 裡的工程師整合測試在幾分鐘內抓到接縫錯誤，那時修最便宜；SIT 抓業務流程、資料與跨系統錯誤，那些 CI 甚至無法表示，因為其他系統、遷移的資料與批次順序在那裡不存在。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "失敗模式是沒有互補的重複：測試人員在 SIT 重查 CI 已證明的東西，因為沒人給她看 CI 的證據；或工程師把 SIT 斥為「只是手動測試」，而他們的 mock 正悄悄彼此同意。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "解法是雙向可見——測試人員看得到自動化層覆蓋了什麼，工程師參加 SIT 缺陷分診、感受無法定位的失敗的成本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "每一層都應該能說出它刻意*不*查什麼，因為另一層擁有它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "Justin Searls（由 Fowler 引用）會叫兩張椅子都別再爭比例了：",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "「人們愛爭該寫百分之幾的哪種測試，但那是分心……專注於[表達清晰的測試，它們]跑得快又可靠，而且只因有用的理由失敗。」↵— Justin Searls，由 Martin Fowler 引用",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "**預設 sociable。**用真實的同 process 協作者單元測試行為；只 mock 慢的、外部的、或不確定的邊界。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "有意識地使用 test doubles，不要反射性地用。↵**每個接縫一個整合測試。**你的程式碼碰到的每個資料庫、佇列與外部 API，至少有一個對真東西的測試，在 CI 裡用 container 跑，不要打共享 staging。↵**讓快速套件保持快速。**單元套件在一分鐘以內，理想是十秒以內。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "如果它長超過那個，裡面有東西不是單元測試。↵**Flaky 測試在幾天內修好或刪除。**沒有例外，沒有無期限、無負責人的 quarantine。↵**讓 incident 決定比例。**每季檢視最近二十個 production bug；把投資移向本可以抓到它們的那一層。↵**刪除不值得的測試。**一套人們信任的小套件，勝過一套人們無視的大套件。↵**給測試人員可測試性，不是測試數量。**可重置的測試資料、穩定的 API、她讀得懂的 contract test、時鐘控制、帶 correlation ID 的 log——讓 SIT 失敗在幾分鐘內定位。↵**讓覆蓋在兩張椅子之間可見。**測試人員看得到 CI 已證明什麼，不再在 SIT 重查；工程師坐在 SIT 分診裡，擁有定位。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "每一層都聲明它刻意不查什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "單元與整合從來不是競賽；它是分工——層與層之間的分工，也是共享這套詞彙的工程師與測試人員之間的分工。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "單元測試告訴你*哪裡*壞了，立即而精確。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "工程師的整合測試告訴你*接縫是否牢靠*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "測試人員的 SIT 告訴你*業務是否能運作*，而那是客戶唯一問過的問題。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": "爭論該有哪一種的團隊問錯了問題——正確的問題是每一層是否在做只有它能做的工作，以及兩者的比例是否與你的 bug 實際居住的地方相符。",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"整場爭論一句話\"}↵Mock 你擁有假設的東西；對你不擁有的東西做整合。↵:::↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "unit-vs-integration-tests",
+        "title": "單元測試 vs 整合測試：邊界就是整場爭論",
+        "url": "/zh-TW/blog/unit-vs-integration-tests/"
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalCount": 171
+}

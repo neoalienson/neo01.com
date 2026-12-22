@@ -1,0 +1,1812 @@
+{
+  "sourceId": "post-the-free-computer-muse-and-the-agentic-vm-zh-CN",
+  "locale": "zh-CN",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-free-computer-muse-and-the-agentic-vm"
+  },
+  "sentences": [
+    {
+      "text": "↵2026 年 9 月 8 日，Meta 发布了 Muse：一个住在你手机里的个人 AI 代理，关掉应用后它还在继续干活，而且——这一点被一周的发布报道埋掉了——**给每个用户配了一台云端的专用电脑。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "我看着那些讨论帖一条条滚过去，大概是这样的：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "*\"我可以用它搭个投资组合。\"*↵*\"我可以用它跑个交易机器人。\"*↵*\"它能跑我的推理服务器吗？\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "然后，那些真的把发布文读完的人说出了一句更安静、也更重要的话：*\"等等，这是一台真正的电脑，对吧？\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "我追的就是这条线。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "因为如果它真的是一台电脑——有文件系统、有 shell、有 cron 守护进程，还有一百 GB 持久磁盘——那么有意思的问题就不是*我能让它做什么*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有意思的问题是：**这台机器是什么，我该在它上面造什么？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "投资组合那些回答，是把正确的直觉对准了错误的对象。\"我的资本该放在哪里\"确实是个好问题。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "只不过在 2026 年，对很多人来说，答案是一台 Meta 掏钱的免费 Ubuntu 机器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这篇文章写我摸到了什么、在上面造了什么，以及我会怎么跟别人说。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Muse 是 Meta 的个人代理——模型家族叫 Muse Spark——可以在 iOS、Android、macOS、Windows、网页版 muse.ai 以及 WhatsApp 上使用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "它在 2026 年 9 月 8 日免费上线，大约三周内日活突破 50 万，到 10 月初下载量超过 500 万。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "它跟你对话、浏览网页、在你睡觉时按计划跑任务，还能派生子代理。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "但发布文里真正要紧的是这一句：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "*\"你和你的 Muse 共享着一台属于你自己的云端电脑。\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这不是比喻。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "那是一台 **Cloud Hypervisor 虚拟机**，每个用户一台，而且你可以直接问出来上面有什么。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta 从不公布硬件规格，于是人们做了唯一合理的事：问自己的代理，让它描述自己的机器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "几份公开的拆解报告结论高度一致：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "| | |↵|---|---|↵| **CPU** | 2 个 vCPU，约 1.5GHz，来自 AMD EPYC 9D25——这 2 个究竟是两个物理核，还是一个物理核的两个 SMT 线程，值得你自己实测 |↵| **内存** | 约 7.7GB，无 swap |↵| **家目录卷** | 100GB，LUKS2 加密的 btrfs，挂载在 /home/hatch |↵| **根卷** | 7.5GB 可写 overlay，叠在只读基础镜像之上 |↵| **磁盘** | 读约 644MB/s，写约 177MB/s，SSD |↵| **系统** | Ubuntu 24.04，Linux 内核 7.0 |↵| **GPU** | **没有。** 连 nvidia-smi 都没装 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "再看一遍这张表，因为最重要的两行是最后一行和第一行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**没有 GPU。** 推理不在你的机器上发生——它发生在 Meta 的另一批服务器上，在一个代理之后，而到底是哪个模型来回答，完全由服务端决定。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你的代理是出去思考的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**你的\"2 个 vCPU\"可能不是两个核。** 这是所有关于 Muse 的文章都在引用的数字，而几乎没有人解释它到底意味着什么。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你拿到的是两个真核，还是一个核的两个 SMT 兄弟线程，这是可以测的，而答案会改变你在这台机器上如何给活儿估工时——下一节我会给你测法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "还有人跑了一个多小时的 worker 循环，既没发现突发限速，也没发现 CPU 被偷。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "所以不管你拿到的是什么，它没有被偷偷克扣。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这台机器很小，但小得很诚实。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这就是 2026 年整个代理市场的形状，值得直说：**GPU 负责思考，CPU 负责干活。**模型在别处。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你拿到的那台机器，是用来*做事的*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "那张表不是规格表。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "它是一组问题，而机器会回答——只要你问得对。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta 从不公布硬件规格，而且这台机器每隔几小时就会在你脚下被重建，所以你在别处读到的规格，描述的可能是一台已经不存在的 VM。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "但机器是你的， /sys 和 /proc 都能从里面读。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "下面就是怎么去核实上面的那些结论，以及真正会回来的输出。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**第一：我到底跑在什么上面？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这三行要一起读，因为它们看起来是互相矛盾的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "systemd-detect-virt 说**容器**，DMI 表说**虚拟机**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "两个都对：你是一个 systemd-nspawn 容器里的 shell，而这个容器本身跑在一台 Cloud Hypervisor 虚拟机里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "而且内核是标准的 Ubuntu -generic 构建，不是定制版——因为容器和虚拟机共用同一个内核。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**第二：真正属于我的是多少？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "注意 CPU 名字里的 126-Core 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "那是**宿主**的规格，不是分给你的配额。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你从里面切出了 2 个 vCPU，而 free -h 显示只真正用了 2.1GB——其余通过 virtio balloon 的空闲页上报机制还给宿主，这正是\"一台一直挂着的每用户 VM\"能负担得起的原因。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"别只信 nproc \"}↵ nproc 说 2，所有关于 Muse 的文章都说\"2 个 vCPU\"，然后大多数就停在这里了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "但 2 个 vCPU 不等于 2 个核。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你可以自己查清楚拿到的是真核还是单个核的 SMT 兄弟线程：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "各跑一次，再加 -multi 2 跑一次，比较 1024 字节那一列：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "两个真正独立的核跑同一个基准，接近 **2×**，因为它们各有自己的执行单元。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "同一个物理核上的两个 SMT 线程则要共享执行单元，扩展比明显更低——对加密基准来说通常在 **1.4× 到 1.6×** 之间，因为两个线程在抢同样的 ALU 和同样的向量单元。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有一份拆解报告在 Muse 上测过这个，得到 AES-256 的 1.98× 和 SHA-512 的 2×，这指向真核而不是 SMT 线程；但同类机器上的其他测量值更低，被解读为 SMT。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "两种读法不可能都对，而诚实的结论是：**公开的数字并没有定论。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "没有争议的是那条对估工时真正重要的算术：如果你的 2 个 vCPU 实际只有一个核的硬件量，那么两个线程给出的也就大约一个核的工作量，一个看起来装得下的活儿会装不下。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "在你自己那台上跑一遍就知道。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这事花不了九十秒。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**第三：哪个磁盘是我的，哪些会蒸发？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这是整台机器上最有用的命令，也是解释整个持久化模型的那一条：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "四块盘，四种分工，只有最后一块是你的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "vdb 是暂存。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "vdc 是带完整性校验的工具镜像。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "vdd 是 **Reliable Volume**——一块 100GB 的 btrfs 卷，加了密，装着 /home/hatch 、Postgres 数据目录，以及你让 Muse 替你保留过的所有东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "保护方式可以直接从内核读出来，不需要任何额外工具：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "三种不同的方案，名字把意思说得清清楚楚。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "CRYPT-PLAIN 是那个一次性的暂存层，用一把没人留着的密钥加密。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "CRYPT-VERITY 是工具镜像，可度量而非保密——防篡改，不是防窥探。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "CRYPT-LUKS2 是**你的家目录卷，用真密钥静态加密**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "如果你在这台机器上只跑一条命令，就跑这个循环。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "它的区别在于：\"我的文件放在别人的服务器上\"和\"我的文件放在一个容器够不着的 LUKS2 卷上\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**第四：我真的是 root 吗？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "我真的被关住了吗？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "id 说 root ，它没撒谎，但它也不是真相。runtime cell 把 cell 内的 root 映射成虚拟机上一个无特权的 uid。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你是一个不拥有这台机器的命名空间里的 root。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "NoNewPrivs: 1 和 Seccomp: 2 意味着内核在过滤你能调什么。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "最后那条命令数的是 CAP_SYS_PTRACE 、 CAP_NET_ADMIN 、 CAP_NET_RAW 、 CAP_SYS_MODULE 这四个能力里有几个落在你的 bounding set 里——答案是 **0**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你不能追踪别的进程，不能重配网络，不能发裸包，也不能加载内核模块。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "在普通 Linux 机器上跑同一条命令，你会得到 **4**。4 和 0 之间的差距就是全部的隔离故事，而看一眼只需要一条命令。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你甚至能亲眼看到某个系统调用被拒绝：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "那是 io_uring_setup ——被拦掉了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "io_uring 是一族有着本地提权历史的系统调用，把它从代理够得着的范围里滤掉，既便宜又合理。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**第五：边界到底在哪？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "现在看看这个列表里**没有**什么。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "没有 proxy/ ，也没有 daemon/ 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "推理 socket 和守护进程自己的 HTTP API 都没有挂进你的视野。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "凭证库（ auth ）、出口代理（ egress-tls ）、特权分离的工具 worker（ privsep ）、安全分类器，都以 socket 的形式**看得见**——但它们是虚拟机侧的服务，通过带对等凭证校验的 Unix socket 访问，不属于 cell 的一部分。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这个 ls 是我看过的、关于整套架构最清晰的一张图。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "边界，被渲染成了一份目录列表。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**第六：看着自己的 VM 被换掉**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这个值得跑一个下午，因为它让你能测出**自己**的被替换节奏，而不用相信一个陌生人的中位数：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "当 boot_id 变了，说明你的 VM 实例被替换了，重新起了一台新机器并把你的家目录盘重新挂上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "最初测出这件事的那份拆解报告每五分钟记一次，数出**不到 25 小时里有 14 代实例**，实例寿命中位数在 113 分钟左右。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "如果你还想看代理框架在你眼皮底下换版本：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "hatch 是 Meta 对代理框架的内部称呼——Muse 的代码库代号就是 \"Hatch\"，Meta 自己的安全文章也这么写。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这个框架和操作系统是分开发布的，走自己的通道更新，所以它可以在 VM 不变的情况下换掉。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "当成额外的信号看就好； boot_id 那个才是靠得住的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"如果你更想直接问，这是懒人版\"}↵上面每一个问题都可以用大白话问，而且代理答得很准，因为它读的是和你一样的 /sys 和 /proc ：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "*\"描述一下这台机器的 CPU、内存、磁盘布局和内核。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "哪些文件系统是持久的，哪些是临时的？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有 GPU 吗？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "我是不是 root，我到底被允许做什么？\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这就是\"一个拥有 shell 的代理\"的妙处：规格表不是一份你得相信的文档。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "它是一个问题。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "所以这一节开头那张表从来不是规格表。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "它是一组你可以问任何机器的问题——包括眼前这台。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这部分是我觉得真正设计得好的地方，在往里面放任何真实东西之前，值得先搞清楚。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta 自己的安全文章把一台机器描述成两个隔离的安全域，而各层的边界比我读过的多数\"沙箱化代理\"的说法都要清晰：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "从这张图里能得出三件事，也正是我敢在这台机器上动手造东西的原因：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**代理永远看不到真实凭证。** hatch-authd 签发的是*替代*令牌。runtime cell 里的代码手里只有替代品。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Sentinel 在网络边界、在最后可能的时刻，把真凭证换上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "所以你没法通过\"让代理把密码说出来\"来泄密——因为代理手上根本没有密码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**Sentinel 不是代理。**它是另一个服务，在 runtime cell 之外，两侧通过带 SO_PEERCRED 对等 ACL 的 Unix socket 通信。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "代理负责*提议*，Sentinel 负责*裁决*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "就算代理被提示注入撵去干蠢事，它也仍然没法自己给自己授权。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**污点追踪是在内核层做的。**Meta 用挂在内核 cgroup 和 LSM hook 上的 eBPF 程序来标记进程——一旦某个进程读过你的数据，它就被标记为*已污染*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "被污染的进程会失去自动批准，退回到来找你确认。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "而干净、行为可预期的读取仍然可以一路放行不打断你。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "最后一条是大多数代理产品含糊其辞的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta 把审批边界放在了*它所审批的那个东西*的外面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"正确的心智模型\" icon=\"🔒\"}↵不是\"一个拥有 root 的 LLM 代理\"。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "它是**同一台机器上的两个隔离的安全域**，其中掌握权力的那个域（Sentinel、凭证库、安全分类器）被刻意放在了处理不可信数据的那个域之外（runtime cell，代理和你的文件住在里面）。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "runtime cell 是*预期*会遭到提示注入攻击的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这个假设之后的一切，都是照此设计的。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这里有一条操作性事实，比上面所有规格都重要：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**VM 实例会被周期性地替换。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你的家目录盘会活下来。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "其他一切都不会。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有用户每五分钟记录一次系统 boot_id ，数出**不到 25 小时里有 14 代 VM**，实例寿命中位数约 113 分钟。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "每次替换都是新起一台 VM，把你的加密家目录盘重新挂上，然后把旧的拆掉。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你会失去：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "| 活下来的 | 消失的 |↵|---|---|↵| ~ 下的文件、记忆、工作区 | 正在运行的后台进程 |↵| Postgres 数据与任务历史 | /tmp 与 /var/tmp 下的所有东西（都是 tmpfs） |↵| 装在**家目录下面**的工具 | 你用 apt 装的东西——只记录*意图*并在重建时重放，而不是被保留 |↵| 你的 Spaces、它们的 app.db 、它们的构建产物 | 机器本身 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "最后一行左边那格最让我意外：**你的 Spaces 就住在同一个家目录卷上**，所以它们和你的文件一样，能在 VM 被替换后活下来。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"按替换来设计，它就不再是个问题\"}↵VM 被替换不是灾难——它只是一个例行程序。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "只要你把所有工具都装在 ~ 下、把版本钉死、并维护一份幂等的 bootstrap 脚本，能从零重建整个环境，它就始终只是个例行程序。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "社区很快就把这件事摸清了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有人写了 bootstrap 脚本，有人用符号链接把 Nix store 放进 ~ ，有人配了 home-manager，还有人做了个项目在 Unix socket 上跑八个常驻 PTY 会话。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "模式永远是同一个：**家目录是唯一持久的地方。**↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Meta 在 2026 年 11 月 6 日加上了 **Spaces**，这是这个产品从\"带沙箱的聊天机器人\"变成我每天真想用的东西的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "一个 Space 是你用大白话描述、Meta 帮你搭出来的小型网页应用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你描述一个圣诞礼物追踪器，你就得到一个圣诞礼物追踪器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "它住在你的 Muse 侧边栏里，它会留存，而且——这一点我没料到——**它跑在你的 VM 上，并且在浏览器里打开**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "于是有意思的问题不再是\"我该问 Muse 什么\"，而变成**\"我该在这台机器上造什么？\"**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "入口有两条，其中一条明显比另一条好。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你用大白话说出一个需求，Meta 把它搭出来，从你的 VM 上提供，并给你一个在 Muse 应用里、在桌面和手机浏览器里都能打开的 URL。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有两种形态，差别很关键：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "** web_static **——构建期一次性生成的页面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "浏览器 JavaScript 能跑，但你输入的东西不会被保存。↵** web_fullstack **——服务端 action、每个应用独立的 SQLite 数据库（ app.db ）、持久状态，以及实时数据。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "对一个 fullstack Space，Meta 的构建器报出的技术栈老实说无聊得刚刚好：TypeScript 5.6、React 19、TanStack Query、Tailwind 4、Zod、Drizzle、SQLite、Bun 1.3——全部建立在 Meta 自己的 Space 开发套件 @hatch/space-sdk 之上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "请求路径也和你猜的完全一样：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这里有个细节让我停下来看了两眼：**一个 fullstack Space 可以在不配置任何 API key、不填任何 endpoint 的情况下调用 LLM。**SDK 自带推理能力。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你写\"用模型按这份评分标准批改这些答案\"，它就能跑，因为模型本来就在那儿，在给代理提供服务的那个代理之后。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有位在 Muse 里做了个背单词训练器的人注意到了这一点，而且他的惊讶是有道理的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "过去两年，我们让每一个 AI 功能都以\"这是你的 API key，这是你的 endpoint，这是你的账单\"开头。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Muse 干脆把模型塞进你要它做的那个应用里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "还有一件跟*在哪儿部署*有关的细节，只有真正部署过一个才会撞上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Space 是通过 Muse 的边缘服务出去的，而**投递机制随客户端而变**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有一篇很详细的文章记录了把一个 Flutter 应用作为 Space 上线的过程：这个应用得应付三条不同的路径——桌面 Chrome 里的 blob: URL、Android 应用里的普通 https 、以及 macOS 和 iOS 应用里的 hatch-spaces:// 自定义 scheme——每一条都有自己的 base-URI 怪癖、自己的沙箱限制、自己的失败模式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "为了让三条都过，一共改了 36 版。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这点值得记进身体里：**\"在我浏览器里能跑\"并不保证\"在 Muse 应用里能跑\"。**一个 Space 是个网页应用，而它被投递的方式有着异乎寻常的变量。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "上线时按这个来，宣布做完之前三条路径都验一遍。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "接下来这件事听上去像个包袱，但它不是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**我在 Muse 的 VM 上装了 OpenCode。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "不是拿来用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "是拿来*读*的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "两个原因，第二个才是这篇文章存在的理由。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**第一：token 的套利。**Meta 的免费 Muse 层级大约是**每周一亿 token**——这个数字来自扎克伯格发布当天在 Threads 上的帖子，而不是 Meta 自己的帮助中心（后者只写\"有使用限制\"）。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "而且 Meta 对什么是 Muse token 这件事出奇地坦诚：*\"应用里之所以只显示一个美元数字，只是为了简化可变 Muse token 用量的定价，因为不同的请求、模型、工具、上下文长度和输出可能消耗不同的用量。\"*这是一个没有公开刻度的计量表。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "什么东西会烧掉它？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "造东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "有一个用户的下午——几个游戏、一段音乐、几段动画、一个网站——花掉了每周额度的约 6%。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "一段 15 秒的视频烧掉大约 1100 万 token，也就是付费套餐一周的 2%，或免费层的 2–3%。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "十段视频，你的免费额度就没了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "所以你让 Muse 搭的每一个 Space，都是那个计量表上的一刀。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这当然是个好花法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "但如果我手上已经有同一个机器、同样的文件里跑着一个编码代理，**我为什么要花 Meta 的 token 去让它写我自己就能写的代码？**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "**第二：这是唯一能真正看清 Muse 怎么运作的办法。**这一点我没预料到，现在却认为是整篇文章最有价值的部分。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Muse 的构建器是个黑盒。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你描述你想要什么，过一会儿有一个成品应用和一个版本号。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Space 的源码就放在你 VM 的磁盘上，但 Muse 不给你看——你拿到的只有应用、解释和修订次数。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "那是消费级产品的正确设计。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "但*运行时*在磁盘上，而且它是你的：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "~/workspace/ts-spaces/<slug>/ ——Space 的源码↵space.json ——清单文件（ runtime: typescript 、 platformVersion 、 package: hatch-space-cvm-v1 ）↵server/dist/actions.js ——编译后的服务端 action↵app.db ——应用的 SQLite 数据库，在构建产物之外，重启和更新后都保留↵@hatch/space-sdk ，从 file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz 解析",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "在那台机器上放一个带 shell 的代理，你就能读生成的 App.tsx 、搞懂 defineAction 的契约、明白 ctx.db 是怎么被注入的，然后**手写下一个 Space**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你靠给自己一个终端，把黑盒变成了有文档的平台。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这就是 OpenCode 在那里的意义。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "不是把一个竞品代理装进另一个竞品的沙箱——而是**给这个平台做 X 光**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Muse 的 VM 没有公网 IP，也不接受入站连接。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "所以为了 SSH、也为了 OpenCode 的网页界面，我在它前面套了一层 **Cloudflare 命名隧道**，隧道前面再套一层 **Cloudflare Access**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "OpenCode 自己的密码作为第二道因素保留，我没打算削弱它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "这件事大概值三句话，原因如下：**它是高级路径，不是日常路径。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你不需要隧道来用 Space。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "Space 本来就是网页形态，本来就在你手机上打开。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "你也不需要隧道来跑一行命令——代理的终端原生就能跑；如果你想要一个 shell，我那个叫 *VM Terminal* 的 Space 就在浏览器里给你一个。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "隧道存在的场景，是你想要一个真正的 SSH 会话，或者想要在 OpenCode 服务端本身上的浏览器界面（ opencode serve 在同一个端口上同时提供 HTTP API 和网页界面，所以浏览器可以直接驱动代理）。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "而且 Cloudflare 只是一个选择。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "零信任方案有很多——Tailscale 是另一个显而易见的，而如果你走这条路，你要装**完整的** tailscaled （带 SSH 支持），而不是 Muse 自带的那个最小客户端，因为最小客户端不接受入站连接。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "社区有个 muse-console ，用 rathole 隧道给你一个网页控制台；有个 muse-vm-hacks 把 Nix 和 Tailscale 一起加上；还有个 muse-vm-shell 在 Unix socket 上跑八个常驻 PTY 会话，用的是真正的 PTY（ openpty 、 setsid 、 TIOCSCTTY ）。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"我现在遵守的规矩\"}↵**不要为了跑一条命令就打开隧道。**隧道是给那些你想随时走回去的持久会话用的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "其他一切——查个日志、跑个脚本、看个文件——都走 Space，它已经在你的浏览器里，也已经在你手机上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    },
+    {
+      "text": "打开隧道是一个承诺。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-free-computer-muse-and-the-agentic-vm",
+        "title": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+        "url": "/zh-CN/blog/the-free-computer-muse-and-the-agentic-vm/"
+      }
+    }
+  ],
+  "hasMore": true,
+  "totalCount": 320
+}

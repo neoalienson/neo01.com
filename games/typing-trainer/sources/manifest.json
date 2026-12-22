@@ -9,7 +9,7 @@
       "locale": "en",
       "label": "Recent posts",
       "sentenceCount": 200,
-      "firstSentence": "↵You've probably done this a thousand times.",
+      "firstSentence": "↵In Part A I listed six supply chain attack surfaces.",
       "bundleUrl": "/games/typing-trainer/sources/recent-en.json",
       "hasMore": true
     },
@@ -2510,6 +2510,19 @@
       "hasMore": true
     },
     {
+      "sourceId": "post-saga-pattern-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "saga-pattern"
+      },
+      "locale": "en",
+      "label": "The Saga Pattern: Coordinating Long-Lived Transactions Across Microservices",
+      "sentenceCount": 149,
+      "firstSentence": "A traveller books a trip.",
+      "bundleUrl": "/games/typing-trainer/sources/post-saga-pattern-en.json",
+      "hasMore": false
+    },
+    {
       "sourceId": "post-slides-en",
       "source": {
         "kind": "single-post",
@@ -2519,6 +2532,32 @@
       "label": "The School Gate, the Cafeteria Pass, and Your Student ID — Slides",
       "sentenceCount": 97,
       "firstSentence": "How **AuthN**, **AuthZ**, **OAuth**, and **OIDC** work — explained with NFC cards, a cafeteria app, and a high-security door.",
+      "bundleUrl": "/games/typing-trainer/sources/post-slides-en.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-slides-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "slides"
+      },
+      "locale": "en",
+      "label": "校门、食堂通行证和学生证 — 幻灯片",
+      "sentenceCount": 15,
+      "firstSentence": "---↵layout: default↵---",
+      "bundleUrl": "/games/typing-trainer/sources/post-slides-en.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-slides-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "slides"
+      },
+      "locale": "en",
+      "label": "校門、食堂通行證和學生證 — 投影片",
+      "sentenceCount": 15,
+      "firstSentence": "---↵layout: default↵---",
       "bundleUrl": "/games/typing-trainer/sources/post-slides-en.json",
       "hasMore": false
     },
@@ -2560,6 +2599,84 @@
       "firstSentence": "↵Quality used to mean \"does the code work?\" That definition dies somewhere between the 50th and the 100th developer on a single product.",
       "bundleUrl": "/games/typing-trainer/sources/post-the-quality-ceiling-software-quality-at-100-developers-en.json",
       "hasMore": false
+    },
+    {
+      "sourceId": "post-unit-vs-integration-tests-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "unit-vs-integration-tests"
+      },
+      "locale": "en",
+      "label": "Unit vs Integration Tests: The Boundary Is the Whole Argument",
+      "sentenceCount": 177,
+      "firstSentence": "↵Ask five engineers to define a unit test and you will get five definitions, three of which contradict each other.",
+      "bundleUrl": "/games/typing-trainer/sources/post-unit-vs-integration-tests-en.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-the-free-computer-muse-and-the-agentic-vm-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-free-computer-muse-and-the-agentic-vm"
+      },
+      "locale": "en",
+      "label": "The Free Computer: What I Built on Meta's Muse VM",
+      "sentenceCount": 200,
+      "firstSentence": "↵On the 8th of September 2026, Meta released Muse: a personal AI agent that lives on your phone, keeps working after you close the app, and — this is the part that got buried under a week of launch coverage — **gives every user a dedicated Linux computer in the cloud.**",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-free-computer-muse-and-the-agentic-vm-en.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-the-anatomy-of-a-supply-chain-attack-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-anatomy-of-a-supply-chain-attack"
+      },
+      "locale": "en",
+      "label": "The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs",
+      "sentenceCount": 183,
+      "firstSentence": "↵In the previous post I made an argument that needed backing up: that the textbook answer to supply chain security stopped working in 2026, and that the reason is a distinction the industry keeps collapsing — *who built it* versus *what is in it*.",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-anatomy-of-a-supply-chain-attack-en.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-the-wrapper-supply-chain-attack-2026-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-wrapper-supply-chain-attack-2026"
+      },
+      "locale": "en",
+      "label": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+      "sentenceCount": 179,
+      "firstSentence": "↵Here is a number that should have made the entire industry rethink something.",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-wrapper-supply-chain-attack-2026-en.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-agents-are-the-new-supply-chain-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "agents-are-the-new-supply-chain"
+      },
+      "locale": "en",
+      "label": "Agents Are the New Supply Chain: Your Config File Is an Install Script Now",
+      "sentenceCount": 200,
+      "firstSentence": "↵In Part A I listed six supply chain attack surfaces.",
+      "bundleUrl": "/games/typing-trainer/sources/post-agents-are-the-new-supply-chain-en.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-the-defence-stack-slsa-sigstore-intoto-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-defence-stack-slsa-sigstore-intoto"
+      },
+      "locale": "en",
+      "label": "The Defence Stack: What SLSA, Sigstore, and in-toto Actually Buy You",
+      "sentenceCount": 200,
+      "firstSentence": "↵In the previous post I walked six supply chain attack surfaces and found one thing in common: every single attack found a place where trust was **assumed** rather than verified.",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-defence-stack-slsa-sigstore-intoto-en.json",
+      "hasMore": true
     },
     {
       "sourceId": "page-index-en",
@@ -2828,7 +2945,7 @@
       "locale": "zh-CN",
       "label": "最新文章",
       "sentenceCount": 200,
-      "firstSentence": "↵这件事你大概做过上千次了。",
+      "firstSentence": "↵在A 篇里我列出了六个供应链攻击面。",
       "bundleUrl": "/games/typing-trainer/sources/recent-zh-CN.json",
       "hasMore": true
     },
@@ -5927,6 +6044,84 @@
       "hasMore": true
     },
     {
+      "sourceId": "post-unit-vs-integration-tests-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "unit-vs-integration-tests"
+      },
+      "locale": "zh-CN",
+      "label": "单元测试 vs 集成测试：边界就是整场争论",
+      "sentenceCount": 171,
+      "firstSentence": "↵请五位工程师定义单元测试，你会得到五个定义，其中三个互相矛盾。",
+      "bundleUrl": "/games/typing-trainer/sources/post-unit-vs-integration-tests-zh-CN.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-the-free-computer-muse-and-the-agentic-vm-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-free-computer-muse-and-the-agentic-vm"
+      },
+      "locale": "zh-CN",
+      "label": "免费的电脑：我在 Meta 的 Muse 虚拟机上做了什么",
+      "sentenceCount": 200,
+      "firstSentence": "↵2026 年 9 月 8 日，Meta 发布了 Muse：一个住在你手机里的个人 AI 代理，关掉应用后它还在继续干活，而且——这一点被一周的发布报道埋掉了——**给每个用户配了一台云端的专用电脑。**",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-free-computer-muse-and-the-agentic-vm-zh-CN.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-the-anatomy-of-a-supply-chain-attack-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-anatomy-of-a-supply-chain-attack"
+      },
+      "locale": "zh-CN",
+      "label": "供应链攻击的解剖学：六个攻击面，六个证明",
+      "sentenceCount": 183,
+      "firstSentence": "↵在上一篇里我提出了一个需要证据支撑的论点：教科书式的供应链安全应对方案在 2026 年已经失效，而原因是这个行业一直在混淆的一个区分——*谁构建的* 与 *里面是什么*。",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-anatomy-of-a-supply-chain-attack-zh-CN.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-the-wrapper-supply-chain-attack-2026-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-wrapper-supply-chain-attack-2026"
+      },
+      "locale": "zh-CN",
+      "label": "包装纸：当下的软件供应链攻击长什么样",
+      "sentenceCount": 177,
+      "firstSentence": "↵这里有一个数字，它本该让整个行业重新思考某件事。",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-wrapper-supply-chain-attack-2026-zh-CN.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-agents-are-the-new-supply-chain-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "agents-are-the-new-supply-chain"
+      },
+      "locale": "zh-CN",
+      "label": "代理是新的供应链：你的配置文件现在就是一个安装脚本",
+      "sentenceCount": 200,
+      "firstSentence": "↵在A 篇里我列出了六个供应链攻击面。",
+      "bundleUrl": "/games/typing-trainer/sources/post-agents-are-the-new-supply-chain-zh-CN.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-the-defence-stack-slsa-sigstore-intoto-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-defence-stack-slsa-sigstore-intoto"
+      },
+      "locale": "zh-CN",
+      "label": "防御栈：SLSA、Sigstore、in-toto 到底买到了什么",
+      "sentenceCount": 200,
+      "firstSentence": "↵在上一篇里我走过了六个供应链攻击面，并找到了一个共同点：每一种攻击都找到了一个信任被**假定**而非被验证的地方。",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-defence-stack-slsa-sigstore-intoto-zh-CN.json",
+      "hasMore": true
+    },
+    {
       "sourceId": "page-index-zh-CN",
       "source": {
         "kind": "single-page",
@@ -6180,7 +6375,7 @@
       "locale": "zh-TW",
       "label": "最新文章",
       "sentenceCount": 200,
-      "firstSentence": "↵這件事你大概做過上千次了。",
+      "firstSentence": "↵在A 篇裡我列出了六個供應鏈攻擊面。",
       "bundleUrl": "/games/typing-trainer/sources/recent-zh-TW.json",
       "hasMore": true
     },
@@ -8522,6 +8717,84 @@
       "sentenceCount": 200,
       "firstSentence": "↵過去的「軟體品質」等於「程式碼能不能跑」。",
       "bundleUrl": "/games/typing-trainer/sources/post-the-quality-ceiling-software-quality-at-100-developers-zh-TW.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-unit-vs-integration-tests-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "unit-vs-integration-tests"
+      },
+      "locale": "zh-TW",
+      "label": "單元測試 vs 整合測試：邊界就是整場爭論",
+      "sentenceCount": 171,
+      "firstSentence": "↵請五位工程師定義單元測試，你會得到五個定義，其中三個互相矛盾。",
+      "bundleUrl": "/games/typing-trainer/sources/post-unit-vs-integration-tests-zh-TW.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-the-free-computer-muse-and-the-agentic-vm-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-free-computer-muse-and-the-agentic-vm"
+      },
+      "locale": "zh-TW",
+      "label": "免費的電腦：我在 Meta 的 Muse 虛擬機上做了什麼",
+      "sentenceCount": 200,
+      "firstSentence": "↵2026 年 9 月 8 日，Meta 發表了 Muse：一個住在你手機裡的個人 AI 代理，關掉 App 後它還在繼續幹活，而且——這點被一週的發表報導埋掉了——**給每個使用者配了一台雲端的專屬電腦。**",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-free-computer-muse-and-the-agentic-vm-zh-TW.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-the-anatomy-of-a-supply-chain-attack-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-anatomy-of-a-supply-chain-attack"
+      },
+      "locale": "zh-TW",
+      "label": "供應鏈攻擊的解剖學：六個攻擊面，六個證明",
+      "sentenceCount": 183,
+      "firstSentence": "↵在上一篇裡我提出了一個需要證據支撐的論點：教科書式的供應鏈安全因應方案在 2026 年已經失效，而原因是這個行業一直在混淆的一個區分——*誰建置的* 與 *裡面是什麼*。",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-anatomy-of-a-supply-chain-attack-zh-TW.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-the-wrapper-supply-chain-attack-2026-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-wrapper-supply-chain-attack-2026"
+      },
+      "locale": "zh-TW",
+      "label": "包裝紙：當下的軟體供應鏈攻擊長什麼樣",
+      "sentenceCount": 177,
+      "firstSentence": "↵這裡有一個數字，它本該讓整個產業重新思考某件事。",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-wrapper-supply-chain-attack-2026-zh-TW.json",
+      "hasMore": false
+    },
+    {
+      "sourceId": "post-agents-are-the-new-supply-chain-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "agents-are-the-new-supply-chain"
+      },
+      "locale": "zh-TW",
+      "label": "代理是新的供應鏈：你的設定檔現在就是一個安裝指令碼",
+      "sentenceCount": 200,
+      "firstSentence": "↵在A 篇裡我列出了六個供應鏈攻擊面。",
+      "bundleUrl": "/games/typing-trainer/sources/post-agents-are-the-new-supply-chain-zh-TW.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-the-defence-stack-slsa-sigstore-intoto-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-defence-stack-slsa-sigstore-intoto"
+      },
+      "locale": "zh-TW",
+      "label": "防禦堆疊：SLSA、Sigstore、in-toto 到底買到了什麼",
+      "sentenceCount": 200,
+      "firstSentence": "↵在上一篇裡我走過了六個供應鏈攻擊面，並找到了一個共同點：每一種攻擊都找到了一個信任被**假定**而非被驗證的地方。",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-defence-stack-slsa-sigstore-intoto-zh-TW.json",
       "hasMore": true
     },
     {

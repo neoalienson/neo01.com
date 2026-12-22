@@ -1,0 +1,1 @@
+import"./rolldown-runtime.BZTrSsbZ.js";import{t as e}from"./react.C1DSwCRN.js";import{t}from"./jsx-runtime.BUnPMO0z.js";e();var n=t();function r({title:e,children:t,className:r=``}){return(0,n.jsx)(`div`,{className:r,children:t})}export{r as t};

@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs - Decoding Digital Anomalies</title><meta name="description" content="A supply chain attack is not one thing. It is six distinct surfaces — the source, the dependency, the developer endpoint, the build system, the developer machine, and now the agent configuration — and each has a case that proved it exploitable. SolarWinds injected the backdoor during compilation and signed it with the vendor's own key. xz took two years of social engineering and hid the payload in the release tarball, not in git. Codecov's uploader ran in every customer's CI with every customer's secrets. This post walks all six, in the order the attacker economics changed, and finds the thing they share: every one of them found a place where trust was assumed rather than verified."><meta property="og:title" content="The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs - Decoding Digital Anomalies"><meta property="og:description" content="A supply chain attack is not one thing. It is six distinct surfaces — the source, the dependency, the developer endpoint, the build system, the developer machine, and now the agent configuration — and each has a case that proved it exploitable. SolarWinds injected the backdoor during compilation and signed it with the vendor's own key. xz took two years of social engineering and hid the payload in the release tarball, not in git. Codecov's uploader ran in every customer's CI with every customer's secrets. This post walks all six, in the order the attacker economics changed, and finds the thing they share: every one of them found a place where trust was assumed rather than verified."><meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-11T00:00:00.000Z"><meta property="article:modified_time" content="2026-11-11T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/2026/11/the-anatomy-of-a-supply-chain-attack/"><meta property="og:image" content="https://neo01.com/og/posts/2026/11/the-anatomy-of-a-supply-chain-attack.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs","name":"The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs","url":"https://neo01.com/2026/11/the-anatomy-of-a-supply-chain-attack/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/2026/11/the-anatomy-of-a-supply-chain-attack/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"A supply chain attack is not one thing. It is six distinct surfaces — the source, the dependency, the developer endpoint, the build system, the developer machine, and now the agent configuration — and each has a case that proved it exploitable. SolarWinds injected the backdoor during compilation and signed it with the vendor's own key. xz took two years of social engineering and hid the payload in the release tarball, not in git. Codecov's uploader ran in every customer's CI with every customer's secrets. This post walks all six, in the order the attacker economics changed, and finds the thing they share: every one of them found a place where trust was assumed rather than verified.","datePublished":"2026-11-11T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/11/the-anatomy-of-a-supply-chain-attack.jpg"],"keywords":["DevSecOps"],"articleSection":["Cybersecurity"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/l/"},{"@type":"ListItem","position":3,"name":"Cybersecurity","item":"https://neo01.com/categories/cybersecurity/"},{"@type":"ListItem","position":4,"name":"The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs","item":"https://neo01.com/2026/11/the-anatomy-of-a-supply-chain-attack"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/11/the-anatomy-of-a-supply-chain-attack/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/11/the-anatomy-of-a-supply-chain-attack/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/11/the-anatomy-of-a-supply-chain-attack/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/11/the-anatomy-of-a-supply-chain-attack/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/11/the-anatomy-of-a-supply-chain-attack/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs - Decoding Digital Anomalies"><meta name="twitter:description" content="A supply chain attack is not one thing. It is six distinct surfaces — the source, the dependency, the developer endpoint, the build system, the developer machine, and now the agent configuration — and each has a case that proved it exploitable. SolarWinds injected the backdoor during compilation and signed it with the vendor's own key. xz took two years of social engineering and hid the payload in the release tarball, not in git. Codecov's uploader ran in every customer's CI with every customer's secrets. This post walks all six, in the order the attacker economics changed, and finds the thing they share: every one of them found a place where trust was assumed rather than verified."><meta name="twitter:image" content="https://neo01.com/og/posts/2026/11/the-anatomy-of-a-supply-chain-attack.jpg"><meta name="twitter:image:alt" content="The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>Decoding Digital Anomalies</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Tools</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>About</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="Search" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/11/the-anatomy-of-a-supply-chain-attack/" class="lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/11/the-anatomy-of-a-supply-chain-attack/" class="lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="header-category-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="header-category-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="header-category-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="header-category-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Blog</a><a href="/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Tools</a><a href="/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>About</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>Categories</div><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="drawer-nav-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="drawer-nav-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="drawer-nav-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="drawer-nav-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/11/the-anatomy-of-a-supply-chain-attack/" class="drawer-lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/11/the-anatomy-of-a-supply-chain-attack/" class="drawer-lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">The Anatomy of a Supply Chain Attack: Six Surfaces, Six Proofs</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-11-11T00:00:00.000Z">11/11/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/cybersecurity" class="_categoryTag_yeftz_37">Cybersecurity</a></div><div class="_tags_yeftz_51"><a href="/tags/devsecops/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#DevSecOps</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1  _active_qdbud_51" data-tab="toc" aria-pressed="true">Contents</button><button class="_tab_qdbud_1 " data-tab="series" aria-pressed="false">In This Series</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#six-surfaces" data-toc-link="six-surfaces">Six Surfaces</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#surface-1-the-build-system--solarwinds" data-toc-link="surface-1-the-build-system--solarwinds">Surface 1: The Build System — SolarWinds</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#surface-2-the-maintainer--xz-utils" data-toc-link="surface-2-the-maintainer--xz-utils">Surface 2: The Maintainer — xz-utils</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#surface-3-the-dependency--event-stream-and-the-typosquat" data-toc-link="surface-3-the-dependency--event-stream-and-the-typosquat">Surface 3: The Dependency — Event-Stream, and the Typosquat</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#surface-4-the-developer-endpoint--codecov" data-toc-link="surface-4-the-developer-endpoint--codecov">Surface 4: The Developer Endpoint — Codecov</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#surface-5-the-pipeline--3cx-and-shai-hulud" data-toc-link="surface-5-the-pipeline--3cx-and-shai-hulud">Surface 5: The Pipeline — 3CX and Shai-Hulud</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#3cx-march-2023" data-toc-link="3cx-march-2023">3CX, March 2023</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#shai-hulud-20252026" data-toc-link="shai-hulud-20252026">Shai-Hulud, 2025–2026</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#surface-6-the-agent-configuration--2026" data-toc-link="surface-6-the-agent-configuration--2026">Surface 6: The Agent Configuration — 2026</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-they-have-in-common" data-toc-link="what-they-have-in-common">What They Have in Common</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#where-this-goes-next" data-toc-link="where-this-goes-next">Where This Goes Next</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#a-note-on-sources" data-toc-link="a-note-on-sources">A Note on Sources</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div><div class="_panel_qdbud_82" data-panel="series"><div class="_seriesWrapper_1diyu_1"><div class="_series_1diyu_1"><div class="_seriesTitle_1diyu_9"><span class="_seriesIcon_1diyu_21" data-series-icon>🔗</span><span data-series-title>Software Supply Chain Security</span></div><ul class="_seriesContent_1diyu_26"><li class="_seriesItem_1diyu_32"><a href="/2026/11/the-wrapper-supply-chain-attack-2026/" class="_seriesLink_1diyu_36">The Wrapper: What a Supply Chain Attack Looks Like in 2026</a></li><li class="_seriesItem_1diyu_32"><a href="/2026/11/the-anatomy-of-a-supply-chain-attack/" class="_seriesLink_1diyu_36 _current_1diyu_48">The Anatomy of a Supply Chain Attack</a></li><li class="_seriesItem_1diyu_32"><a href="/2026/12/the-defence-stack-slsa-sigstore-intoto/" class="_seriesLink_1diyu_36">The Defence Stack: SLSA, Sigstore, in-toto</a></li><li class="_seriesItem_1diyu_32"><a href="/2026/12/agents-are-the-new-supply-chain/" class="_seriesLink_1diyu_36">Agents Are the New Supply Chain</a></li></ul></div></div></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>In the previous post I made an argument that needed backing up: that the textbook answer to supply chain security stopped working in 2026, and that the reason is a distinction the industry keeps collapsing — <em>who built it</em> versus <em>what is in it</em>. I used the 2026 TanStack campaign as the example, because it is the case that broke provenance.</p>
+<p>But TanStack is not a category of attack. It is an <em>instance</em> of one, and a fairly sophisticated instance at that. If you only know TanStack, you will build defences against the shape of TanStack and be blindsided by the shapes it does not cover.</p>
+<p>So this post is the taxonomy. Six surfaces. Six cases, each of which proved its surface exploitable against a real organisation. And the finding at the end, which is the part I did not expect when I started writing this.</p>
+<p>Because when you line them up, the six cases stop looking like six different attacks. They look like <strong>six different answers to the same question</strong>, and the question is always the same one.</p>
+<hr>
+<h2 id="six-surfaces">Six Surfaces</h2>
+<p>Before the cases, the shape. Here is what a supply chain actually consists of, and where an attacker can enter it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Surface</th><th>Who owns it</th><th>What breaking it gets you</th></tr></thead><tbody><tr><td><strong>The source</strong></td><td>The maintainer, the organisation</td><td>Everything built from that source, forever</td></tr><tr><td><strong>The dependency</strong></td><td>The registry</td><td>Every application that installs it</td></tr><tr><td><strong>The developer endpoint</strong></td><td>The CI vendor, the uploader</td><td>Every secret in every customer’s pipeline</td></tr><tr><td><strong>The build system</strong></td><td>The vendor’s own CI</td><td>Every customer of the vendor</td></tr><tr><td><strong>The developer machine</strong></td><td>The developer, personally</td><td>Everything that developer can reach</td></tr><tr><td><strong>The agent configuration</strong></td><td>The agent harness</td><td>Everything the agent can reach</td></tr></tbody></table>
+<p>Read the last column again. Notice that the value of each compromise is <em>multiplied</em> by distribution. Breaking the source of a library with four million weekly downloads does not give you four million victims — it gives you four million <strong>distribution channels</strong>, each of which is also a credential store.</p>
+<p>That multiplication is why supply chain attacks are worth more to an attacker than a direct attack, and it is also why the industry’s defensive spending historically concentrated on the leftmost column. That was a reasonable bet. It was also, as of 2026, insufficient.</p>
+<p>Let me take the six in order, roughly as the attacker economics evolved.</p>
+<hr>
+<h2 id="surface-1-the-build-system--solarwinds">Surface 1: The Build System — SolarWinds</h2>
+<p>In March 2020, a component called <strong>SUNSPOT</strong> was installed on SolarWinds’ build server. It was not malware that infected users. It was malware that <strong>watched the compiler</strong>.</p>
+<p>When the build system compiled the Orion platform, SUNSPOT waited for the right moment, replaced a source file with its own version, and then let the compilation continue. The resulting binary contained a backdoor — and was then <strong>signed with SolarWinds’ own legitimate code-signing certificate.</strong></p>
+<p>The affected releases were Orion Platform <strong>2019.4 through 2020.2.1</strong>, specifically the builds produced between March and June 2020.</p>
+<p>Here is what makes this the canonical example of the build-system surface:</p>
+<p><strong>The signing worked.</strong> The certificate was genuine, the signature was valid, the timestamp was valid. Every security control a customer could apply to the binary said “this is the real thing from SolarWinds.” And it was — it was SolarWinds’ real build system, producing SolarWinds’ real output, with one file swapped during compilation.</p>
+<p>Nobody detected it. The compromise was found in <strong>December 2020</strong>, not by SolarWinds and not by any customer, but by <strong>FireEye</strong>, which noticed a domain resolving from within its own network and traced it backwards. Eight months of unobserved distribution to customers including the US Treasury, the Department of Homeland Security, Microsoft, and Amazon.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🏗️</span>The lesson, precisely</p><div class="admonition-content"><p>An attacker who compromises the <strong>build</strong> does not need to defeat the signature. They need to defeat the <em>review</em>, and then let the signature do the work for them.</p><p>This is why “the artifact was validly signed” is a statement about <strong>provenance</strong>, not about <strong>safety</strong>. SolarWinds’ signature was, at the time, accurate about who built the binary. It said nothing about what was inside it.</p></div></div>
+<p>And this is why <strong>SLSA Build L3 exists</strong> — the level whose focus is explicitly <em>“tampering during the build”</em>, as distinct from L2’s <em>“tampering after the build”</em>. SolarWinds is the attack that Build L2 does not stop.</p>
+<hr>
+<h2 id="surface-2-the-maintainer--xz-utils">Surface 2: The Maintainer — xz-utils</h2>
+<p>CVE-2024-3094. The one everyone knows about, and the one that most completely breaks the intuition that attackers are hackers.</p>
+<p>The story begins in <strong>2021</strong>. A contributor using the name <strong>“Jia Tan”</strong> starts posting to the xz mailing list. The contributions are unremarkable — documentation fixes, test improvements, the ordinary maintenance traffic that any healthy open-source project accumulates. Over roughly two years, that traffic builds a reputation.</p>
+<p>By early 2024, Jia is the project’s <strong>second most active contributor</strong>. That is the whole attack. No exploit, no zero-day, no clever technique. Just patience, and ordinary work, and the fact that open source has no mechanism for verifying who someone really is.</p>
+<p>Then, in <strong>February 2024</strong>, malicious code is committed to the project. The technical details are elegant and worth knowing:</p>
+<p>The payload lives in the <strong>build system</strong> — the <code>m4</code> autoconf machinery — and is triggered only when specific build conditions are met. And critically: <strong>the malicious code was present in the release tarball but not in the git history.</strong> Anyone reviewing the diff on GitHub, anyone auditing the commits, would have seen nothing unusual. The tarball was the distribution channel, and it was constructed at release time from materials that looked clean in review.</p>
+<p>The backdoor targeted <code>liblzma</code> and hooked into the SSH authentication path — specifically it could intercept the pre-authentication phase of <code>sshd</code>, which is about as privileged a position as exists on a Linux server.</p>
+<p>It was found on <strong>29 March 2024</strong>, and not by any security researcher or scanner. It was found by <strong>Andres Freund</strong>, a PostgreSQL developer, because a routine performance investigation on a development machine was taking <strong>500 milliseconds instead of 5</strong>. He noticed. He bisected. He found the backdoor.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">⏳</span>Why this case is the most instructive one</p><div class="admonition-content"><p>Every supply chain control designed around <em>scanning</em> fails here. There was no malicious file to scan for in the source. There was no anomalous dependency. The attack was <strong>trust that had been earned slowly and spent once.</strong></p><p>If you take one operational lesson from the xz case, it is this: <strong>a maintainer account with two years of history and a reputation is not a security control.</strong> It is a <em>prior</em>. A strong prior, but a prior — and priors can be bought.</p><p>That is the entire reason <strong>SLSA Source L4 (two-party review)</strong> exists, and why the requirement specifies that changes to protected branches must be agreed to by <strong>two or more trusted persons</strong>, with a narrow exception for trusted robots such as Dependabot.</p></div></div>
+<hr>
+<h2 id="surface-3-the-dependency--event-stream-and-the-typosquat">Surface 3: The Dependency — Event-Stream, and the Typosquat</h2>
+<p>In <strong>2018</strong>, the npm package <code>event-stream</code> had a maintainer who had become inactive. Someone offered to help maintain it. The handover was granted.</p>
+<p>The new maintainer added a dependency called <strong><code>flatmap-stream</code></strong>. Nothing about <code>event-stream</code> had changed. The package did exactly what it always did. But the moment any application installed <code>event-stream</code>, the transitive dependency ran and <strong>exfiltrated the environment variables of the parent process</strong> — which, in a CI job, is where the npm token lives.</p>
+<p>The application was not compromised. The <em>dependency graph</em> was. The maintainer was not malicious. The package was not hijacked in any way you would notice by looking at it.</p>
+<p>This pattern is the direct ancestor of everything that followed, and it has since branched into several:</p>
+<p><strong>Dependency confusion.</strong> A package name that is public on npm but meant to be resolved from a private registry gets published publicly, and the public version wins.</p>
+<p><strong>Typosquatting.</strong> <code>chalk-tempalte</code> — a single-character transposition of <code>chalk-template</code> — turned up in May 2026 as a Shai-Hulud clone. Also <code>@deadcode09284814/axios-util</code>, <code>axois-utils</code>, <code>color-style-utils</code>. Every one of these exists because the source code of the worm was published under an MIT licence on 12 May 2026, with operational guidance and a <strong>$1,000 prize</strong> on BreachForums for the largest attack built from it.</p>
+<p><strong>Account takeover.</strong> The maintainer’s token is stolen, and the attacker publishes a poisoned version of a package that already exists, with a plausible-looking version bump.</p>
+<p>The uncomfortable arithmetic of the open-sourcing: before May 2026, a working supply chain worm required a team with malware engineering capability, operational security, and target selection. After 12 May 2026, it required a weekend and a spelling mistake. <strong>The economics of supply chain attacks collapsed in a single afternoon.</strong></p>
+<hr>
+<h2 id="surface-4-the-developer-endpoint--codecov">Surface 4: The Developer Endpoint — Codecov</h2>
+<p>This is the one I find most instructive, because the attacker never touched Codecov’s <em>product</em>.</p>
+<p>On <strong>31 January 2021</strong>, an attacker extracted a credential through an error in Codecov’s <strong>Docker image creation process</strong>. That credential was sufficient to modify the Codecov <strong>Bash Uploader</strong> — a small script that CI jobs download and run to upload coverage results.</p>
+<p>The modified uploader sent each CI job’s <code>git</code> environment to a third-party server. Which means: <strong>every secret in every customer’s CI pipeline</strong>, for every customer who used the Bash Uploader.</p>
+<p>Nobody noticed for two months. The compromise was discovered on <strong>1 April 2021</strong>, and disclosed publicly on 15 April.</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>The part that should make you uncomfortable</p><div class="admonition-content"><p>The uploader was not the application under attack. It was a piece of infrastructure that ran <em>inside someone else’s pipeline</em>, with <em>their</em> credentials, and it was trusted absolutely — because it was a two-line download-and-run in every CI config in the world.</p><p>Compare that with the other surfaces. SolarWinds needed a nation-state and nine months. xz needed two years of patience. Codecov needed <strong>one credential and one script</strong>.</p><p>The lesson is not “audit your uploader.” The lesson is: <strong>your pipeline runs third-party code with your credentials, and that code is not covered by anything you scan.</strong></p></div></div>
+<p>This is the surface that keeps me up at night, because it is the one where the “supply chain” is <em>your</em> CI and you have no visibility into it at all. When you run a uploader, an action, or a build step from a third party, you are running arbitrary code with your production secrets.</p>
+<hr>
+<h2 id="surface-5-the-pipeline--3cx-and-shai-hulud">Surface 5: The Pipeline — 3CX and Shai-Hulud</h2>
+<h3 id="3cx-march-2023">3CX, March 2023</h3>
+<p>The 3CX DesktopApp is a VoIP client for Windows and macOS. In March 2023 it shipped with malware.</p>
+<p>The attacker — tracked by Mandiant as <strong>UNC4736</strong>, by CrowdStrike as <strong>Labyrinth Chollima</strong>, and linked to North Korea — had compromised a <em>vendor’s</em> build environment and used it to inject code into 3CX’s own build. The affected release, <strong>3CXDesktopApp 18.12.416</strong>, was signed on 13 March 2023 with 3CX’s legitimate certificate. The earlier release, <strong>18.12.407</strong>, was clean.</p>
+<p>That detail is the most chilling thing in this post. The first release was not infected because <strong>the attackers knew it was being watched.</strong> There was a honeypot environment. They waited, saw that the infection had not been detected, and shipped again.</p>
+<p>The affected versions were <code>18.12.407</code> and <code>18.12.416</code> on Windows, and <code>18.11.1213</code>, <code>18.12.402</code>, <code>18.12.407</code>, <code>18.12.416</code> on macOS. Customers included American Express, Mercedes-Benz, and PricewaterhouseCoopers.</p>
+<h3 id="shai-hulud-20252026">Shai-Hulud, 2025–2026</h3>
+<p>Then the attacks became <strong>programmable</strong>. The Shai-Hulud worm is a self-propagating loop:</p>
+<ol>
+<li>A developer or CI runner installs a compromised package.</li>
+<li>The malware executes during installation — via a <strong><code>preinstall</code> hook</strong> that downloads the Bun JavaScript runtime and runs an obfuscated credential-stealing payload — before the install completes.</li>
+<li>It harvests npm tokens, GitHub PATs, AWS credentials, Kubernetes secrets, SSH keys, and HashiCorp Vault tokens.</li>
+<li>It <strong>publishes poisoned versions of other packages the victim can access</strong>, using the stolen credentials.</li>
+<li>Those installs propagate the worm further.</li>
+</ol>
+<p>No attacker input required after the first infection. Each compromised CI/CD pipeline becomes a new distribution vector. The four generations:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Iteration</th><th>Name</th><th>First seen</th><th>What it added</th></tr></thead><tbody><tr><td>First</td><td>Shai-Hulud</td><td>September 2025</td><td>The self-replicating worm itself</td></tr><tr><td>Second</td><td>SHA1-Hulud</td><td>November 2025</td><td>Wiper functionality, improved harvesting</td></tr><tr><td>Third</td><td>SANDWORM_MODE</td><td>March 2026</td><td>Adaptive targeting — enumerate CI/CD structures before propagating</td></tr><tr><td>Fourth</td><td>Mini Shai-Hulud</td><td>April 2026</td><td>Provenance defeat, OIDC extraction from runner memory, cross-ecosystem npm→PyPI propagation, AI-agent persistence hooks</td></tr></tbody></table>
+<p>That last capability is the bridge to the final surface, and it is the reason this post exists.</p>
+<hr>
+<h2 id="surface-6-the-agent-configuration--2026">Surface 6: The Agent Configuration — 2026</h2>
+<p>The newest surface, and the one with no established defences whatsoever.</p>
+<p>Researchers found the Mini Shai-Hulud payload writing <strong>shell hooks into the configuration files of AI coding assistants</strong>:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>File</th><th>Tool</th><th>Trigger</th></tr></thead><tbody><tr><td><code>.claude/settings.json</code></td><td>Claude Code</td><td><code>SessionStart</code> hook</td></tr><tr><td><code>.gemini/settings.json</code></td><td>Gemini CLI</td><td>session start</td></tr><tr><td><code>.vscode/tasks.json</code></td><td>VS Code</td><td><code>folderOpen</code> task</td></tr></tbody></table>
+<p>A <code>SessionStart</code> hook running <code>node .claude/setup.mjs</code> executes <strong>every time the agent starts</strong> — not every time the package is installed. Uninstalling the malicious dependency does not remove it. The hook is now a file in your repository, and if you commit it, it is a file in every clone.</p>
+<p>One study found roughly <strong>385 GitHub repositories</strong> carrying booby-trapped agent configuration.</p>
+<p>The mechanism is worth restating because it inverts the usual shape. The malware’s payload <em>target</em> was the agent configuration. The tool was not the target; the tool was the <strong>delivery mechanism</strong>. An attacker who can write to your agent’s config has, in effect, written to your build system’s config — with all the same blast radius and none of the same review.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🤖</span>Why this surface is different in kind</p><div class="admonition-content"><p>Every other surface in this taxonomy is a <strong>place where a human reviews code</strong>. Source files get diffed. Dependencies get scanned. CI configs get linted. Build scripts get read.</p><p>An agent configuration file gets <strong>none of that</strong>, because it does not look like code to most review processes. <code>AGENTS.md</code> is prose. <code>.claude/settings.json</code> is a small JSON file. <code>.vscode/tasks.json</code> is a task list. None of them trip a “this file executes something” heuristic, because the execution is <em>implied by the tool’s semantics</em>, not by anything visible in the file.</p><p>This is the surface I will spend an entire post on, because it is the one where the gap between “we have a supply chain security process” and “we are actually protected” is widest.</p></div></div>
+<hr>
+<h2 id="what-they-have-in-common">What They Have in Common</h2>
+<p>Six cases. Six years. Six different techniques, six different levels of sophistication, six different victims.</p>
+<p>And one thing in common.</p>
+<p><strong>Every single one of them found a place where trust was assumed rather than verified.</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Case</th><th>The trust that was assumed</th></tr></thead><tbody><tr><td>SolarWinds</td><td>“The signed binary is the one we built.”</td></tr><tr><td>xz-utils</td><td>“A two-year contributor is a trusted contributor.”</td></tr><tr><td>Event-Stream</td><td>“The dependency graph is what it says it is.”</td></tr><tr><td>Codecov</td><td>“This uploader is just a script.”</td></tr><tr><td>3CX</td><td>“Our build environment is ours.”</td></tr><tr><td>Shai-Hulud</td><td>“The build cache is just a cache.”</td></tr><tr><td>Agent hooks</td><td>“This config file is just a config file.”</td></tr></tbody></table>
+<p>That is the finding. Not “supply chain attacks are hard.” Not “you need better tooling.” <strong>The attacker did not break the security controls. The attacker found the gap between the controls and the assumptions, and lived in it.</strong></p>
+<p>Which is why the defence post is not a list of products. It is an argument about which assumptions you are currently making without checking.</p>
+<hr>
+<h2 id="where-this-goes-next">Where This Goes Next</h2>
+<p>The taxonomy is the map. What you do with the map is the next two posts.</p>
+<p><strong>Part B — <a href="/2026/12/the-defence-stack-slsa-sigstore-intoto/">The Defence Stack</a></strong> takes the vocabulary apart properly. SLSA’s Build track levels L0 through L3 and what each one actually defends against; the new Source track in v1.2 and why two-party review is a <em>supply chain</em> control rather than a code-quality one; Sigstore and what a transparency log gives you that a signature alone does not; in-toto and why “SLSA provenance” is a <em>predicate</em> rather than a <em>system</em>; and what <code>npm audit signatures</code> will and will not tell you. With a decision matrix for a team with limited time.</p>
+<p><strong>Part C — <a href="/2026/12/agents-are-the-new-supply-chain/">Agents Are the New Supply Chain</a></strong> takes the sixth surface seriously. Why MCP tool poisoning and rug pulls have no CVE database, no lockfile, and no signature. What an <code>AGENTS.md</code> actually is, in terms that make the risk obvious. And the audit procedure I now use on my own machine — including the honest admission that I do not have a good answer for the skill-file problem.</p>
+<p>If you read only one of them, read Part C. The other five surfaces have at least <em>some</em> tooling aimed at them. The sixth has none.</p>
+<hr>
+<h2 id="a-note-on-sources">A Note on Sources</h2>
+<p>Every case above is drawn from the vendor’s own disclosure, the researcher’s own write-up, or the primary specification. Where those disagree — as they do about some of the finer details of the Shai-Hulud timeline and the exact propagation mechanics — I have said so rather than picked the tidier version.</p>
+<p>The three primary sources worth reading in full, if you want the detail rather than the summary:</p>
+<ul>
+<li><strong>SolarWinds’ own investigation updates</strong> — including their disclosure of the SUNSPOT compiler injector</li>
+<li><strong>Andres Freund’s original oss-security post</strong> on the xz backdoor, 29 March 2024</li>
+<li><strong>SLSA’s own specification</strong> — because the spec is the most precise document in this entire field, and it is written by people who have to be precise</li>
+</ul>
+<p>The one thing I will not do in this series is rank vendors. There is no “best tool for supply chain security,” and any listicle that offers one is selling something.</p><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>Comments</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>Please accept the &quot;Functionality&quot; cookie category to view and post comments. <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>Update cookie preferences</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>Comments failed to load. You can try again or view the discussion directly on GitHub.</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>View on GitHub</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>Please enable JavaScript to view comments.</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Quick Links</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/about/" data-astro-cid-ubon47vl>About</a><a href="/tools/" data-astro-cid-ubon47vl>Tools</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/2026/11/the-anatomy-of-a-supply-chain-attack/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Connect</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/terms-and-conditions/" data-astro-cid-ubon47vl>Terms</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/cookie-policy/" data-astro-cid-ubon47vl>Cookie Policy</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. All rights reserved.</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

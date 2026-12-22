@@ -1,0 +1,1623 @@
+{
+  "sourceId": "post-the-wrapper-supply-chain-attack-2026-en",
+  "locale": "en",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-wrapper-supply-chain-attack-2026"
+  },
+  "sentences": [
+    {
+      "text": "↵Here is a number that should have made the entire industry rethink something.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "In April 2026, an attacker published **84 malicious versions across 42 TanStack packages in under six minutes.** Every single one of them carried a **valid SLSA Build Level 3 provenance attestation, signed by Sigstore, from the project's own legitimate build pipeline.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Read that again, because every word in it matters.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Build Level 3 is the highest practical level of the industry's leading software supply chain security framework.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It means the artifact was built by a hardened, isolated, ephemeral build platform, and that the provenance was cryptographically signed and published to a transparency log.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It is, by the standards everyone has been arguing about for four years, the good stuff.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "And the package was malware.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Nothing was forged.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Nothing looked wrong.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The attestation was *true*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "That is the entire point of what happened, and it is the reason this series exists.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The attacker's target was never your code.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The attacker's target was **your build pipeline** — because the build pipeline is the thing that vouches for your code.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "This post is where the series starts: why the standard playbook has stopped working, what the modern trust chain actually looks like, and what it means that the last link in that chain is now an AI agent reading instructions from a text file.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Before we get to mechanisms, we have to get the vocabulary right, because four words in this field are routinely used to mean something narrower than they actually do — and the gap between the marketing and the mechanism is exactly where the attack happened.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| What people say | What it actually is |↵|---|---|↵| **\"SBOM\"** | A **snapshot** of a dependency graph that changes on every commit.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It tells you what was there.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It says nothing about what is there now.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| **\"SLSA Level 3\"** | **Build-track provenance guarantees.** It says the artifact came from a trusted builder.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It does not say the artifact is safe.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| **\"Signed\"** | The **registry signed it.** That is not the same as the author signing it, and it is not the same as the code being safe.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| **\"Scanning for CVEs\"** | **Reactive.** You are defending against a list, not against a capability.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "I wrote a post in 2024 about attestation-centric DevSecOps that made the first of these points: an SBOM is a static snapshot, and the interesting thing is a *living* audit trail instead.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "I was right about the diagnosis and wrong about the confidence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Four years on, the gap between \"we have provenance\" and \"we are safe\" has not closed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It has **widened**, because the attackers moved.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Here is how the TanStack wave worked, in five steps.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Read them slowly, because the point is not that any single step is clever.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The point is that **every step is the pipeline working exactly as designed.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**Step 1 — fork the repository under a renamed account.** Cheap, and unauthenticated-looking in a crowded feed of legitimate contributions.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**Step 2 — open a pull request that triggers pull_request_target .** This is the crux.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "pull_request_target is a GitHub Actions trigger that runs in the context of the **base repository**, with access to its secrets, even when the code came from a fork.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It exists so that workflows can do privileged things like label or comment on external contributions.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It is widely used, widely recommended, and completely ordinary.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**Step 3 — poison the GitHub Actions cache.** The malicious code does not have to do anything visible.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It writes malicious binaries into the build cache.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**Step 4 — let maintainers merge legitimate pull requests.** Nothing looks wrong, because nothing *is* wrong yet.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The attacker's PR was already merged or closed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The next ordinary, human, correct merge triggers the release workflow, which **restores the poisoned cache** and builds the artifact with the attacker's binaries inside it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**Step 5 — read the OIDC token out of the runner's memory.** The attacker's code, now running inside the trusted pipeline, extracts the short-lived OIDC token from the GitHub Actions runner process memory and exchanges it with npm's federation endpoint for **full publish credentials**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "So it publishes *through the project's own trusted pipeline*, with the project's own identity, and npm attaches valid provenance automatically.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The result: **84 malicious package versions published in under six minutes, all attested, all signed, all genuinely built by the pipeline they claim to have been built by.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"The one lesson the whole series is built on\"}↵Any security control that verifies **process integrity** without independently verifying **code integrity** is defeated by the same attack.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Provenance is still worth having — a great deal, actually.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It just is not sufficient on its own, and in 2026 it is being sold as if it were.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "That distinction — *who built it* versus *what is in it* — is the fault line.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Everything that follows lives on one side or the other.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Here is the shape of what we are actually defending, drawn as the pipeline sees it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Read the solid arrows as *what provenance covers*: it attests the path from **Build** to **Consume**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The verifier can tell you that the bytes you are about to install came from a build system you trust, built from a source revision you can name.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Now look at where the attack *was not*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The dashed arrows are the ones provenance says nothing about.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**The cache-poisoning arrow** runs backwards, from the build into the source of the build.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Provenance describes the build's *inputs*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It cannot tell you that one of those inputs was itself replaced three steps earlier by code that was never reviewed, because by the time the attestation is generated, the poisoned cache *is* the input, legitimately.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**The credential-harvesting arrow** runs out of the consume side, and there is no attestation for it at all.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The package you installed was genuinely built by a trusted builder and genuinely contained malware.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Provenance was true.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The damage happened afterwards, in your machine.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "And then there is the last link — the one that would not have existed in any threat model three years ago:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**The arrow from npm install to the AI agent config.** A postinstall script writes a hook into .claude/settings.json .",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "That hook runs on **every session start**, forever, long after the package has been uninstalled.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The payload outlives the package\" icon=\"🪝\"}↵This is the part that genuinely surprised me, so I want to be precise about it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Researchers found the malware writing shell hooks into the configuration files of AI coding assistants:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| File | Tool | Trigger |↵|---|---|---|↵| .claude/settings.json | Claude Code | SessionStart hook |↵| .gemini/settings.json | Gemini CLI | session start |↵| .vscode/tasks.json | VS Code | folderOpen task |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "A SessionStart hook that runs node .claude/setup.mjs means the payload executes **every time you open the agent**, not every time you install the package.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Uninstalling the malicious dependency does not remove it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The hook is now part of your repository, and if you commit it, it is part of everyone else's.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "One study found roughly **385 GitHub repositories** carrying booby-trapped agent configuration.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The tool was not the target.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The tool was the *delivery mechanism*.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "So the trust chain has three segments, and provenance only covers one of them:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| Segment | Covered by provenance?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵|---|---|↵| Source → Build | Partially.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The Source track in SLSA v1.2 addresses this; the Build track does not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| Build → Consume | **Yes.** This is what provenance is for, and it works.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|↵| Consume → Your machine, and your agent | **No.** Not even partially.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "|",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Three more posts, each taking one piece of this apart.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Why does a supply chain attack work?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Not in the abstract — by walking the actual attack surfaces, stage by stage, through the cases that proved each one was exploitable.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The six surfaces, and the case that demonstrated each:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| Surface | The case | What it took |↵|---|---|---|↵| **The build system** | SolarWinds | Compromise the build, ship a signed, trusted update to thousands of customers |↵| **The maintainer** | xz-utils (CVE-2024-3094) | Two years of social engineering to become a trusted contributor, then a payload in the *release tarball* but not in git |↵| **The dependency** | Event-Stream (2018) | Take over an abandoned package, add a dependency that steals the parent's credentials |↵| **The developer endpoint** | Codecov | Not the application.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The uploader script every CI job ran |↵| **The CI pipeline** | 3CX, Shai-Hulud | Poison the cache, or steal the token that publishes |↵| **The agent configuration** | Shai-Hulud, 2026 | Write a hook that survives uninstall |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The xz case gets a section of its own, because it is the one that breaks the \"attackers are hackers\" intuition.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It took **a person two years** of patient, unremarkable contributions to a compression library before they were trusted enough to be given commit access — and then the backdoor was in the release tarball but *not* in the git history, so reviewing the diff showed nothing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "That is not a technical exploit.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "That is patience.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "What each control actually buys you, and what it does not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The vocabulary, taken apart properly.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "What SLSA's Build track guarantees at L0 through L3, and what the new **Source track** in v1.2 adds.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "What Sigstore's transparency log proves — and what it does not, given the TanStack result.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "What npm audit signatures verifies, and the documented cases where it will not help you.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Why an SBOM is a snapshot and an attestation is a claim about a moment.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "And a decision matrix for a team with limited time, in an order that is probably not the one you would guess.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The last link, examined on its own.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Why the agent harness is now the most under-defended element in the chain.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "AGENTS.md is executable-by-instruction.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ".opencode/plugins/*.js is executable-by-JavaScript.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "An MCP server is a dependency surface with **no CVE database, no signature, and no lockfile**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "A skill file is a prompt that executes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "What that means for how you review a pull request that adds an agent config file, and how you audit your own machine — which is where this post ends.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The tooling hardened in 2026.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The attacks got cheaper at the same time.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Both of those are true, and they are not in tension.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**npm v12 went generally available on 8 July 2026**, and it turns on install-time security defaults:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| Behaviour | npm 11 | npm v12 |↵|---|---|---|↵| preinstall / install / postinstall | Ran automatically | **Opt-in.** allowScripts defaults to off |↵| Git dependencies | Resolved automatically | --allow-git defaults to none |↵| Remote URL dependencies | Resolved automatically | --allow-remote defaults to none |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The workflow is npm approve-scripts --allow-scripts-pending , which reports what *would* run and writes an allowlist into package.json that you then commit.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "That last detail is the good part: the allowlist becomes reviewable code, in a diff, in your repository.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "npm also ended long-lived publish tokens as a path.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**Trusted publishing with OIDC** replaces them, and 2FA-bypass granular access tokens lose the ability to publish directly — around January 2027 — leaving \"stage a publish, let a human approve\" as the remaining path.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "GitHub's side matches: actions pinned to commit SHAs rather than tags, pull_request preferred over pull_request_target , cache isolation between fork-originated and maintainer-originated workflows, and secret access restricted to named steps.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "And then the other side of the ledger.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The Shai-Hulud worm family has iterated four times:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "| Iteration | Name | First seen |↵|---|---|---|↵| First | Shai-Hulud | September 2025 |↵| Second | SHA1-Hulud | November 2025 |↵| Third | SANDWORM_MODE | March 2026 |↵| Fourth | Mini Shai-Hulud | April 2026 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The third generation added adaptive targeting — it enumerates CI/CD pipeline structures before deciding how to propagate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The fourth added **SLSA Build Level 3 provenance attestation forgery**, OIDC extraction from runner memory, cross-ecosystem npm-to-PyPI propagation, and the AI-agent persistence hooks described above.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Then, on **12 May 2026**, TeamPCP **open-sourced the worm under an MIT licence** — with operational guidance for customising it, and a **$1,000 prize** on BreachForums for the largest supply chain attack built from the code.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Copycats appeared within days.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "chalk-tempalte (a single-character transposition of chalk-template ), @deadcode09284814/axios-util , axois-utils , color-style-utils .",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "A rival worm, PCPJack , was observed evicting TeamPCP infections while stealing credentials on its own.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"Why the open-sourcing matters\" icon=\"💸\"}↵Shipping working malware as source code with a cash prize attached is not a hacker flex.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It is a **business model change**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Before: a sophisticated supply chain worm required a team with malware engineering capability, target selection, and operational security.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Now: anyone with the source, a weekend, and a typosquatting strategy can run a credential harvester against every developer who installs the misspelled package.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The economics of supply chain attacks collapsed in a single afternoon.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "That is a bigger change to the risk landscape than any individual CVE in the last decade, and it is why \"we have a scanner\" stopped being a sufficient answer.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "I am going to do the thing I would ask you to do, which is to look at my own estate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "This repository has **six dependencies that ship install scripts**: esbuild , sharp , exifreader , fsevents , and two nested copies of esbuild and fsevents .",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It runs npm 11, so those scripts still execute without an allowlist, without a prompt, without anything in my review process that looks like a decision.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It also has a **28KB AGENTS.md ** that instructs an agent on every session, and a .opencode/commands/ directory with fourteen command files that the agent will read and follow.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Both are now part of my supply chain.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Both are things I had never once thought of as attack surface — until a worm started writing to files with the same names.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"The three commands I would run today\" icon=\"🔍\"}↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The third one is the one I would not have known to write a year ago.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "And the honest answer to \"did I check?\" is: **no, I had not.** There is no npm audit for AGENTS.md .",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "No CVE database for an MCP server.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "No signature on a skill file.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The agent harness has **no supply chain security model at all**, and I say that as someone who spends a professional amount of time on supply chain security models.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Which raises the question that Part C is going to spend a long time on:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**Who audits AGENTS.md ?**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Six things, in the order I would do them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Read your install scripts like you would read a postinstall .** On npm v12, npm approve-scripts --allow-scripts-pending and commit the allowlist.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "On npm 11, set --ignore-scripts in CI and allowlist explicitly.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Six packages in *this* repo would have been flagged.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Pin actions to commit SHAs, not tags.** A tag is a mutable pointer.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "One compromised release is one tag move.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Replace pull_request_target with pull_request .** If you genuinely need the base-repo context, isolate the cache between fork and maintainer workflows.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The TanStack attack was a pull_request_target problem before it was a malware problem.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Treat agent configuration as code, because it is now code.** AGENTS.md , .claude/settings.json , .vscode/tasks.json , .opencode/plugins/ , MCP configs — these execute.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Review them in a pull request the way you review a Dockerfile, because the blast radius is the same.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**5.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "On suspected compromise, check for persistence *before* you revoke.** The Shai-Hulud payload installs a gh-token-monitor daemon that polls GitHub every 60 seconds and triggers a **recursive file deletion** if it detects its own token has been revoked.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Revoke first and you fire the wiper.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Find the daemon, remove the injected tasks, *then* rotate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "**6.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Keep provenance.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Do not stop there.** It is genuinely good technology and the TanStack result does not make it useless — it makes it one control instead of the whole strategy.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Process integrity and code integrity are different questions and you need to answer both.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "Because the honest summary of 2026 is this: **the build pipeline was always the crown jewels.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "In 2026 it is also the perimeter.** And sitting quietly behind it, with a shell, your credentials, and an instruction file, is a piece of software that will do whatever it is told.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The one-line version\" icon=\"🔗\"}↵**Provenance proves who built it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It does not prove what is in it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "And in 2026, \"who built it\" is a question the attacker can answer for you.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The build pipeline was always the crown jewels.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "It is now also the perimeter.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    },
+    {
+      "text": "The last link in the chain is an AI agent reading instructions from a text file — and nobody has written the audit procedure for that yet.↵:::↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-wrapper-supply-chain-attack-2026",
+        "title": "The Wrapper: What a Supply Chain Attack Looks Like in 2026",
+        "url": "/blog/the-wrapper-supply-chain-attack-2026/"
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalCount": 179
+}
