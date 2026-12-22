@@ -1,0 +1,1812 @@
+{
+  "sourceId": "post-i-let-an-agent-read-metas-agent-factory-en",
+  "locale": "en",
+  "source": {
+    "kind": "single-post",
+    "postId": "i-let-an-agent-read-metas-agent-factory"
+  },
+  "sentences": [
+    {
+      "text": "↵I asked an OpenCode agent to understand how Meta's Muse builds a Space.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Not a Space.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*The* mechanism — the thing that turns *\"build me a gift tracker\"* into a running web app with a database, a schema, migrations, an icon, and a Playwright audit trail.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And the agent I asked was running **inside the machine it was describing.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That detail took me a while to appreciate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "In the previous post I installed OpenCode on the Muse VM as an *X-ray for the platform* — a way to read the Spaces runtime source and stop paying Meta's token meter for my own typing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I did not use it to write code.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I used it to look.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "So the natural next question was not \"what can I build with this?\" It was **\"what is this thing?\"**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Everyone else was asking their Muse to build things.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I asked mine to explain the factory.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The answer was considerably better than I expected, and in one place considerably worse.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "This post is what it found.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I am not going to re-tell the machine.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The previous post did that: 2 vCPUs, 8GB of RAM, a 100GB LUKS2-encrypted home volume, no GPU, replaced every ~113 minutes, home is the only durable place.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "All still true.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Nothing in this post contradicts it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "What changed is that the box now had **OpenCode itself** living on it as a first-class citizen, and that is the setup that makes the whole story possible.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The arrangement, roughly:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "| Piece | What it does |↵|---|---|↵| ~/workspace/ts-spaces/opencode/ | A Space — Meta's own runtime — whose whole job is to drive the OpenCode agent |↵| ~/.opencode/bin/opencode | The agent binary, on the home volume, surviving VM replacement because it lives under ~ |↵| ~/workspace/opencode-relay/ | A hand-rolled RFC 6455 WebSocket client + Cloudflare Worker Durable Object, because this VM's egress is proxy-only on 443 and a tunnel connector can never reach the Argo edge |↵| ~/.local/share/opencode/opencode.db | Every session, every message, every tool call — in SQLite, on the home volume |",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The relay is the part worth a sentence, because it is pure constraint.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The Muse VM has no inbound connectivity, no public IP, and blocked UDP.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "cloudflared cannot work here.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "So the direction is reversed: the VM **dials out** over WSS/443 through the proxy to a Durable Object, and the DO relays to my browser.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Node's global WebSocket cannot do a CONNECT tunnel, so the client is hand-rolled.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Node's global fetch cannot either.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And the agent's own sessions are persisted — session_v2 , session_message , tool calls, token counts, and cost.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The research session I am describing is in there:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Read those numbers again, because they are the whole thesis of this post in one line: **$0.36 of tokens bought me the entire internal architecture of a competitor's agent platform.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Meta gives away a 2-vCPU Linux box.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I gave it away 36 cents.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Between them, I read the source of the thing that builds Meta's apps.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The first thing the agent found is that there are three places to look, and they are not equally interesting.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "| Layer | Path | What it answers |↵|---|---|---|↵| User docs | ~/docs/spaces.md , ~/docs/artifacts.md | What a Space *is*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "How publishing works.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "|↵| Templates + SDK | /opt/hatch/skills/spaces/ | *How to write* one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The runtime.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "|↵| **Builder prompts** | /opt/hatch-private/prompts/hatch-engine/crates/hatch-agent/prompts/ | **How one actually gets made.** |",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The first two are what a user could reasonably expect to find.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The third is the one that mattered, and it is worth saying plainly: **the authoritative description of Muse's development process is not in the workspace.** It is a directory of prompt fragments in a private path.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The agent's first pass missed it entirely.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It searched ~/workspace/agents/ for builder conversations and found only tool-output captures — directories named exec-call_<id>.json , not transcripts.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It then went looking in the daemon binary and recovered Rust crate paths, and only then did a subagent turn up the prompt tree.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"How to find the thing that is actually the thing\"}↵The workspace is not the product.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "/opt/hatch/skills/spaces/ is not the product either.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The product's *process* is written down in prompts, and prompts live wherever the agent runtime lives — which in this case is /opt/hatch-private/prompts/ , readable because the agent is running inside the daemon's own container as root.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The name of the third layer is worth pausing on, because it is a bit funny: ** /opt/hatch-private/ .** \"Private\" — and readable.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The container the builder runs in has more visibility into Meta's internals than any consumer product should.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That is not a bug I found.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It is a consequence of the architecture: the builder subagent has to read these files to do its job, so they are mounted into the container it runs in.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "A different privilege boundary would have broken the product.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Here is the entire development process, quoted from new_preamble.md :",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "You work in four stages: **Plan, Build, Verify, Submit**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Calling [tool:web_artifacts.finalize_plan] ends Plan, and the Build message follows.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And from builder_head.md , the mechanism:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Each stage has one tool call that completes it, and the next stage's message shows up right after the tool result; **you don't decide when to move on.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That is the detail I did not expect.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The builder is not an agent with a plan it follows.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The builder is an agent **being driven through a state machine by the runtime**, one tool call at a time.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The stage message arrives when the previous stage's tool returns.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The agent never gets to decide it is done.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The four stages, and the one tool call that closes each:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "| Stage | The call | What it does |↵|---|---|---|↵| **1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Plan** | web_artifacts.finalize_plan | Probe every source for real, then submit a data plan |↵| **2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Build** | web_artifacts.build | Write source, apply migrations, bundle, audit |↵| **3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Verify** | web_artifacts.audit | Open the live app, drive it, judge it |↵| **4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Submit** | web_artifacts.exit_build | Ship it, or exit with needs_user_input |",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Before Plan is submitted, **you cannot edit the source.** finalize_plan unlocks write , edit , and web_artifacts.build .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That is a hard gate enforced by the tooling, not a rule the model is asked to follow.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And the plan is not a hand-wave.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "plan.md specifies the exact shape of data_plan.markdown :",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And it is persisted **verbatim** to .harness/plan.json .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The real thing on the Muse VM reads:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "A colour palette.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "A typographic scale.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "A moment description: *\"Neo on his phone wants to check a file in the neo01 clone Muse just downloaded, without firing off one shell command at a time.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**Meta is generating design briefs.** There is a visual_design_cards.md in the prompt tree.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The builder is being handed a design system before it writes a line of CSS.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "From plan.md :",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "A source that fails two real attempts through different paths is settled: record it as skipped or blocked and move on.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And from the standing rules:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Do not hard-code it or seed sample rows the user did not ask for.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Do not resolve partial dates, quantify qualitative preferences, or auto-populate synthetic plans, logs, history, totals, or counts.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "These two lines together are a **product-integrity specification**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The failure mode Meta is engineering against is not \"the agent cannot code.\" It is \"the agent invents plausible data and the user believes it.\" The builder is instructed to *prove effects, not presence* — to --fill a unique marker, or read a count before and after — because a Space that looks right and is wrong is worse than no Space.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Underneath the four stages is a Rust crate, hatch_spaces::build_pipeline::build_space .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The binary is stripped, but the stage names survive in the string table, and they are exactly what you would guess:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Thirteen stages.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Each has a failure code of the form web_artifact_build_{stage}_failed .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The TypeScript implementations of the interesting ones ship alongside, in /opt/hatch/skills/spaces/ts-runtime/ :",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "| Concern | File |↵|---|---|↵| Client bundler | sdk/src/build.ts |↵| Server action validator | worker/src/validate-server-actions-cli.ts |↵| Client validator | worker/src/validate-client.ts |↵| Privileged contract extraction | worker/src/extract-privileged-contracts-cli.ts |↵| Drizzle migrator | worker/src/migrate-cli.ts |↵| Playwright audit | worker/src/playwright-audit.ts |↵| CVM bundler | cvm/src/build-cvm-client.ts |",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The whole flow, end to end:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Two things in there deserve attention.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "** collaborator_review ** is a stage I have no documentation for, and it sits between bundling the client and producing the CVM bundle.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The name suggests a model reviewing the built artifact.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I did not chase it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "** cloudflare_share_bundle ** is the last stage, and it is the only one that has nothing to do with running the Space.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It exists to produce a publishable snapshot.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "A fullstack Space runs as a worker spawned by the daemon, loading server/dist/actions.js and speaking **NDJSON over stdin and FD 3**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The frames are ready , data , end , error , invalidate_queries .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The environment carries HATCH_SPACE_DIR , HATCH_SPACE_SLUG , HATCH_ACTION_PROTOCOL_FD , HATCH_SPACE_INFERENCE_SOCKET , HATCH_SPACE_PRIVILEGED_SOCKET .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And the ctx object handed to every action:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Two rules in the builder prompt are worth quoting because they show how much of the platform is guardrail rather than feature:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "ctx.inference.complete(prompt, {schema}) is the only sanctioned way to run a model in a Space — no client-side ML, no downloaded weights, no third-party inference API, no heuristic stand-in.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "React Query is SDK-owned — spaceQueryClient is mandatory; validate-client.ts rejects new QueryClient(...) and star-imports.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Here is the single best thing in the whole investigation, and I want to give it room.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "sdk/src/build.ts opens the client bundler with this:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Read that again.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**Meta wrote a comment addressed directly to agents, explaining why the agent is not supposed to remove the guard.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That is unusual and it is excellent.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Most guardrails against agent misbehaviour are enforced silently, or by hoping the model complies.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "This one says: *I know you are going to try this, I know you are going to think deleting the check is clever, here is why it will not work, and here is what to do instead.*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The guard is HATCH_SPACES_BUILD_DRIVER !== \"1\" .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It is one environment variable.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And since I was running as root inside the daemon's own container, I could set it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"This is a correctness guard, not a security boundary\"}↵The comment says it plainly: *\"Running the build by hand compiles source but does NOT migrate, verify, register, or deploy anything, so your changes never reach the live web artifact.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "You get client/dist and server/dist .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "You do **not** get migrations applied, no .space-build/ , no CVM bundle, no privileged-contract extraction, no icon selection, no Playwright audit, no registration.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The guard exists to stop a well-meaning agent from shipping a half-built Space and not noticing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It is not stopping me.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**Root inside the container defeats it in one export .**↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That distinction matters, because it is the difference between a guard and a wall — and I will come back to which one this is.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I went looking for the wall, because a guard you can export past is not a wall.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The catalog is **remote Postgres**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "There are no local Postgres binaries, no data directory, no socket.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "spaces.spaces holds space_slug , space_root_path , current_build_id , construction_status , source='local' .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Credentials resolve through authd over a Unix socket.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The daemon's HTTP API is ACL-gated by *trust class*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "My request to /run/hatch/noded/http-api.sock was reset, and the binary carries the refusal vocabulary:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And there is a read-only SQL facade, muse.db :",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"accepts exactly one SELECT statement\"* … *\"data-changing statements are not allowed inside muse.db\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "So agents are *designed* to read the catalog.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "They are not designed to write it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And a write is possible — the SQL for insert into spaces.spaces is right there in the binary, and I had the credentials.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I did not do it, and the reason is worth stating, because it is the reason you should not either.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"Why I stopped\"}↵I could have written the catalog row.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I would have produced a Space that appears in the Library and misbehaves in ways that are tedious to debug — because the machinery that makes a Space *work* lives in the register stage, which the hand-run build skips: generated privileged contracts, applied migrations, the audit, version history, the construction_status lifecycle.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The catalog would say \"succeeded\" for something that was never verified.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That is not a hack.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That is vandalism with extra steps.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Every Space that ships passes a Playwright audit.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The real report from my own file browser:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Four seconds.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "One navigation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And then a report that reads like a security review rather than a smoke test.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The things worth noticing:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**The ARIA snapshot is the centre of it.** The audit addresses elements by *accessible name* — it reads the accessibility tree, not the DOM.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Which is why the scaffold tells builders: *\"Name every control you render.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The audit addresses an element by its accessible name.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "An unnamed button is not a style problem.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It is an element the audit cannot address, and therefore cannot verify.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**Egress lockdown is on by default and it is enforced at the transport layer.** transport_ledger_active: true , egress_lockdown: true , and then a full ledger of every connection the page made.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "unexplained_transport_hosts: [] — the page made two connections, both to the capture harness, and nothing else.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "external_blocked: { \"count\": 0 } .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "** overflow_px: 0 at 390px.** Touch-first is enforced, not suggested.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The builder prompt says so explicitly: *\"touch comes first (often there is no hover)\"* and *\"phone width must work without horizontal scroll.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "** interactive_nodes: 46 ** — and the report has separate buckets for unreachable_controls , clipped , broken_images , text_issues , console_errors , external_fetch_failures , blocked_affordances , blocked_requests .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"What this audit is actually for\" icon=\"🔍\"}↵It is not a screenshot comparison.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It is not a snapshot test.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It is an **accessibility-and-egress conformance gate**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The Space has to be drivable by name, readable at phone width, and provably not talking to anyone it should not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That is a much higher bar than \"it renders\", and it is a bar that happens to make the generated apps *better* — because an app whose every control has a name is an app a screen reader can use and a test can drive.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And note the last line of verify.md :",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"For a creation, drive each kind of control or flow once… Prove effects, not presence: --fill a unique marker, or read a count before and after.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The audit does not check that the button exists.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "It checks that **the button does something**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Spaces can reach the host.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "That is the whole point of a Space — it is a web app that can do real things to real files.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And the mechanism is clean.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "You declare capabilities in server/src/privileged.ts :",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The build then generates a portable descriptor from it:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And the worker advertises, in its ready frame, which contracts each action is allowed to call.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The action declares the contract and calls ctx.executePrivileged .",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Here is where it gets good, and where the story turns.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The vm-terminal Space — the browser terminal over the Muse VM — discovered during its own build that **privileged filesystem access is jailed to the Space's own folder.** Its source says so, in a comment I did not write and Meta did not put in a changelog:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"privileged invocations are filesystem-jailed to this Space's own folder under /home/hatch (verified during the build: ls ~ shows only workspace/ts-spaces/vm-terminal), so a command run here could never reach the user's real home directory or the neo01 clone.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "So the terminal could not reach the filesystem.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And the fix it chose is the most interesting line in the entire platform:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"the startCommand action spawns an agent task on the real VM that runs a server-generated script verbatim.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "ctx.agent.spawnTask(message, { expectsAction: \"<actionName>\" }) starts a **detached Muse agent** that runs on the real machine and writes its result back by calling a Space action.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Read that sentence carefully, because it is the shape of the whole system:",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The Space cannot touch the host.↵The Space can ask an agent to.↵The agent writes back through the same typed action boundary the UI uses.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**The agent is a runtime primitive, not a feature.** It is how a sandboxed web app gets capabilities, and it is the same primitive the file browser uses to read your real home directory, because the privileged jail blocks that too.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The neo01-file-browser solves it the same way, with agent-read.mjs , and then re-applies the safety rules *after* the agent returns — finishAgentRead re-validates the payload with zod, strips protected content to metadata, and drops protected search matches.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The agent's output is untrusted input to a second validator.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "And it has to be, because the agent is a language model reading a filesystem.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"The shape of the whole platform in one sentence\"}↵**A Space is sandboxed from the host, and an agent is the sanctioned bridge back.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Which means the agent is simultaneously the most powerful thing in the architecture and the least trustworthy.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Meta's design answers that by never letting the agent's output skip a typed, validated action boundary.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "I asked the agent this directly, because the answer was not obvious from the source.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"Is it possible to develop and deploy space app from opencode to muse and completely by pass muse\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The answer splits three ways, and the three ways are different boundaries.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "I Let an Agent Read Meta's Agent Factory",
+        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    }
+  ],
+  "hasMore": true,
+  "totalCount": 311
+}

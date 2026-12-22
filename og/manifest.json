@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T14:34:23.772Z",
+  "generated": "2026-12-22T17:21:52.750Z",
   "default": "/og/default.jpg",
   "posts": [
     "2010/01/evolution-of-single-sign-on-from-kerberos-to-oidc",
@@ -213,6 +213,7 @@
     "2026/11/the-anatomy-of-a-supply-chain-attack",
     "2026/11/the-wrapper-supply-chain-attack-2026",
     "2026/12/agents-are-the-new-supply-chain",
+    "2026/12/i-let-an-agent-read-metas-agent-factory",
     "2026/12/the-defence-stack-slsa-sigstore-intoto"
   ],
   "tools": [

@@ -9,7 +9,7 @@
       "locale": "en",
       "label": "Recent posts",
       "sentenceCount": 200,
-      "firstSentence": "↵In Part A I listed six supply chain attack surfaces.",
+      "firstSentence": "↵I asked an OpenCode agent to understand how Meta's Muse builds a Space.",
       "bundleUrl": "/games/typing-trainer/sources/recent-en.json",
       "hasMore": true
     },
@@ -2663,6 +2663,19 @@
       "sentenceCount": 200,
       "firstSentence": "↵In Part A I listed six supply chain attack surfaces.",
       "bundleUrl": "/games/typing-trainer/sources/post-agents-are-the-new-supply-chain-en.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-i-let-an-agent-read-metas-agent-factory-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "i-let-an-agent-read-metas-agent-factory"
+      },
+      "locale": "en",
+      "label": "I Let an Agent Read Meta's Agent Factory",
+      "sentenceCount": 200,
+      "firstSentence": "↵I asked an OpenCode agent to understand how Meta's Muse builds a Space.",
+      "bundleUrl": "/games/typing-trainer/sources/post-i-let-an-agent-read-metas-agent-factory-en.json",
       "hasMore": true
     },
     {
