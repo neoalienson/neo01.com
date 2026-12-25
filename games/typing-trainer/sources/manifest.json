@@ -9,7 +9,7 @@
       "locale": "en",
       "label": "Recent posts",
       "sentenceCount": 200,
-      "firstSentence": "↵I asked an OpenCode agent to understand how Meta's Muse builds a Space.",
+      "firstSentence": "↵There is a directory on the Muse VM with 59 subdirectories in it, and every one of them is a thing the agent knows how to do.",
       "bundleUrl": "/games/typing-trainer/sources/recent-en.json",
       "hasMore": true
     },
@@ -2666,6 +2666,19 @@
       "hasMore": true
     },
     {
+      "sourceId": "post-fifty-nine-skills-muse-agent-catalogue-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "fifty-nine-skills-muse-agent-catalogue"
+      },
+      "locale": "en",
+      "label": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+      "sentenceCount": 200,
+      "firstSentence": "↵There is a directory on the Muse VM with 59 subdirectories in it, and every one of them is a thing the agent knows how to do.",
+      "bundleUrl": "/games/typing-trainer/sources/post-fifty-nine-skills-muse-agent-catalogue-en.json",
+      "hasMore": true
+    },
+    {
       "sourceId": "post-i-let-an-agent-read-metas-agent-factory-en",
       "source": {
         "kind": "single-post",
@@ -2958,7 +2971,7 @@
       "locale": "zh-CN",
       "label": "最新文章",
       "sentenceCount": 200,
-      "firstSentence": "↵在A 篇里我列出了六个供应链攻击面。",
+      "firstSentence": "↵Muse 的 VM 上有一个目录，里面有 59 个子目录，而每一个都是代理会做的一件事。",
       "bundleUrl": "/games/typing-trainer/sources/recent-zh-CN.json",
       "hasMore": true
     },
@@ -6122,6 +6135,32 @@
       "hasMore": true
     },
     {
+      "sourceId": "post-fifty-nine-skills-muse-agent-catalogue-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "fifty-nine-skills-muse-agent-catalogue"
+      },
+      "locale": "zh-CN",
+      "label": "我让一个代理读懂了 Meta 的代理工厂",
+      "sentenceCount": 200,
+      "firstSentence": "↵Muse 的 VM 上有一个目录，里面有 59 个子目录，而每一个都是代理会做的一件事。",
+      "bundleUrl": "/games/typing-trainer/sources/post-fifty-nine-skills-muse-agent-catalogue-zh-CN.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-i-let-an-agent-read-metas-agent-factory-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "i-let-an-agent-read-metas-agent-factory"
+      },
+      "locale": "zh-CN",
+      "label": "我让一个代理读懂了 Meta 的代理工厂",
+      "sentenceCount": 200,
+      "firstSentence": "↵我请一个 OpenCode 代理去弄懂 Meta 的 Muse 是怎么构建一个 Space 的。",
+      "bundleUrl": "/games/typing-trainer/sources/post-i-let-an-agent-read-metas-agent-factory-zh-CN.json",
+      "hasMore": true
+    },
+    {
       "sourceId": "post-the-defence-stack-slsa-sigstore-intoto-zh-CN",
       "source": {
         "kind": "single-post",
@@ -6388,7 +6427,7 @@
       "locale": "zh-TW",
       "label": "最新文章",
       "sentenceCount": 200,
-      "firstSentence": "↵在A 篇裡我列出了六個供應鏈攻擊面。",
+      "firstSentence": "↵Muse 的 VM 上有一個目錄，裡面有 59 個子目錄，而每一個都是代理會的一件事。",
       "bundleUrl": "/games/typing-trainer/sources/recent-zh-TW.json",
       "hasMore": true
     },
@@ -8795,6 +8834,32 @@
       "sentenceCount": 200,
       "firstSentence": "↵在A 篇裡我列出了六個供應鏈攻擊面。",
       "bundleUrl": "/games/typing-trainer/sources/post-agents-are-the-new-supply-chain-zh-TW.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-fifty-nine-skills-muse-agent-catalogue-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "fifty-nine-skills-muse-agent-catalogue"
+      },
+      "locale": "zh-TW",
+      "label": "我讓一個代理讀懂了 Meta 的代理工廠",
+      "sentenceCount": 200,
+      "firstSentence": "↵Muse 的 VM 上有一個目錄，裡面有 59 個子目錄，而每一個都是代理會的一件事。",
+      "bundleUrl": "/games/typing-trainer/sources/post-fifty-nine-skills-muse-agent-catalogue-zh-TW.json",
+      "hasMore": true
+    },
+    {
+      "sourceId": "post-i-let-an-agent-read-metas-agent-factory-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "i-let-an-agent-read-metas-agent-factory"
+      },
+      "locale": "zh-TW",
+      "label": "我讓一個代理讀懂了 Meta 的代理工廠",
+      "sentenceCount": 200,
+      "firstSentence": "↵我請一個 OpenCode 代理去弄懂 Meta 的 Muse 是怎麼建置一個 Space 的。",
+      "bundleUrl": "/games/typing-trainer/sources/post-i-let-an-agent-read-metas-agent-factory-zh-TW.json",
       "hasMore": true
     },
     {

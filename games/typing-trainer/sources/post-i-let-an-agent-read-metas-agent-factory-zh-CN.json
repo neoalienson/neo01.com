@@ -1,0 +1,1812 @@
+{
+  "sourceId": "post-i-let-an-agent-read-metas-agent-factory-zh-CN",
+  "locale": "zh-CN",
+  "source": {
+    "kind": "single-post",
+    "postId": "i-let-an-agent-read-metas-agent-factory"
+  },
+  "sentences": [
+    {
+      "text": "↵我请一个 OpenCode 代理去弄懂 Meta 的 Muse 是怎么构建一个 Space 的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "不是一个 Space。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "是*那个*机制——那个把“帮我做一个送礼物追踪器”变成一个跑得起来的网页应用、还附带数据库、schema、迁移、图标和一份 Playwright 审计轨迹的东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而我问的那个代理，正跑在**它自己所描述的那台机器里面。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这个细节我花了点时间才体会到。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "在前一篇文章里，我把 OpenCode 装在 Muse 的 VM 上，当成**这个平台的 X 光**——一个读 Spaces 运行时源码、还能让我不用为自己敲的那些代码去付 Meta token 账的办法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我没有拿它来写代码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我拿它来看。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "所以下一个自然的问题不是“我能用它做什么？”而是**“这到底是什么东西？”**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "别人都在叫自己的 Muse 给他们盖东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我叫我那个解释这座工厂。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "答案比我预期的好得多，而且在一个地方比我预期的差得多。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这篇文章就是它找到的东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我不打算重新叙述那台机器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "前一篇文章已经说过了：2 个 vCPU、8GB 内存、100GB LUKS2 加密的家目录卷、没有 GPU、每 ~113 分钟被替换一次、家目录是唯一持久的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "全都仍然成立。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这篇文章没有任何地方与它冲突。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "改变的是，那台盒子现在把 **OpenCode 本身**当成一等公民住在上面，而那正是整个故事得以成立的前提。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "大致的安排：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "| 组件 | 它做什么 |↵|---|---|↵| ~/workspace/ts-spaces/opencode/ | 一个 Space——Meta 自己的运行时——它唯一的任务就是驱动 OpenCode 代理 |↵| ~/.opencode/bin/opencode | 代理可执行文件，放在家目录卷上，因为位于 ~ 之下，所以 VM 被替换后还活着 |↵| ~/workspace/opencode-relay/ | 一个手写的 RFC 6455 WebSocket 客户端加上 Cloudflare Worker Durable Object，因为这台 VM 的出口流量在 443 上只能走代理，隧道连接器永远到不了 Argo 边缘 |↵| ~/.local/share/opencode/opencode.db | 每一个会话、每一条消息、每一次工具调用——都在家目录卷上的 SQLite 里 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "中继这部分值得花一句话，因为它纯粹是约束逼出来的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Muse 的 VM 没有入站连接能力、没有公共 IP，UDP 也被挡掉。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "cloudflared 在这里行不通。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "所以方向是反过来的：VM **主动拨出**，通过代理以 WSS/443 连到一个 Durable Object，再由 DO 中继到我的浏览器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Node 的全局 WebSocket 没法走 CONNECT 隧道，所以这个客户端是手写的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Node 的全局 fetch 同样不行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而代理自己的会话是有被持久化的—— session_v2 、 session_message 、工具调用、token 计数，还有花费。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我正在描述的那个研究会话就在里面：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这些数字请再读一遍，因为它们一句话就说完了这篇文章的主张：**36 美分的 token，买到了我对一个竞品代理平台内部架构的完整阅读权。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Meta 白送你一台 2 vCPU 的 Linux 盒子。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我花掉了 36 美分。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "两者相加，我读到了那个负责构建 Meta 应用的玩意儿的源码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "代理找到的第一件事，是有三个地方可以看，而它们并不是同样有意思。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "| 层 | 路径 | 它回答什么 |↵|---|---|---|↵| 用户文档 | ~/docs/spaces.md 、 ~/docs/artifacts.md | Space *是*什么。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "发布怎么运作。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "|↵| 模板 + SDK | /opt/hatch/skills/spaces/ | *怎么写*一个。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "运行时。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "|↵| **构建器提示词** | /opt/hatch-private/prompts/hatch-engine/crates/hatch-agent/prompts/ | **它究竟是怎么被做出来的。** |",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "前两层是一个用户合理预期会去翻的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "第三层才是关键，而这点值得直说：**Muse 开发流程的权威描述不在工作区里。**它是一个私有路径下的提示词片段目录。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "代理第一轮完全漏掉了它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "它在 ~/workspace/agents/ 里翻构建器的对话，只找到工具输出的抓取文件——名为 exec-call_<id>.json 的目录，不是逐字稿。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "接着它转去 daemon 的可执行文件里挖，救回了 Rust crate 的路径，然后才有一个子代理翻出那棵提示词树。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"怎么找到那个真正是“那个”的东西\"}↵工作区不是产品。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "/opt/hatch/skills/spaces/ 也不是产品。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "产品的*流程*是写在提示词里的，而提示词住在代理运行时所在的地方——在这个案例里是 /opt/hatch-private/prompts/ ，之所以读得到，是因为代理是以 root 身份跑在 daemon 自己的容器里的。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "第三层的名字值得停下来看一眼，因为它有点好笑：** /opt/hatch-private/ 。**“私有”——而且读得到。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "构建器跑的那个容器，对 Meta 内部的可见程度，超过任何消费级产品应该有的程度。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这不是我找到的漏洞。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这是架构的必然结果：构建器子代理必须读这些文件才能完成它的工作，所以它们被挂载进了它执行所在的容器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "换一道权限边界，产品就坏了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "以下是完整的开发流程，引用自 new_preamble.md ：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "You work in four stages: **Plan, Build, Verify, Submit**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Calling [tool:web_artifacts.finalize_plan] ends Plan, and the Build message follows.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而机制本身，引用自 builder_head.md ：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Each stage has one tool call that completes it, and the next stage's message shows up right after the tool result; **you don't decide when to move on.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这是我没预料到的细节。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "构建器不是一个照着计划走的代理。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "构建器是一个**被运行时驱动着穿过状态机**的代理，一次一个工具调用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "阶段消息会在前一个阶段的工具返回时送达。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "代理永远没有机会决定自己完成了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "四个阶段，以及各自收尾的那一个工具调用：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "| 阶段 | 那个调用 | 它做什么 |↵|---|---|---|↵| **1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Plan** | web_artifacts.finalize_plan | 真的去探测每一个来源，然后提交一份数据计划 |↵| **2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Build** | web_artifacts.build | 写源码、套用迁移、打包、审计 |↵| **3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Verify** | web_artifacts.audit | 打开线上应用，操作它，判断它 |↵| **4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Submit** | web_artifacts.exit_build | 发布它，或以 needs_user_input 结束 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "在 Plan 提交之前，**你不能编辑源码。** finalize_plan 解锁 write 、 edit 和 web_artifacts.build 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "那是工具强制执行的硬关卡，不是请模型遵守的规则。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而那份计划也不是随口一句话。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "plan.md 规定了 data_plan.markdown 的确切格式：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而且它会被**逐字**持久化到 .harness/plan.json 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Muse VM 上实际的那份长这样：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "一份配色盘。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "一组字体比例。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "一段情境描述：*\"Neo wants to check a file in the neo01 clone Muse just downloaded on his phone, without firing off one shell command at a time.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**Meta 在生成设计简报。**提示词树里有一份 visual_design_cards.md 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "构建器在写第一行 CSS 之前，就已经被交给了一整套设计系统。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "来自 plan.md ：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "A source that fails two real attempts through different paths is settled: record it as skipped or blocked and move on.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "以及来自常驻规则：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Do not hard-code it or seed sample rows the user did not ask for.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Do not resolve partial dates, quantify qualitative preferences, or auto-populate synthetic plans, logs, history, totals, or counts.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这两行合起来是一份**产品完整性规范**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Meta 在工程上防范的失败模式不是“代理不会写代码”，而是“代理捏造了看似合理的数据，而用户信了”。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "构建器被要求*证明效果，而不是证明存在*——用 --fill 填入一个唯一标记，或者在前后各读一次计数——因为一个看起来对但其实错的 Space，比没有 Space 更糟。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "四个阶段底下是一个 Rust crate， hatch_spaces::build_pipeline::build_space 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "可执行文件被 strip 过了，但阶段名称存活在字符串表里，而且完全就是你猜到的样子：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "十三个阶段。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "每个都有一个形式为 web_artifact_build_{stage}_failed 的失败码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "有意思的那些部分的 TypeScript 实现一起放在 /opt/hatch/skills/spaces/ts-runtime/ ：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "| 关注点 | 文件 |↵|---|---|↵| 客户端打包器 | sdk/src/build.ts |↵| 服务端动作校验器 | worker/src/validate-server-actions-cli.ts |↵| 客户端校验器 | worker/src/validate-client.ts |↵| 特权契约提取 | worker/src/extract-privileged-contracts-cli.ts |↵| Drizzle 迁移器 | worker/src/migrate-cli.ts |↵| Playwright 审计 | worker/src/playwright-audit.ts |↵| CVM 打包器 | cvm/src/build-cvm-client.ts |",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "整条流程，端到端：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "里面有两件事值得注意。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "** collaborator_review ** 是一个我完全没有文档的阶段，它位于打包客户端和产出 CVM 套件之间。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "名字听起来像是有个模型在审阅构建出来的成品。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我没有追下去。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "** cloudflare_share_bundle ** 是最后一个阶段，也是唯一一个跟“Space 能不能跑”无关的阶段。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "它存在的目的是产出一份可以发布的快照。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "一个 fullstack Space 会以 worker 的形式由 daemon 启动，加载 server/dist/actions.js ，并通过 **stdin 与 FD 3 讲 NDJSON**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "帧有 ready 、 data 、 end 、 error 、 invalidate_queries 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "环境变量带着 HATCH_SPACE_DIR 、 HATCH_SPACE_SLUG 、 HATCH_ACTION_PROTOCOL_FD 、 HATCH_SPACE_INFERENCE_SOCKET 、 HATCH_SPACE_PRIVILEGED_SOCKET 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而交给每个动作的那个 ctx 对象：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "构建器提示词里有两条规则值得引用，因为它们显示出这个平台有多少是护栏而不是功能：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "ctx.inference.complete(prompt, {schema}) is the only sanctioned way to run a model in a Space — no client-side ML, no downloaded weights, no third-party inference API, no heuristic stand-in.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "React Query is SDK-owned — spaceQueryClient is mandatory; validate-client.ts rejects new QueryClient(...) and star-imports.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这是整个调查里最好的一件东西，而我想给它足够的篇幅。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "sdk/src/build.ts 是用这段话开启客户端打包器的：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "请再读一次。**Meta 写了一段直接对代理说的注释，解释为什么代理不该移除这道守门。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这不常见，而且非常漂亮。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "大多数用来防范代理行为偏差的护栏，要么是默默强制，要么是指望模型会配合。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这一道却说：*我知道你会试，我知道你会觉得删掉这个检查很聪明，这是为什么它不会有效果，以及你该做的是什么。*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "那道守门就是 HATCH_SPACES_BUILD_DRIVER !== \"1\" 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "它只是一个环境变量。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而由于我当时是以 root 跑在 daemon 自己的容器里的，我可以直接设它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"这是一道正确性护栏，不是安全边界\"}↵那段注释说得很直白：*\"Running the build by hand compiles source but does NOT migrate, verify, register, or deploy anything, so your changes never reach the live web artifact.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "你会拿到 client/dist 和 server/dist 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "你**不会**拿到已套用的迁移、没有 .space-build/ 、没有 CVM 套件、没有特权契约提取、没有图标选择、没有 Playwright 审计、没有注册。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这道守门存在的目的，是阻止一个善意的代理交付一个半成品 Space 却浑然不觉。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "它不是在阻止我。**容器里的 root 一个 export 就能越过它。**↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这个区别很重要，因为它就是守门和墙之间的差别——而我会回到这上面来说这是哪一种。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我去找那面墙了，因为一道能被 export 越过的守门不是墙。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "目录是**远程 Postgres**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "没有本地的 Postgres 可执行文件、没有数据目录、没有 socket。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "spaces.spaces 存放着 space_slug 、 space_root_path 、 current_build_id 、 construction_status 、 source='local' 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "凭证通过 Unix socket 由 authd 解析。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "daemon 的 HTTP API 由*信任级别*做 ACL 管控。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我对 /run/hatch/noded/http-api.sock 的请求被重置，而可执行文件里带着这些拒绝用语：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "还有一个只读的 SQL 外观层， muse.db ：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"accepts exactly one SELECT statement\"* … *\"data-changing statements are not allowed inside muse.db\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "所以代理是*被设计来*读这个目录的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "它们不是被设计来写它的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而写入是办得到的—— insert into spaces.spaces 的 SQL 就在可执行文件里，而且我手上有凭证。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我没有做，而理由值得说出来，因为那也是你不该做的理由。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"我为什么停下来\"}↵我本来可以直接写下那一行目录记录。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "那会产生一个出现在 Library 里、却以难以排查的方式行为异常的 Space——因为让 Space 真正*运作*的那套机制住在 register 阶段，而手动跑的构建流程会跳过它：生成的特权契约、已套用的迁移、审计、版本历史、 construction_status 生命周期。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "目录会对一个从未被验证的东西标记“succeeded”。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "那不是黑客行为。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "那是加上几个步骤的破坏而已。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "每一个要发布的 Space 都得通过一次 Playwright 审计。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这是我自己那个文件浏览器的真实报告：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "四秒。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "一次导航。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "然后是一份读起来像安全审查、而不是冒烟测试的报告。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "值得注意的地方：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**ARIA 快照是整件事的核心。**审计是用*无障碍名称*去定位元素——它读的是无障碍树，不是 DOM。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这就是为什么模板会告诉构建器：*\"Name every control you render.",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "The audit addresses an element by its accessible name.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "一个没有名字的按钮不是样式问题。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "它是一个审计无法定位、因此也无法验证的元素。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**出口封锁默认开启，而且在传输层强制执行。** transport_ledger_active: true 、 egress_lockdown: true ，然后是一份页面发出的每一个连接的完整账本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "unexplained_transport_hosts: [] ——页面只做了两个连接，两个都是到抓取用的测试工具，没有别的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "external_blocked: { \"count\": 0 } 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**390px 底下 overflow_px: 0 。**触控优先不是建议，是被强制的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "构建器提示词说得很明确：*\"touch comes first (often there is no hover)\"* 和 *\"phone width must work without horizontal scroll.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "** interactive_nodes: 46 **——而报告里有各自独立的分类： unreachable_controls 、 clipped 、 broken_images 、 text_issues 、 console_errors 、 external_fetch_failures 、 blocked_affordances 、 blocked_requests 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"这道审计其实是为了什么\" icon=\"🔍\"}↵它不是截图比对。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "也不是快照测试。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "它是一道**无障碍与出口的符合性关卡**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Space 必须能靠名字被操作、在手机宽度下可读，并且可证明它没有在跟不该联系的人说话。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "那比“它渲染得出来”高出一大截，而这个门槛恰好会让生成出来的应用变得*更好*——因为一个每个控件都有名字的应用，就是一个屏幕阅读器能用、测试能驱动的应用。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "另外注意 verify.md 的最后一行：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"For a creation, drive each kind of control or flow once… Prove effects, not presence: --fill a unique marker, or read a count before and after.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "审计不会检查按钮是否存在。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "它检查的是**那个按钮有没有做事**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Space 是能碰到宿主的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这正是 Space 的全部意义——它是一个能对真实文件做真实事情的网页应用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而这个机制很干净。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "你在 server/src/privileged.ts 里声明能力：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "接着构建流程会从中生成一份可移植的描述符：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而 worker 会在它的 ready 帧里广播每个动作被允许调用哪些契约。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "动作声明契约，然后调用 ctx.executePrivileged 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "故事转折就在这里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "vm-terminal 那个 Space——Muse VM 上的浏览器终端——在自己的构建过程中发现，**特权文件系统访问被关在这个 Space 自己的文件夹里。**它的源码里就写着这件事，在一段不是我写的、Meta 也没放进变更记录的注释里：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"privileged invocations are filesystem-jailed to this Space's own folder under /home/hatch (verified during the build: ls ~ shows only workspace/ts-spaces/vm-terminal), so a command run here could never reach the user's real home directory or the neo01 clone.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "所以那个终端碰不到文件系统。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而它选的解法是整个平台里最有趣的一行：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"the startCommand action spawns an agent task on the real VM that runs a server-generated script verbatim.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "ctx.agent.spawnTask(message, { expectsAction: \"<actionName>\" }) 会启动一个**分离的 Muse 代理**，让它跑在真实机器上，并且通过调用一个 Space 动作把结果写回来。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "请仔细读完那句话，因为那正是整个系统的形状：",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Space 碰不到宿主。↵Space 可以请一个代理去碰。↵代理是通过 UI 用的同一道有类型的动作边界写回来的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**代理是一个运行时的基本元素，不是一个功能。**它是一个被沙箱化的网页应用获取能力的管道，而文件浏览器读你真实家目录时用的也是同一个基本元素，因为特权牢笼同样挡住了那件事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "neo01-file-browser 用 agent-read.mjs 解决同一个问题，然后在代理返回*之后*重新套用安全规则—— finishAgentRead 用 zod 重新校验内容，把受保护的内容降级成元数据，并丢掉受保护的搜索匹配结果。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "代理的输出是喂给第二道校验器的不可信输入。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "而它确实必须如此，因为代理是一个正在读文件系统的语言模型。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"一句话讲完整个平台的形状\"}↵**Space 与宿主之间隔着沙箱，而代理是那座唯一被认可的桥。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "这意味着代理同时是这套架构里最强大、也最不可信的元素。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "Meta 的设计对此的回答是：绝不让代理的输出绕过一道有类型、且经过校验的动作边界。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "我直接问了代理这个问题，因为答案从源码并不显而易见。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "*\"Is it possible to develop and deploy space app from opencode to muse and completely by pass muse\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "答案分成三块，而这三块是不同的边界。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    },
+    {
+      "text": "**开发——可以，没有障碍。**整棵源码树就是 ~/workspace/ts-spaces/<slug>/ 里的文件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "i-let-an-agent-read-metas-agent-factory",
+        "title": "我让一个代理读懂了 Meta 的代理工厂",
+        "url": "/zh-CN/blog/i-let-an-agent-read-metas-agent-factory/"
+      }
+    }
+  ],
+  "hasMore": true,
+  "totalCount": 308
+}

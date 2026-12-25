@@ -1,0 +1,1207 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>我讓一個代理讀懂了 Meta 的代理工廠 - Decoding Digital Anomalies</title><meta name="description" content="Meta 的 Muse 隨附 59 個內建技能，放在一個代理隨時查詢的目錄裡——而那份清單讀起來像一份沒人看過的產品策略：房貸比較、企業財務、廣告投放、店務營運，以及一套由 Stripe Link 撐底的消費能力。其中 18 個刻意被排除在預設提示詞之外，包括七個 Business 技能裡的六個，以及那個帶著 Meta 自家 schema 共 184 張資料表的那一個。我把整份目錄讀完了。這裡面有什麼、格式怎麼運作，以及它透露了 Meta 認為它的使用者是誰。"><meta property="og:title" content="我讓一個代理讀懂了 Meta 的代理工廠 - Decoding Digital Anomalies"><meta property="og:description" content="Meta 的 Muse 隨附 59 個內建技能，放在一個代理隨時查詢的目錄裡——而那份清單讀起來像一份沒人看過的產品策略：房貸比較、企業財務、廣告投放、店務營運，以及一套由 Stripe Link 撐底的消費能力。其中 18 個刻意被排除在預設提示詞之外，包括七個 Business 技能裡的六個，以及那個帶著 Meta 自家 schema 共 184 張資料表的那一個。我把整份目錄讀完了。這裡面有什麼、格式怎麼運作，以及它透露了 Meta 認為它的使用者是誰。"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-19T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-19T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/zh-TW/2026/12/fifty-nine-skills-muse-agent-catalogue/"><meta property="og:image" content="https://neo01.com/og/posts/2026/12/fifty-nine-skills-muse-agent-catalogue.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="我讓一個代理讀懂了 Meta 的代理工廠 - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"我讓一個代理讀懂了 Meta 的代理工廠","name":"我讓一個代理讀懂了 Meta 的代理工廠","url":"https://neo01.com/zh-TW/2026/12/fifty-nine-skills-muse-agent-catalogue/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/zh-TW/2026/12/fifty-nine-skills-muse-agent-catalogue/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"Meta 的 Muse 隨附 59 個內建技能，放在一個代理隨時查詢的目錄裡——而那份清單讀起來像一份沒人看過的產品策略：房貸比較、企業財務、廣告投放、店務營運，以及一套由 Stripe Link 撐底的消費能力。其中 18 個刻意被排除在預設提示詞之外，包括七個 Business 技能裡的六個，以及那個帶著 Meta 自家 schema 共 184 張資料表的那一個。我把整份目錄讀完了。這裡面有什麼、格式怎麼運作，以及它透露了 Meta 認為它的使用者是誰。","datePublished":"2026-12-19T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/12/fifty-nine-skills-muse-agent-catalogue.jpg"],"keywords":["Agentic AI","Meta","OpenCode"],"articleSection":["AI"],"inLanguage":"zh-TW"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/zh-TW/"},{"@type":"ListItem","position":3,"name":"AI","item":"https://neo01.com/zh-TW/categories/ai/"},{"@type":"ListItem","position":4,"name":"我讓一個代理讀懂了 Meta 的代理工廠","item":"https://neo01.com/zh-TW/2026/12/fifty-nine-skills-muse-agent-catalogue"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/12/fifty-nine-skills-muse-agent-catalogue/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/12/fifty-nine-skills-muse-agent-catalogue/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/12/fifty-nine-skills-muse-agent-catalogue/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/12/fifty-nine-skills-muse-agent-catalogue/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/12/fifty-nine-skills-muse-agent-catalogue/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="我讓一個代理讀懂了 Meta 的代理工廠 - Decoding Digital Anomalies"><meta name="twitter:description" content="Meta 的 Muse 隨附 59 個內建技能，放在一個代理隨時查詢的目錄裡——而那份清單讀起來像一份沒人看過的產品策略：房貸比較、企業財務、廣告投放、店務營運，以及一套由 Stripe Link 撐底的消費能力。其中 18 個刻意被排除在預設提示詞之外，包括七個 Business 技能裡的六個，以及那個帶著 Meta 自家 schema 共 184 張資料表的那一個。我把整份目錄讀完了。這裡面有什麼、格式怎麼運作，以及它透露了 Meta 認為它的使用者是誰。"><meta name="twitter:image" content="https://neo01.com/og/posts/2026/12/fifty-nine-skills-muse-agent-catalogue.jpg"><meta name="twitter:image:alt" content="我讓一個代理讀懂了 Meta 的代理工廠 - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>解碼數位異象</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/" class="header-nav-link active" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>工具</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>關於</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="搜索" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/12/fifty-nine-skills-muse-agent-catalogue/" class="lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-CN/2026/12/fifty-nine-skills-muse-agent-catalogue/" class="lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="分類" data-astro-cid-r2kgrbk2><a href="/zh-TW/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-TW/categories/architecture/" class="header-category-link" title="架構" data-astro-cid-r2kgrbk2>架構</a><a href="/zh-TW/categories/cybersecurity/" class="header-category-link" title="網路安全" data-astro-cid-r2kgrbk2>網路安全</a><a href="/zh-TW/categories/development/" class="header-category-link" title="開發" data-astro-cid-r2kgrbk2>開發</a><a href="/zh-TW/categories/misc/" class="header-category-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/zh-TW/" class="drawer-nav-link active" data-astro-cid-bi27l4kv>Blog</a><a href="/zh-TW/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>工具</a><a href="/zh-TW/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>關於</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>分類</div><nav class="header-categories-nav" aria-label="分類" data-astro-cid-r2kgrbk2><a href="/zh-TW/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-TW/categories/architecture/" class="drawer-nav-link" title="架構" data-astro-cid-r2kgrbk2>架構</a><a href="/zh-TW/categories/cybersecurity/" class="drawer-nav-link" title="網路安全" data-astro-cid-r2kgrbk2>網路安全</a><a href="/zh-TW/categories/development/" class="drawer-nav-link" title="開發" data-astro-cid-r2kgrbk2>開發</a><a href="/zh-TW/categories/misc/" class="drawer-nav-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/12/fifty-nine-skills-muse-agent-catalogue/" class="drawer-lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-CN/2026/12/fifty-nine-skills-muse-agent-catalogue/" class="drawer-lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">我讓一個代理讀懂了 Meta 的代理工廠</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-12-19T00:00:00.000Z">12/19/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/ai" class="_categoryTag_yeftz_37">AI</a></div><div class="_tags_yeftz_51"><a href="/zh-TW/tags/agentic-ai/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Agentic AI</a><a href="/zh-TW/tags/meta/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Meta</a><a href="/zh-TW/tags/opencode/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#OpenCode</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1 _singleTab_qdbud_57 _active_qdbud_51" data-tab="toc" aria-pressed="true">目錄</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-catalogue" data-toc-link="the-catalogue">The Catalogue</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#meta-是怎麼分類的" data-toc-link="meta-是怎麼分類的">Meta 是怎麼分類的</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-is-not-in-the-prompt" data-toc-link="what-is-not-in-the-prompt">What Is Not in the Prompt</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#那個不是領域的技能" data-toc-link="那個不是領域的技能">那個不是領域的技能</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-format" data-toc-link="the-format">The Format</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#availability-這張表" data-toc-link="availability-這張表">availability 這張表</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#標題常常不是名字" data-toc-link="標題常常不是名字">標題常常不是名字</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#那兩個不對稱的目錄" data-toc-link="那兩個不對稱的目錄">那兩個不對稱的目錄</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#two-trees" data-toc-link="two-trees">Two Trees</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#路由規則藏在說明裡" data-toc-link="路由規則藏在說明裡">路由規則藏在說明裡</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#你自己的那棵樹" data-toc-link="你自己的那棵樹">你自己的那棵樹</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-one-that-isnt-a-domain" data-toc-link="the-one-that-isnt-a-domain">The One That Isn’t a Domain</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#skills-are-instructions-not-code" data-toc-link="skills-are-instructions-not-code">Skills Are Instructions, Not Code</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-the-catalogue-says" data-toc-link="what-the-catalogue-says">What the Catalogue Says</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-id-actually-tell-you" data-toc-link="what-id-actually-tell-you">What I’d Actually Tell You</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-vocabulary-is-the-product" data-toc-link="the-vocabulary-is-the-product">The Vocabulary Is the Product</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>Muse 的 VM 上有一個目錄，裡面有 59 個子目錄，而每一個都是代理會的一件事。</p>
+<p>我讀這個平台讀了好幾個禮拜——先是<a href="/zh-TW/2026/10/the-free-computer-muse-and-the-agentic-vm/">那台機器</a>，然後是<a href="/zh-TW/2026/12/i-let-an-agent-read-metas-agent-factory/">在上面蓋東西的那座工廠</a>——卻從來沒看過這個。它一直都在那裡，在 <code>/opt/muse/skills/</code>，一行一個能力，而我直接走過去了。</p>
+<p>接下來是整份目錄，每個技能附上它自己那一行說明，以及 Meta 把它歸進哪個類別。說明文字是 Meta 自己的原文，我只截了第一個子句。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>技能</th><th>類別</th><th>它做什麼</th></tr></thead><tbody><tr><td><code>advertising-campaigns</code></td><td>Business</td><td>規劃、推出並改善付費廣告，從商業目標與受眾，一路到創意、預算與成效分析</td></tr><tr><td><code>business-brief</code></td><td>Business</td><td>針對單一商家的一份短簡報：一個有日期的發現，加上一個下一步</td></tr><tr><td><code>business-finance</code></td><td>Finance</td><td>對帳、製作與寄送發票、追蹤款項</td></tr><tr><td><code>custom-connector-setup</code></td><td>Learning and customization</td><td>透過 API 或 MCP 連上 Muse 沒有內建的服务，並存成可重用的技能</td></tr><tr><td><code>customer-outreach</code></td><td>Business</td><td>規劃並寄送經過同意的 email、SMS 與電子報外發，再衡量成效</td></tr><tr><td><code>device-data</code></td><td>Personal planning</td><td>讀取 Muse 儲存區裡快取的聯絡人與行事曆事件，並刪掉本機副本</td></tr><tr><td><code>documents</code></td><td>Work and knowledge</td><td>讀取、撰寫與修訂文件、PDF、試算表與簡報</td></tr><tr><td><code>email-management</code></td><td>Communication</td><td>從正確的信箱裡收發、分類與草擬郵件</td></tr><tr><td><code>event-tickets</code></td><td>Travel and local plans</td><td>找到對的活動與座位，以實際到手總價比較一手與轉售票，然後買下、轉讓或轉售</td></tr><tr><td><code>experience-booking</code></td><td>Travel and local plans</td><td>找出並預訂目的地要做的事：導覽、一日遊、課程、景點門票</td></tr><tr><td><code>file-hosting</code></td><td>Work and knowledge</td><td>把檔案放到對的人打得開的地方，並回傳一個安全連結</td></tr><tr><td><code>financial-planning</code></td><td>Finance</td><td>編預算、測試一筆消費買不買得起，或規劃還債</td></tr><tr><td><code>fitness-tracking</code></td><td>Health and fitness</td><td>對照使用者的目標，檢視活動量、睡眠、恢復與身體量測的變化</td></tr><tr><td><code>flight-booking</code></td><td>Travel and local plans</td><td>為指定的艙等找到並預訂最完整的航班，以經核實的總價與飛行時間為準</td></tr><tr><td><code>flight-tracking</code></td><td>Travel and local plans</td><td>查航班即時狀態，並監控已預訂的行程，看有沒有值得處理的班次、登機口與票價變動</td></tr><tr><td><code>food-ordering</code></td><td>Shopping</td><td>點一份餐點外送或自取</td></tr><tr><td><code>forget</code></td><td><strong>Privacy</strong></td><td>移除使用者明確要求 Muse 忘記的資訊，從記憶到任何可能把它帶回來的工作</td></tr><tr><td><code>form-design</code></td><td>Creation</td><td>設計或修訂表單與問卷，問題清楚、填答路徑經過測試、答案讀得回來</td></tr><tr><td><code>generate_podcast</code></td><td>Media</td><td>蒐集、寫稿並製作一集 podcast，可用一個或多個聲音，再依使用者授權的範圍交付、發布或排程</td></tr><tr><td><code>goals</code></td><td>Personal planning</td><td>協助使用者建立並達成目標的指引</td></tr><tr><td><code>groceries</code></td><td>Shopping</td><td>列購物清單並採買雜貨與居家必需品，外送或自取，含每週補貨與一道菜的備料</td></tr><tr><td><code>health-review</code></td><td>Health and fitness</td><td>把健康紀錄與近期變化成一份摘要，供就診時向醫師提問</td></tr><tr><td><code>home-control</code></td><td>Home</td><td>控制居家裝置與例行作業、查看錄下的攝影機事件，並確認每次變更都到位</td></tr><tr><td><code>home-search</code></td><td>Home</td><td>找出並比較要買或要租的房子，然後安排看屋或預約導覽</td></tr><tr><td><code>hotel-booking</code></td><td>Travel and local plans</td><td>以整段住宿總價比較各訂房網站、平台與短租，再訂下選定的房價</td></tr><tr><td><code>image-search</code></td><td>Creation</td><td>以文字查詢網路，取得圖片 URL 與來源頁面</td></tr><tr><td><code>knowledge-organization</code></td><td>Work and knowledge</td><td>在 Notion、Evernote、Google Docs 與 Drive 裡找出、加入並整理筆記與文件</td></tr><tr><td><code>live-page-checks</code></td><td>Shopping</td><td>先讀取商品頁來確認現價、庫存與可購狀態，只有讀不到才啟動即時瀏覽器</td></tr><tr><td><code>marketplaces</code></td><td>Shopping</td><td>在二手市集買賣或估價二手貨，附上安全的面交方式與有保障的付款</td></tr><tr><td><code>media-library</code></td><td>Media</td><td>搜尋並檢視使用者的照片圖庫，包含已連接裝置的相簿</td></tr><tr><td><code>meeting-follow-up</code></td><td>Communication</td><td>把會議的筆記、逐字稿或錄音變成決策、有明確負責人的待辦事項，以及復盤</td></tr><tr><td><code>messaging</code></td><td>Communication</td><td>用使用者自己的帳號——WhatsApp、Messenger、Slack——傳訊息給別人，並把對話一路帶到結果</td></tr><tr><td><code>mortgage-comparison</code></td><td>Finance</td><td>在相同前提下比較房貸方案：利率、APR、手續費與每月負擔並排對照</td></tr><tr><td><code>muse-early-access</code></td><td>Learning and customization</td><td>關於 Muse 早期_access 計畫的問題、申請加入、查詢與撤回</td></tr><tr><td><code>muse-feedback</code></td><td>Learning and customization</td><td>向 Muse 團隊提交意見與功能需求——每當代理撞上能力缺口時主動提出一次</td></tr><tr><td><code>muse_db</code></td><td>Work and knowledge</td><td>查閱以資料庫支撐的 Muse 紀錄，用於診斷與跨表追蹤</td></tr><tr><td><code>music-discovery</code></td><td>Media</td><td>找到正確的錄音、推薦音樂、建立或更新播放清單，並在指定裝置開始播放</td></tr><tr><td><code>place-discovery</code></td><td>Travel and local plans</td><td>找出並比較可去的地方，附經核實的地點、營業時間與地圖</td></tr><tr><td><code>proactive-work</code></td><td>Personal planning</td><td>主代理的一份私人副本，在使用者沒要求的情況下替他工作，並交回一個結果</td></tr><tr><td><code>remember-products</code></td><td>Shopping</td><td>記住使用者要你保存的商品，並管理他的商品清單</td></tr><tr><td><code>restaurant-reservations</code></td><td>Travel and local plans</td><td>找到真的有位子的餐廳，再透過餐廳自己的訂位管道或訂位平台訂位、更改或取消</td></tr><tr><td><code>scheduling</code></td><td>Communication</td><td>找出跨人與跨時區都可行的時間，再下保留、發出邀請、分享預約連結或完成訂位</td></tr><tr><td><code>self-awareness</code></td><td>Learning and customization</td><td>把關於自身的回答建立在代理的真實檔案系統上——它是誰、知道什麼、遵循哪些規則</td></tr><tr><td><code>share-ideas</code></td><td>Communication</td><td>發布可重用的原生 Muse Idea，但絕不主動提起</td></tr><tr><td><code>shopping</code></td><td>Shopping</td><td>除雜貨以外的任何商品問題：搜尋、反向圖片搜尋、比較、購買、試穿、現金回饋</td></tr><tr><td><code>smb-product-shots</code></td><td>Business</td><td>把使用者要賣的東西的照片修得更好看，用於他的店鋪、刊登或 Instagram</td></tr><tr><td><code>social-content-performance</code></td><td>Business</td><td>使用者擁有或管理的社群帳號，自然內容的表現如何</td></tr><tr><td><code>social-publishing</code></td><td>Business</td><td>以該帳號自己的語氣，為使用者管理的帳號撰寫貼文</td></tr><tr><td><code>spoken-audio</code></td><td>Media</td><td>傳送語音訊息，或為 artifact 或排程任務配音，輸出成音訊檔</td></tr><tr><td><code>store-operations</code></td><td>Business</td><td>經營線上商店的商品目錄、庫存、訂單、退款與出貨</td></tr><tr><td><code>subscription-status</code></td><td>Finance</td><td>回答關於使用者 Muse 訂閱、方案、用量、token 與重設時間的問題</td></tr><tr><td><code>task-management</code></td><td>Work and knowledge</td><td>在使用者自己的待辦工具（Todoist、Asana、Linear、Google Tasks）裡收錄、整理與更新任務</td></tr><tr><td><code>transcribe-recordings</code></td><td>Media</td><td>以有界區塊轉錄音訊或影片，中斷後能續做而不必從頭來</td></tr><tr><td><code>translation</code></td><td>Writing</td><td>為目標讀者翻譯文字、文件或影片，保留原意與可用格式</td></tr><tr><td><code>trip-planning</code></td><td>Travel and local plans</td><td>規劃一趟可行的旅程，集中在同一份活的行程表，協調航班、住宿、交通、用餐與活動</td></tr><tr><td><code>trip-transport</code></td><td>Travel and local plans</td><td>比較並預訂租車、火車、渡輪、巴士、單車與機場接送</td></tr><tr><td><code>wearables-comms</code></td><td>Communication</td><td>從使用者的眼鏡撥打電話或發送簡訊，並調整它通知電話與簡訊的方式</td></tr><tr><td><code>wide-research</code></td><td>Work and knowledge</td><td>針對多個彼此獨立的輸入做廣泛平行研究，產出共用的結構</td></tr><tr><td><code>workout-planning</code></td><td>Health and fitness</td><td>設計一份實務的訓練或健身計畫，並依已完成的課表、強度與恢復狀況調整</td></tr></tbody></table>
+<p>再讀一次，慢慢讀，然後告訴我它說了什麼。</p>
+<p>裡面有 <code>mortgage-comparison</code>。還有 <code>business-finance</code>，而它的真實標題是 <strong>「Bookkeeping and Invoicing」</strong>——它根本不做財務，它做的是對帳與催款。還有 <code>advertising-campaigns</code>、<code>customer-outreach</code>、<code>store-operations</code>、<code>smb-product-shots</code>。還有 <code>shopping</code>，裡面有現金回饋與試穿。還有 <code>forget</code>，被歸在一個叫 <code>Privacy</code> 的類別下。還有 <code>self-awareness</code>。還有 <code>workout-planning</code> 緊挨著 <code>wide-research</code>。</p>
+<p>**那不是一份聊天機器人的功能清單。**那是一個產品決策，被渲染成 59 個目錄名稱。</p>
+<p>這篇文章就是那份目錄裡有什麼、格式怎麼運作，以及它透露了 Meta 認為它的使用者是誰。</p>
+<hr>
+<h2 id="the-catalogue">The Catalogue</h2>
+<p>VM 上的系統提示詞對這個目錄只有一句話，而這句話值得讀，因為它把整個生命週期都講完了：</p>
+<blockquote>
+<p><em><code>/opt/muse/skills/</code>：系統技能，唯讀，且每次部署都會被替換。</em></p>
+</blockquote>
+<p>唯讀。每次部署都替換。這就是 Meta 發佈技能的全部故事：映像檔被重新建置，目錄在你腳底下被換掉，你無法編輯它。</p>
+<p>再往下幾行：</p>
+<blockquote>
+<p><em><code>~/workspace/custom-skills/</code>：為這個使用者保存的自訂技能。</em></p>
+</blockquote>
+<p>兩棵樹。一棵是 Meta 的，唯讀而且短命。另一棵是你的，而且會留下。</p>
+<p>先把第一棵樹的形狀講準，因為形狀就是重點：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> find</span><span style="color:#9ECBFF"> /opt/muse/skills/</span><span style="color:#79B8FF"> -mindepth</span><span style="color:#79B8FF"> 1</span><span style="color:#79B8FF"> -maxdepth</span><span style="color:#79B8FF"> 1</span><span style="color:#79B8FF"> -type</span><span style="color:#9ECBFF"> d</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> wc</span><span style="color:#79B8FF"> -l</span></span>
+<span class="line"><span style="color:#B392F0">59</span></span>
+<span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> find</span><span style="color:#9ECBFF"> /opt/muse/skills/</span><span style="color:#79B8FF"> -type</span><span style="color:#9ECBFF"> f</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> wc</span><span style="color:#79B8FF"> -l</span></span>
+<span class="line"><span style="color:#B392F0">445</span></span>
+<span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> find</span><span style="color:#9ECBFF"> /opt/muse/skills/</span><span style="color:#79B8FF"> -mindepth</span><span style="color:#79B8FF"> 1</span><span style="color:#79B8FF"> -maxdepth</span><span style="color:#79B8FF"> 1</span><span style="color:#9ECBFF"> !</span><span style="color:#79B8FF"> -type</span><span style="color:#9ECBFF"> d</span></span>
+<span class="line"><span style="color:#E1E4E8">(</span><span style="color:#B392F0">無輸出——最上層沒有散落的檔案</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>**59 個目錄。445 個檔案。最上層一個散落檔案都沒有。**這棵樹裡的每一樣東西都屬於某個技能。</p>
+<p>然後是分布。大多數技能是兩個檔案。少數帶著一個 <code>references/</code> 目錄放補充資料。三個有 <code>manifest.yaml</code>。幾個會附上程式碼。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>形狀</th><th>數量</th><th>例子</th></tr></thead><tbody><tr><td>只有 <code>SKILL.md</code> + <code>skill.yaml</code></td><td>~40</td><td><code>business-finance</code>、<code>groceries</code>、<code>translation</code>、<code>wide-research</code></td></tr><tr><td>加上 <code>references/</code></td><td>15</td><td><code>flight-tracking</code>、<code>trip-planning</code>、<code>email-management</code></td></tr><tr><td>加上 <code>manifest.yaml</code></td><td>3</td><td><code>flight-booking</code>、<code>hotel-booking</code>、<code>spoken-audio</code></td></tr><tr><td>加上 <code>scripts/</code> 或 <code>bin/</code></td><td>5</td><td><code>business-brief</code>、<code>documents</code>、<code>shopping</code>、<code>generate_podcast</code>、<code>custom-connector-setup</code></td></tr><tr><td>加上 <code>templates/</code></td><td>1</td><td><code>custom-connector-setup</code></td></tr></tbody></table>
+<p>然後是那個讓我停下來的數字：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> wc</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> /opt/muse/skills/</span><span style="color:#79B8FF">*</span><span style="color:#9ECBFF">/SKILL.md</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> tail</span><span style="color:#79B8FF"> -1</span></span>
+<span class="line"><span style="color:#B392F0">457071</span><span style="color:#9ECBFF"> total</span></span></code></pre>
+<p>**457,071 位元組的指令。**而且分佈極不平均：<code>shopping</code> 一個就 77,150 位元組、745 行。<code>hotel-booking</code> 是 20,513。<code>subscription-status</code> 是 1,522、23 行。</p>
+<p>最大的和最小的之間差了 <strong>51 倍</strong>。光是 <code>shopping</code> 一個技能就佔了整個語料的 <strong>16.9%</strong>。那是 745 行關於怎麼買東西的指令。</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>為什麼尺寸落差才是重點</p><div class="admonition-content"><p><code>subscription-status</code> 是 23 行，它只是一個狀態讀取器。<code>shopping</code> 是 745 行，而且它不是灌水的——它涵蓋了目錄搜尋、結果解析、結果 widget、瀏覽器結帳、現金回饋比較、優惠搜尋、送禮規劃、社群購物連結、虛擬試穿，以及一個商品圖片腳本。</p><p>Meta 自己的系統提示詞說：<em>「不要硬編碼，也不要植入使用者沒有要求的範例資料。」<em>而 shopping 技能以一種幾乎好笑的方式遵守了這條——745 行關於如何正確地買一件商品的指令，因為代理預期要</em>真的把它買下來</em>。</p><p>一個技能多大，告訴你 Meta 對代理在無人複查的情況下做那件事有多少信任。</p></div></div>
+<h3 id="meta-是怎麼分類的">Meta 是怎麼分類的</h3>
+<p>每個技能都帶著一個 <code>category</code>，而 Meta 自己的分類法比我憑直覺分組更有意義——因為我會憑直覺分，而 Meta 是照著它在賣什麼來分的。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>類別</th><th>技能數</th><th>在預設提示詞裡</th><th>被排除</th></tr></thead><tbody><tr><td>Travel and local plans</td><td>9</td><td>9</td><td>0</td></tr><tr><td><strong>Business</strong></td><td><strong>7</strong></td><td><strong>1</strong></td><td><strong>6</strong></td></tr><tr><td>Communication</td><td>6</td><td>5</td><td>1</td></tr><tr><td>Shopping</td><td>6</td><td>6</td><td>0</td></tr><tr><td>Work and knowledge</td><td>6</td><td>3</td><td>3</td></tr><tr><td>Media</td><td>5</td><td>5</td><td>0</td></tr><tr><td>Finance</td><td>4</td><td>2</td><td>2</td></tr><tr><td>Learning and customization</td><td>4</td><td>3</td><td>1</td></tr><tr><td>Health and fitness</td><td>3</td><td>2</td><td>1</td></tr><tr><td>Personal planning</td><td>3</td><td>2</td><td>1</td></tr><tr><td>Creation</td><td>2</td><td>1</td><td>1</td></tr><tr><td>Home</td><td>2</td><td>1</td><td>1</td></tr><tr><td>Privacy</td><td>1</td><td>1</td><td>0</td></tr><tr><td>Writing</td><td>1</td><td><strong>0</strong></td><td><strong>1</strong></td></tr></tbody></table>
+<p>有兩個類別裡只有一個技能，而且兩個都很意外。</p>
+<p>**<code>Privacy</code> 就是 <code>forget</code>。*<em>不是「隱私」這種主題——而是單一的一個技能，標題是「Forgetting Personal Information」，說明是</em>「移除使用者明確要求 Muse 忘記的資訊，從記憶、從它的副本，以及從任何可能把它帶回來的工作。」*Meta 把刪除本身歸成一個類別，因為在一個會累積你模型的代理裡，刪除是一項第一級能力，不是一個設定開關。</p>
+<p>**<code>Writing</code> 就是 <code>translation</code>。**那就是整個寫作類別。不是一般人理解的那種「寫作」。只有翻譯，沒有別的。</p>
+<p>而那些完全沒有被排除任何技能的類別——<code>Travel and local plans</code>（9 個全在）、<code>Shopping</code>（6 個全在）、<code>Media</code>（5 個全在）、<code>Privacy</code>（1 個全在）——恰恰就是消費者的那一批。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧭</span>我認為這份目錄真正在說的那句話</p><div class="admonition-content"><p>Meta 認為它的使用者是<strong>有一些生活要管理的人</strong>——旅行、雜貨、餐點、門票、影音、購物——而它把這全部放進預設提示詞。</p><p>但那半邊會碰到<strong>錢與工作</strong>的目錄——廣告投放、外展、店務營運、記帳、社群發文、房貸比較——它沒有放。</p><p>七個 <code>Business</code> 技能裡有六個被排除。這不是分類法上的巧合。這是關於要推銷什麼的產品決策。</p></div></div>
+<p>那麼，這裡面哪些是你原本以為個人 AI 代理會附帶的？</p>
+<p>我選 <code>mortgage-comparison</code> 當「最意外」的答案。它就擺在目錄裡，緊鄰著 <code>flight-tracking</code> 和 <code>groceries</code>，毫無特別標示，仿佛比較房貸跟追蹤航班是同一<em>種</em>事。</p>
+<p>而且它還附帶一套消費能力。<code>shopping</code> 點名十五個連接器，其中就有 <strong>Stripe Link</strong> 和 <strong>Shop Pay</strong>，而 <code>muse_db</code> 裡的 schema 也有 <code>runtime.stripe_link_spend_requests</code>、<code>runtime.checkout_spend_operations</code> 和 <code>runtime.checkout_spend_checkpoints</code>。</p>
+<p>代理可以完成一筆購買。Meta 連收據軌跡都做好了。</p>
+<hr>
+<h2 id="what-is-not-in-the-prompt">What Is Not in the Prompt</h2>
+<p>每個技能的 <code>skill.yaml</code> 都有一個叫 <code>include_in_prompt</code> 的布林值。我第一次寫這篇文章時寫道：*「半個 megabyte 塞不進上下文視窗，所以一定有某個機制決定什麼時候載入。」*這就是它實際上決定的東西。</p>
+<p><strong>59 個裡有 41 個是 <code>true</code>。18 個是 <code>false</code></strong>——而這個旗標的行為正如其名。<code>false</code> 的技能，它的說明不在預設提示詞裡。代理必須自己去取。</p>
+<p>被排除的那十八個：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>advertising-campaigns        business-brief             business-finance</span></span>
+<span class="line"><span>customer-outreach            form-design                home-search</span></span>
+<span class="line"><span>mortgage-comparison          muse_db                    proactive-work</span></span>
+<span class="line"><span>self-awareness               social-content-performance social-publishing</span></span>
+<span class="line"><span>store-operations             task-management            translation</span></span>
+<span class="line"><span>wearables-comms              wide-research              workout-planning</span></span></code></pre>
+<p>再把這份清單對照類別看一次。<strong>七個 <code>Business</code> 技能裡的六個。<strong>我原本會以為是核心的那兩個跟錢有關的 <code>Finance</code> 技能——<code>mortgage-comparison</code> 和 <code>business-finance</code>。六個 <code>Work and knowledge</code> 裡的三個——包含 <code>muse_db</code> 和 <code>wide-research</code>。唯一</strong>完全沒有</strong>任何技能被排除的類別是 <code>Writing</code>，而它就是 <code>translation</code> 一個。</p>
+<p>然後是那個讓我停下閱讀、回去翻原始檔案的東西：</p>
+<p><strong><code>muse_db</code> 就在那份清單上。</strong></p>
+<p>那個帶著 Meta 控制平面全部 184 張資料表的技能——<code>runtime.messages</code>、<code>agent.sessions</code>、<code>ideas.bandit_arm_state</code>、<code>self_improvement.objective_state</code>——<strong>不在預設提示詞裡</strong>。</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>Meta 刻意不把自家控制平面的 schema 放進預設上下文</p><div class="admonition-content"><p>我第一次寫這篇文章時把這件事講反了。我說那 184 張資料表的 schema*「預設就隨每個使用者一起出貨」<em>。不是的。<code>include_in_prompt: false</code> 代表代理預期要刻意去取它，在它需要跨表追查的那個當下——而它的說明正是這樣寫的：</em>「查閱以資料庫支撐的 Muse 紀錄，用於診斷與跨表追蹤，當專為此設計的產品工具沒有暴露所需狀態時。」*</p><p>這比我原本宣稱的設計更好，也更有意思。代理預設拿到的是<strong>產品工具</strong>，而<strong>schema</strong> 則是當產品工具沒有暴露它需要的狀態時的後備。</p><p>Meta 做了一個對自家控制平面的唯讀 SQL 視窗，出貨了那份地圖，然後選擇不把地圖放進提示詞。代理得先知道它存在才能去要——而它知道的方式，就是 <code>muse.skill_search</code>。</p></div></div>
+<p>實務上的版本，給要在這上面做東西的人：你依賴的某個技能可能不在某個工作階段裡，而這個旗標會告訴你是哪一個。七個 Business 技能裡有六個是 <code>false</code>。如果你在等 Muse 跑一場廣告投放而它就是沒有載入那個技能，那不是代理的 bug。</p>
+<h3 id="那個不是領域的技能">那個不是領域的技能</h3>
+<p>有三個技能根本不是消費能力。<code>custom-connector-setup</code> 教代理如何擴充自己。<code>muse_db</code> 讀 Meta 的資料庫。而 <code>forget</code> 刪除東西。</p>
+<p><code>forget</code> 是我會從頭讀到尾的那一個。它 7,265 位元組、77 行，而且它是整份目錄裡唯一一個失敗模式是<em>摧毀使用者資料</em>的能力。</p>
+<p>它的存在，是因為個人代理會累積記憶，而記憶會累積出錯。<code>~/MEMORY.md</code>、<code>muse.memory_search</code>、<code>muse.memory_explain</code>——還有一個讓代理能放掉某件事的管道。它甚至還帶了一份 <code>references/artifact-inventory.md</code>，因為忘掉一個 Space 的資料跟忘掉一個偏好是兩回事。</p>
+<p>Meta 在一個從不要求許可的代理裡，內建了一套帶著 plan／confirm 關卡的刪除流程。</p>
+<hr>
+<h2 id="the-format">The Format</h2>
+<p>每個技能都是一個目錄。每個目錄都有一個 <code>SKILL.md</code>。而第一件讓我意外的事，是它跟其他每一套代理框架的做法都相反：</p>
+<p><strong>59 個檔案裡沒有任何一個有 YAML frontmatter。</strong></p>
+<p>我每一個都查了：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> for</span><span style="color:#9ECBFF"> f</span><span style="color:#9ECBFF"> in</span><span style="color:#79B8FF"> *</span><span style="color:#9ECBFF">/SKILL.md</span><span style="color:#E1E4E8">; </span><span style="color:#F97583">do</span><span style="color:#B392F0"> head</span><span style="color:#79B8FF"> -1</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$f</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -q</span><span style="color:#9ECBFF"> '^---$'</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "FRONTMATTER: </span><span style="color:#E1E4E8">$f</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">; </span><span style="color:#F97583">done</span></span>
+<span class="line"><span style="color:#E1E4E8">(</span><span style="color:#B392F0">無輸出</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>一個都沒有。58 個以 Markdown 的 <code>#</code> 標題開頭。一個——<code>custom-connector-setup</code>——以一段 HTML 註解區塊開頭。</p>
+<p>中繼資料放在一個<strong>同層的檔案</strong>裡，<code>skill.yaml</code>：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#6A737D"># spoken-audio/skill.yaml</span></span>
+<span class="line"><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">spoken_audio</span></span>
+<span class="line"><span style="color:#85E89D">title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Spoken Audio"</span></span>
+<span class="line"><span style="color:#85E89D">description</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Send the user a voice note or voice message, narrate text for an artifact or scheduled task, or read supplied text aloud as an audio file."</span></span>
+<span class="line"><span style="color:#85E89D">category</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Media"</span></span>
+<span class="line"><span style="color:#85E89D">include_in_prompt</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">availability</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  confidential_vm</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">  needs_speech</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span></code></pre>
+<p>六個鍵，而且這 59 個檔案的鍵頻率是精確的：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>鍵</th><th>出現於</th><th>它是什麼</th></tr></thead><tbody><tr><td><code>name</code></td><td>59</td><td>snake_case 識別碼——是 <code>spoken_audio</code>，不是 <code>spoken-audio</code></td></tr><tr><td><code>title</code></td><td>59</td><td>給人看的標籤</td></tr><tr><td><code>description</code></td><td>59</td><td>一句話，加上引號</td></tr><tr><td><code>include_in_prompt</code></td><td>59</td><td>布林值</td></tr><tr><td><code>availability</code></td><td>59</td><td>一張能力需求對照表</td></tr><tr><td><code>category</code></td><td>57</td><td>分組</td></tr><tr><td><code>features</code></td><td><strong>1</strong></td><td>子能力的對照表——只有 <code>shopping</code> 有</td></tr></tbody></table>
+<p>兩個鍵各缺兩個技能，一個鍵只出現在一個技能裡。這不是任何人会用 linter 強迫的 schema。這是一個長出來的慣例。</p>
+<h3 id="availability-這張表">availability 這張表</h3>
+<p>每個技能都帶著一個 <code>availability:</code> 區塊。共同的鍵是 <code>confidential_vm</code>，在 59 個裡有 53 個是 <code>true</code>。那六個例外才是有意思的：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>技能</th><th>類別</th><th>同時也被排除在提示詞外？</th></tr></thead><tbody><tr><td><code>business-brief</code></td><td>Business</td><td>是</td></tr><tr><td><code>live-page-checks</code></td><td>Shopping</td><td>否</td></tr><tr><td><code>muse-early-access</code></td><td>Learning and customization</td><td>否</td></tr><tr><td><code>muse-feedback</code></td><td>Learning and customization</td><td>否</td></tr><tr><td><code>share-ideas</code></td><td>Communication</td><td>否</td></tr><tr><td><code>smb-product-shots</code></td><td>Business</td><td>否</td></tr></tbody></table>
+<p>還記得 Confidential VM 是什麼嗎：那個讓虛擬機跑在連 Meta 自己都看不進去的硬體上的模式。它在 2026 年稍晚推出，而且不是預設值。</p>
+<p>所以這六個技能<strong>在 Confidential VM 裡不能運作</strong>。其中四個是會把資料交給 Meta 自己的服務的——早期存取、回饋、分享一個 Idea——另外兩個則是會伸進商家線上頁面與帳戶的。Meta 劃的線是：<em>任何會把資料交給 Meta、或會讀取商家即時狀態的東西，都不在 Meta 看不到的地方執行。</em></p>
+<p>那是用 YAML 檔案裡的一個欄位表達出來的安全邊界，在 59 個目錄之中，而且它是整個技能系統裡唯一一個以隱私為由（而非提示詞預算）排除能力的地方。</p>
+<h3 id="標題常常不是名字">標題常常不是名字</h3>
+<p>有十四個技能的 <code>title</code> 並不是把目錄名首字母大寫而已。其中幾個差距很大：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>目錄</th><th>標題</th></tr></thead><tbody><tr><td><code>business-finance</code></td><td><strong>Bookkeeping and Invoicing</strong></td></tr><tr><td><code>knowledge-organization</code></td><td><strong>Notes</strong></td></tr><tr><td><code>email-management</code></td><td><strong>Email</strong></td></tr><tr><td><code>messaging</code></td><td><strong>Messaging Other People</strong></td></tr><tr><td><code>live-page-checks</code></td><td><strong>Price and Stock Checks</strong></td></tr><tr><td><code>wearables-comms</code></td><td><strong>Calls and Texts from Glasses</strong></td></tr><tr><td><code>forget</code></td><td><strong>Forgetting Personal Information</strong></td></tr><tr><td><code>health-review</code></td><td><strong>Health Review and Visit Preparation</strong></td></tr><tr><td><code>meeting-follow-up</code></td><td><strong>Meeting Notes and Follow-ups</strong></td></tr><tr><td><code>generate_podcast</code></td><td><strong>Podcast Production</strong></td></tr><tr><td><code>smb-product-shots</code></td><td><strong>Product shots</strong></td></tr><tr><td><code>custom-connector-setup</code></td><td><strong>Custom Connectors and MCPs</strong></td></tr><tr><td><code>muse_db</code></td><td><strong>Muse Db</strong></td></tr><tr><td><code>music-discovery</code></td><td><strong>Music</strong></td></tr></tbody></table>
+<p>我最喜歡 <code>business-finance</code>。目錄名承諾的是個人財務；標題說的卻是<em>記帳與開立發票</em>。這個技能不做你的預算——它對商家的帳本，並追它的應收帳款。Meta 在給人看的標籤裡改掉了這個概念，卻把目錄名留成內部那個。</p>
+<p>這告訴你，這份目錄的哪一半在被導向誰。</p>
+<h3 id="那兩個不對稱的目錄">那兩個不對稱的目錄</h3>
+<p><code>shopping</code> 有一個 <code>features:</code> 區塊，而它是整棵樹裡最高階的中繼資料：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">features</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  grounded-product-answers-on</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    description_phrase</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Answers questions about one product the user names or owns, such as its specs, fit, compatibility or subscription plan."</span></span>
+<span class="line"><span style="color:#85E89D">  muse-cashback-offers</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    description_phrase</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Also use this skill to compare cashback rates and conditions for US stores."</span></span>
+<span class="line"><span style="color:#85E89D">  style-tryon</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    description_phrase</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Also load it when the user wants to try on a product they're shopping for, or wants to change or delete their try-on photo."</span></span></code></pre>
+<p>那是<strong>子技能路由</strong>。一個技能裡含著三個可以各自定址的能力，每個都帶一句自然語言的觸發片語，讓代理拿來比對使用者的訊息。這就是一個技能可以做成三個技能的工作量，卻不會讓三個技能搶同一個查詢。</p>
+<p><code>wearables-comms</code> 是唯一帶著 <code>devices:</code> 清單的技能：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">availability</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  confidential_vm</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">  devices</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">audio-wearable</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">mcu-wearable</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">display-wearable</span><span style="color:#E1E4E8">]</span></span></code></pre>
+<p>Meta Quest、Ray-Ban Display、Neural Band。技能宣告它需要哪些硬體，而代理大概會去確認。</p>
+<p>而有三個技能帶著宣告<strong>連接器 CLI</strong> 的 <code>manifest.yaml</code>：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#6A737D"># spoken-audio/manifest.yaml</span></span>
+<span class="line"><span style="color:#85E89D">connector</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">tts</span></span>
+<span class="line"><span style="color:#85E89D">cli</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  binary</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">tts</span></span>
+<span class="line"><span style="color:#85E89D">  skill</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">tts</span></span>
+<span class="line"><span style="color:#85E89D">cli_subcommands</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#9ECBFF">"speak"</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#9ECBFF">"synthesize-script"</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#9ECBFF">"voices"</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#9ECBFF">"voice-status"</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#9ECBFF">"request-class"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># flight-booking/manifest.yaml</span></span>
+<span class="line"><span style="color:#85E89D">connector</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">flights</span></span>
+<span class="line"><span style="color:#85E89D">cli</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  binary</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">flights</span></span>
+<span class="line"><span style="color:#85E89D">  skill</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">flights</span></span>
+<span class="line"><span style="color:#85E89D">cli_subcommands</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">search</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">merge</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">route</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">recheck</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">fare-watch</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">gflights-url</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">awards</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">awards reach</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># hotel-booking/manifest.yaml</span></span>
+<span class="line"><span style="color:#85E89D">connector</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">hotels</span></span>
+<span class="line"><span style="color:#85E89D">cli</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  binary</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">hotels</span></span>
+<span class="line"><span style="color:#85E89D">  skill</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">hotels</span></span>
+<span class="line"><span style="color:#85E89D">cli_subcommands</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">search</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">merge</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">route</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">compare</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">list</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">seller-read</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">ghotels-url</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">offer</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">entries</span><span style="color:#E1E4E8">]</span></span></code></pre>
+<p>那些執行檔就在 <code>/opt/hatch/bin/</code>——就是我去找特權分離時發現的那個有 410 個項目的目錄。<code>tts</code>、<code>flights</code>、<code>hotels</code> 都是真的執行檔，而技能是包在它們子命令外層、給代理用的那一層。</p>
+<p>有十一個技能會直接呼叫某個 CLI 執行檔：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/opt/hatch/bin/experiences        /opt/hatch/bin/media-library</span></span>
+<span class="line"><span>/opt/hatch/bin/remote-storage      /opt/hatch/bin/product-lists</span></span>
+<span class="line"><span>/opt/hatch/bin/hotels              /opt/hatch/bin/tts</span></span>
+<span class="line"><span>/opt/hatch/bin/image-search        /opt/hatch/bin/device-data</span></span>
+<span class="line"><span>/opt/hatch/bin/feature-request     /opt/hatch/bin/facebook-cli</span></span></code></pre>
+<p><code>facebook-cli</code> 就在 <code>shopping</code> 裡面。所以那個幫你買東西的代理，驅動的是 Meta 自家的第一方商務工具。</p>
+<hr>
+<h2 id="two-trees">Two Trees</h2>
+<p>完整配置長這樣：</p>
+<div class="mermaid">flowchart TB
+    subgraph S["/opt/muse/skills/ — Meta 的，唯讀，每次部署都替換"]
+        direction TB
+        S1["59 個技能目錄&#x3C;br/>共 445 個檔案"]
+        S2["SKILL.md — 指令&#x3C;br/>59 個檔案共 457,071 位元組"]
+        S3["skill.yaml — 資訊清單&#x3C;br/>name · title · description&#x3C;br/>category · availability · include_in_prompt"]
+        S4["manifest.yaml — 只有 3 個技能&#x3C;br/>宣告連接器 CLI"]
+        S1 --> S2
+        S1 --> S3
+        S1 --> S4
+    end
+
+    subgraph C["~/workspace/custom-skills/ — 你的，會留下"]
+        C1["你自己的技能&#x3C;br/>同一種格式：&#x3C;br/>SKILL.md + skill.yaml"]
+    end
+
+    A["代理&#x3C;br/>muse.skill_search&#x3C;br/>muse.connector_search"]
+    S2 --> A
+    C1 --> A
+</div>
+<p>仔細看那些箭頭。**代理並不會讀那個目錄。**它會搜尋。</p>
+<p>59 個技能每一個都點名了 <code>muse.skill_search</code>——全部 59 個，一個不漏——而其中 105 個點名了 <code>muse.connector_search</code>。這份目錄不是一段被貼進去的提示詞。它是一份<strong>代理會去查的索引</strong>。</p>
+<p>整棵樹的工具名普查：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>工具</th><th>被點名次數</th><th>它是什麼</th></tr></thead><tbody><tr><td><code>muse.connector_search</code></td><td>105</td><td>為某個服務找連接器</td></tr><tr><td><code>muse.skill_search</code></td><td>59</td><td>找技能</td></tr><tr><td><code>muse.create_options</code></td><td>11</td><td>顯示回覆選項</td></tr><tr><td><code>muse.read</code></td><td>4</td><td>讀檔案</td></tr><tr><td><code>muse.exec</code></td><td>4</td><td>執行命令</td></tr><tr><td><code>muse.db</code></td><td>3</td><td>查目錄</td></tr><tr><td><code>muse.memory_search</code></td><td>1</td><td>查記住的事實</td></tr><tr><td><code>muse.memory_explain</code></td><td>1</td><td>解釋某段記憶的來源</td></tr></tbody></table>
+<p>再加上非 <code>muse</code> 的命名空間：<code>browser.browse</code>（60）、<code>browser.open</code>（26）、<code>browser.search</code>（18）、<code>cron.add</code>（8）、<code>device.list</code>（6）、<code>user_goal.*</code>、<code>artifact.*</code>、<code>shopping.*</code>、<code>forget.*</code>、<code>tracking.*</code>、<code>traveler_details.*</code>、<code>wearables.*</code>、<code>widget.*</code>、<code>media.*</code>、<code>device.*</code>、<code>workflow.*</code>。</p>
+<p>只有一個技能會去碰那個延遲載入的機制：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>remember-products/SKILL.md:49: - Load the `shopping` namespace with</span></span>
+<span class="line"><span>  `tool_search.load_tool_namespace` if it isn't loaded.</span></span></code></pre>
+<p>其他所有技能都假設自己的命名空間已經在位。這個不對稱是有意義的——<code>remember-products</code> 是唯一一個必須與<em>別的</em>技能的工具介面協調的技能，所以它需要控制載入順序。</p>
+<h3 id="路由規則藏在說明裡">路由規則藏在說明裡</h3>
+<p>還有一個機制，是我直到把 59 個 <code>skill.yaml</code> 全部從頭讀到尾才發現的。<code>description</code> 欄位不只是文件——它是<strong>載入指令</strong>。有幾個說明會告訴代理該怎麼、以及何時載入這個技能，有些則會告訴它<em>不要</em>做什麼。</p>
+<p>兩個技能直接宣示優先權：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>groceries:  "For grocery intent, load this skill first before any other</span></span>
+<span class="line"><span>              skills or connector docs."</span></span>
+<span class="line"><span>shopping:   "For these shopping intents, load this skill first before any</span></span>
+<span class="line"><span>              other skills or connector docs."</span></span></code></pre>
+<p>三個宣示排他性：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>goals:            "Read it before you create a goal for the user when no</span></span>
+<span class="line"><span>                   goal-creation contract is in context, and whenever you</span></span>
+<span class="line"><span>                   help with an existing goal."</span></span>
+<span class="line"><span>proactive-work:   "Only for private proactive work… Do not use it for a</span></span>
+<span class="line"><span>                   request the user makes in a chat."</span></span>
+<span class="line"><span>share-ideas:      "Publish a reusable native Muse Idea… Never offer it</span></span>
+<span class="line"><span>                   unprompted. Not for pages or write-ups…"</span></span></code></pre>
+<p>還有一個技能會把自己<em>往外</em>路由：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>social-content-performance: "Not for ads (Meta Business Manager), posting or</span></span>
+<span class="line"><span>  replying, or simple lookups of a post, bio or follower list. For</span></span>
+<span class="line"><span>  competitors, other brands or category rankings, find Social Competitor</span></span>
+<span class="line"><span>  Analysis with muse.skill_search instead."</span></span></code></pre>
+<p>仔細讀最後這一段，因為它指向一個<strong>並不存在</strong>的技能：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> ls</span><span style="color:#9ECBFF"> /opt/muse/skills/</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> competitor</span></span>
+<span class="line"><span style="color:#E1E4E8">(</span><span style="color:#B392F0">無輸出</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>目錄裡沒有 <code>social-competitor-analysis</code> 這個技能。有一個技能的說明叫代理去找一個不在那裡的技能。</p>
+<p>那可能是被移除的技能留下的過期說明，也可能是指向某個另外送出的東西——一個 <code>/opt/muse/skills/</code> 之外的技能，或是搜尋工具自己提供的。我只從檔案裡沒辦法分辨。</p>
+<p>這值得一提，因為那正是接縫所在。在樹裡的技能，說明是寫給人看的——店主、旅客、想整理照片的人。而唯一一段寫給<em>另一個代理</em>看的說明，就是那段指向同儕技能的，而它壞了。</p>
+<h3 id="你自己的那棵樹">你自己的那棵樹</h3>
+<p><code>~/workspace/custom-skills/</code> 放著你寫的技能，同樣的格式，而且因為位於 <code>~</code> 之下，VM 被替換時它會留下。</p>
+<p>而 <code>custom-connector-setup</code> 同時為兩棵樹附上了樣板：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>templates/connector/CONNECTOR.md</span></span>
+<span class="line"><span>templates/connector/connector.yaml</span></span>
+<span class="line"><span>templates/mcp_client.py</span></span>
+<span class="line"><span>templates/skill/SKILL.md</span></span>
+<span class="line"><span>templates/skill/skill.yaml</span></span></code></pre>
+<p>Meta 出貨了一個可以同時產生<strong>技能</strong>與<strong>連接器</strong>的鷹架工具，外加 <code>bin/dynamic_credentials.py</code> 和 <code>bin/scaffold-connector-docs</code>。那個技能的說明寫著它是做什麼的：</p>
+<blockquote>
+<p><em>「透過 API 或 MCP 連上 Muse 沒有內建的服务，把它的憑證留在 Muse 的安全連線流程裡，並存下連接器文件與任何可重用的技能。」</em></p>
+</blockquote>
+<p>這是 Meta 在告訴你怎麼擴充它的代理，並且把樣板直接交給你。</p>
+<hr>
+<h2 id="the-one-that-isnt-a-domain">The One That Isn’t a Domain</h2>
+<p><code>muse_db</code> 不是能力，也不是消費或商業流程。它是<strong>Meta 自家生產環境資料庫的文件</strong>，而且它佔了整棵技能樹的 42.5%。</p>
+<p>189 個檔案。其中 4 個是指令與參考資料：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>muse_db/SKILL.md</span></span>
+<span class="line"><span>muse_db/skill.yaml</span></span>
+<span class="line"><span>muse_db/references/identifiers.md</span></span>
+<span class="line"><span>muse_db/references/querying.md</span></span>
+<span class="line"><span>muse_db/references/schema.md</span></span></code></pre>
+<p>另外 <strong>184</strong> 個是一張資料表一個 markdown 檔：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>references/tables/agent.agent_sessions.md</span></span>
+<span class="line"><span>references/tables/agent.agent_token_usage.md</span></span>
+<span class="line"><span>references/tables/runtime.messages.md</span></span>
+<span class="line"><span>references/tables/runtime.skill_invalidation_state.md</span></span>
+<span class="line"><span>references/tables/runtime.stripe_link_spend_requests.md</span></span>
+<span class="line"><span>references/tables/spaces.spaces.md</span></span>
+<span class="line"><span>references/tables/self_improvement.objective_state.md</span></span>
+<span class="line"><span>references/tables/ideas.bandit_arm_state.md</span></span>
+<span class="line"><span>...</span></span></code></pre>
+<p>散布在 17 個 schema 裡：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Schema</th><th>資料表</th><th>Schema</th><th>資料表</th></tr></thead><tbody><tr><td><code>runtime</code></td><td>36</td><td><code>goals</code></td><td>10</td></tr><tr><td><code>agent</code></td><td>26</td><td><code>spaces</code></td><td>9</td></tr><tr><td><code>ideas</code></td><td>24</td><td><code>activity</code></td><td>8</td></tr><tr><td><code>feed</code></td><td>16</td><td><code>health</code></td><td>8</td></tr><tr><td><code>device</code></td><td>13</td><td><code>memory</code></td><td>6</td></tr><tr><td><code>scheduler</code></td><td>12</td><td><code>media</code></td><td>4</td></tr><tr><td></td><td></td><td><code>self_improvement</code></td><td>4</td></tr></tbody></table>
+<p>184 張 Meta 控制平面的資料表，被渲染成 markdown 參考文件，裝在一個代理可以載入的技能裡。</p>
+<p>那個技能只有 23 行。它只用一個工具：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>muse.db</span></span></code></pre>
+<p>而<a href="/zh-TW/2026/12/i-let-an-agent-read-metas-agent-factory/">十二月的文章</a>已經查過這個工具能做什麼、不能做什麼。來自執行檔本身的字串：</p>
+<blockquote>
+<p><em>「accepts exactly one SELECT statement」</em>……<em>「data-changing statements are not allowed inside muse.db」</em></p>
+</blockquote>
+<p>所以代理有一個<strong>通往 Meta 自家資料庫的唯讀 SQL 視窗</strong>，還有一張 184 張表的地圖可以導航，而那份 schema 裡包括：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>agent.sessions                      runtime.skill_invalidation_state</span></span>
+<span class="line"><span>agent.token_usage                   runtime.stripe_link_spend_requests</span></span>
+<span class="line"><span>agent.agent_message_token_usage     runtime.checkout_spend_operations</span></span>
+<span class="line"><span>agent.agent_compactions             runtime.checkout_spend_checkpoints</span></span>
+<span class="line"><span>agent.runtime_restart_checkpoints   runtime.messages</span></span>
+<span class="line"><span>feed.prompt_scope_verdict           self_improvement.objective_state</span></span>
+<span class="line"><span>ideas.bandit_arm_state              self_improvement.proactivity_changes</span></span>
+<span class="line"><span>scheduler.job_definitions            spaces.spaces</span></span></code></pre>
+<p>再讀一次那張清單，告訴我那是什麼。</p>
+<p>**那是代理經濟的索引。**每個工作階段花了多少 token。壓縮程序對上下文做了什麼。有沒有技能被作廢。prompt-scope 的裁決是什麼。點子引擎挑中了哪一條 bandit 臂。自律改進子系統決定了什麼。一次結帳消費請求長什麼樣。</p>
+<div class="admonition warning"><p class="admonition-title"><span class="admonition-icon">⚠️</span>這是一張地圖，不是一把鑰匙</p><div class="admonition-content"><p>文件說是唯讀，而我没有找到任何寫入路徑的證據——<code>muse.db</code> 拒絕任何不是單一 <code>SELECT</code> 的東西。</p><p>但要理解一份 schema 是什麼。schema 不是資料；它是<strong>一切的形狀</strong>。它告訴你消費在兩個地方做了 checkpoint、技能可以在執行期被作廢、點子引擎跑的是 bandit、上下文會被壓縮。</p><p>一個能讀控制平面 schema 的代理，能以一個從外部操作的使用者永遠做不到的方式，去推理控制平面的行為。而這份文件隨每個使用者一起出貨，位於一個唯讀、每次部署都會被替換的技能目錄裡——所以它不是某一次建置的意外。它是產品刻意設計的一部分。</p><p>它同時也<strong>被排除在預設提示詞之外</strong>——<code>muse_db</code> 和其他 17 個一樣是 <code>include_in_prompt: false</code>。代理預期只在產品工具沒有暴露它需要的狀態時才去取這張 schema。schema 就在機器上；代理得自己去要。</p></div></div>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>那三張表，說了整個故事</p><div class="admonition-content"><p>184 張裡你只需要讀三張：</p><p><strong><code>runtime.skill_invalidation_state</code></strong>——一個用來<em>作廢技能</em>的執行期狀態。也就是說技能不是靜態的；它們可以在你底下被收回再重新發出，而平台會追蹤那個轉換。</p><p><strong><code>agent.agent_compactions</code> 與 <code>agent.token_usage</code></strong>——平台記錄了它壓縮過你的上下文，以及那花了多少。你的對話不只是被存著；它是被<strong>管理</strong>著。</p><p><strong><code>ideas.bandit_arm_state</code></strong>——點子變體上的多臂老虎機。Meta 在對「要向你呈現什麼」跑一套實驗引擎，而臂的分配擺在一張資料表裡。</p></div></div>
+<hr>
+<h2 id="skills-are-instructions-not-code">Skills Are Instructions, Not Code</h2>
+<p>再一個量測，而它是讓整個架構變得可讀的那一個。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">$</span><span style="color:#9ECBFF"> grep</span><span style="color:#79B8FF"> -rn</span><span style="color:#9ECBFF"> "ctx\."</span><span style="color:#9ECBFF"> /opt/muse/skills/</span><span style="color:#79B8FF">*</span><span style="color:#9ECBFF">/SKILL.md</span></span>
+<span class="line"><span style="color:#E1E4E8">(</span><span style="color:#B392F0">無輸出</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p><strong>59 個檔案裡零命中。</strong></p>
+<p>對照十二月的文章。在一個 Space 裡，代理的世界是 <code>ctx.db</code>、<code>ctx.blobs</code>、<code>ctx.inference</code>、<code>ctx.executePrivileged</code>——一套有型別、受沙箱限制、帶明確能力契約的 API。</p>
+<p>一個技能<strong>完全沒有這些</strong>。一個技能就是散文：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>技能                工具                       命名空間</span></span>
+<span class="line"><span>spoken-audio        muse.exec                  muse.</span></span>
+<span class="line"><span>flight-tracking     cron.list/add/update       muse.connector_search</span></span>
+<span class="line"><span>muse_db             muse.db                    muse.</span></span>
+<span class="line"><span>wide-research       workflow.launch_async      muse.connector_search</span></span></code></pre>
+<div class="mermaid">flowchart TB
+    D["一個技能目錄"]
+    D --> M["SKILL.md&#x3C;br/>散文——什麼時候用、&#x3C;br/>該呼叫哪些工具"]
+    D --> Y["skill.yaml&#x3C;br/>資訊清單"]
+    D --> R["references/*.md&#x3C;br/>需要時才載入"]
+    D --> P["scripts/ · bin/ · templates/&#x3C;br/>有程式碼——但絕不是 ctx 程式碼"]
+    M --> T["工具命名空間&#x3C;br/>muse.* · browser.* · cron.*&#x3C;br/>artifact.* · shopping.* · workflow.*"]
+    M --> X["外部 CLI&#x3C;br/>/opt/hatch/bin/*"]
+    M --> N["哪裡都沒有 ctx.*&#x3C;br/>59 個檔案零命中"]
+</div>
+<p>所以十二月的文章描述的那兩套機制，一點都不重疊：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th><strong>Space</strong></th><th><strong>技能</strong></th></tr></thead><tbody><tr><td>它是什麼</td><td>一個跑起來的網頁應用程式</td><td>代理讀的一份文件</td></tr><tr><td>住在哪</td><td><code>~/workspace/ts-spaces/&#x3C;slug>/</code></td><td><code>/opt/muse/skills/&#x3C;name>/</code></td></tr><tr><td>API</td><td><code>ctx.*</code>——有型別、受沙箱限制、有特權</td><td>沒有——它只點名工具</td></tr><tr><td>怎麼被使用</td><td>用戶端呼叫有型別的動作</td><td>代理讀散文，然後呼叫工具</td></tr><tr><td>影響範圍</td><td>它自己的 <code>app.db</code></td><td>它點名的工具能做的一切</td></tr><tr><td>誰能寫它</td><td>建置器，在管線裡</td><td>Meta，在映像檔裡</td></tr></tbody></table>
+<p>這是我找到的關於整個架構最乾淨的一段陳述，而我花了兩篇文章加一次目錄清單才看懂它。</p>
+<p><strong>Space 擴充代理的觸及範圍。技能擴充它的詞彙。</strong></p>
+<p>一個技能碰不到你的檔案——它沒有 <code>ctx</code>。它點名 <code>muse.exec</code> 或 <code>browser.browse</code> 或 <code>forget.confirm</code>，然後由那些工具在各自的政策之下去做觸碰。技能是<em>程序</em>；工具才是<em>能力</em>。</p>
+<p>所以一個技能的安全邊界不是技能本身，而是它點名的工具。而 <code>forget</code> 是最極端的情況：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>forget   forget.plan, forget.confirm, muse.memory_search,</span></span>
+<span class="line"><span>         muse.memory_explain, muse.exec</span></span></code></pre>
+<p><code>forget</code> 是一個全部工作就是<strong>刪除東西</strong>的技能，而它用 <code>muse.exec</code> 執行 <code>rm -- &#x3C;exact-path></code>。兩步：先 <code>forget.plan</code> 提出，再 <code>forget.confirm</code> 落地。</p>
+<p>這意味著技能的安全邊界不是技能，而是它點名的工具。一個說了 <code>muse.exec</code> 的技能，可以刪除 <code>muse.exec</code> 能刪的任何東西，而使用者與那之間唯一的屏障，就是技能自己描述的那個兩步關卡。</p>
+<hr>
+<h2 id="what-the-catalogue-says">What the Catalogue Says</h2>
+<p>把 Pieces 拼起來。</p>
+<p>Meta 出貨的代理能<strong>管理一個家庭</strong>——雜貨、航班、餐廳、門票、房貸、訂閱、 workouts——也能<strong>經營一個小型商家</strong>——廣告、外展、社群發文、商品照片、店務營運——而且它能<strong>代表家庭花錢</strong>，以 Stripe Link 為支付軌道，schema 裡還留著一條結帳消費軌跡。</p>
+<p>而它是用<strong>半個 megabyte 的 markdown</strong>把這一切教給代理的，放在一個<strong>唯讀且每次部署都會被替換</strong>的目錄裡，透過一個代理會去呼叫的搜尋工具建立索引，而不是一段塞給它的提示詞。</p>
+<p>三件我原本沒預期會找到的事：</p>
+<p>**1. 這是文件格式，不是程式碼格式。**沒有 frontmatter。有一個同層的 YAML 檔。技能是帶著資訊清單的散文——這意味著任何人都可以寫一個，而 <code>custom-connector-setup</code> 出貨了樣板讓你可以。</p>
+<p><strong>2. 這是一個穿上消費產品外衣的商業產品——而且它把商業那一半藏起來。</strong><code>shopping</code> 技能有 745 行，點名十五個商務連接器。<code>advertising-campaigns</code>、<code>customer-outreach</code> 和 <code>smb-product-shots</code> 不是消費功能；它們是 Meta 的廣告業務那一半，打包給一個代理。而七個 <code>Business</code> 技能裡有六個是 <code>include_in_prompt: false</code>，所以那一半預設不會被宣傳給代理。<strong>Meta 的預設提示詞是消費目錄。商業目錄在磁碟上，一次搜尋的距離。</strong></p>
+<p>**3. 這個平台把文件寫給代理看。**184 張自家控制平面的資料表，裝在一個技能裡。不是洩漏——是一項功能，而且是一項刻意<em>不宣傳</em>的功能，因為 <code>muse_db</code> 同樣被排除在預設提示詞之外。一個能讀懂自己所在系統之 schema 的代理，能回答那些使用這個 App 的人永遠問不出來的問題。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">📚</span>一句話版本</p><div class="admonition-content"><p><strong>五十九個技能，就是一份以目錄形式呈現的產品策略——而提示詞告訴你 Meta 打算賣哪一半。</strong></p><p>半個 megabyte 的 markdown，說的是：*我們認為一個人的生活長什麼樣子，以及我們認為你該把什麼交給它。*把旅行、購物與影音放進預設提示詞；把商業與記帳的技能留著，等客戶開口時讓代理自己去找。</p><p>還有一個叫 <code>muse_db</code> 的技能，悄悄地把背後那整套機器的地圖交給代理。</p></div></div>
+<hr>
+<h2 id="what-id-actually-tell-you">What I’d Actually Tell You</h2>
+<p>**1. 先讀目錄，再讀管線。**建置管線告訴你 App 是怎麼做出來的。目錄告訴你這家公司決定要做什麼。後者更有啟發性，而且只要十秒。</p>
+<p>**2. 注意它沒有 frontmatter。**如果你在替其他代理框架寫技能，你會有 frontmatter 的 直覺。這裡沒有。中繼資料放在同層的 <code>skill.yaml</code>，而 <code>SKILL.md</code>（散文）與 <code>skill.yaml</code>（資訊清單）之間的分工就是整個設計。</p>
+<p>**3. 注意一個技能沒有 <code>ctx</code>。**技能只點名工具，它不持有能力。如果你在這個生態系裡做東西，你該在意的安全邊界是那個<em>工具</em>，不是那份文件。</p>
+<p>**4. <code>muse_db</code> 是該讀的那一個。**184 張控制平面的資料表。不是為了資料——是為了形狀。<code>runtime.skill_invalidation_state</code>、<code>agent.agent_compactions</code>、<code>ideas.bandit_arm_state</code>。這三個名字告訴你平台怎麼管理技能、怎麼管理你的上下文，以及怎麼決定要向你呈現什麼。別忘了它是 <code>include_in_prompt: false</code>——代理得自己去取。</p>
+<p><strong>5. 寫你自己的。</strong><code>~/workspace/custom-skills/</code> 是你的，它會留下，而 <code>custom-connector-setup</code> 同時為技能與連接器出貨了樣板。如果目錄裡少了什麼，你可以自己補——那個目錄就是為此而存在。</p>
+<p>**6. 先查 <code>include_in_prompt</code>，再開始 debug 任何事。**十八個技能被排除在預設提示詞之外，而且正是那些有意思的——七個 Business 技能裡的六個、兩個金錢技能、<code>muse_db</code>、<code>self-awareness</code>、<code>translation</code>、<code>wide-research</code>。如果你依賴的某個技能從未觸發，這個旗標是第一個該看的地方，不是最後一個。而如果你在寫自己的技能，這個旗標決定了代理到底會不會聽說它。</p>
+<p><strong>7. 把說明當成程式碼讀，因為它有一部分就是。</strong><code>description</code> 欄位正是載入優先規則的所在地——<em>「先載入這個技能」</em>、<em>「使用者沒有在對話裡提出要求時，不要用它」</em>、<em>「絕不主動提起」</em>。如果你在撰寫技能，那個欄位不是摘要。它是路由邏輯。</p>
+<hr>
+<h2 id="the-vocabulary-is-the-product">The Vocabulary Is the Product</h2>
+<p>一次出貨五十九個能力，會發生某件特定的事，而這值得說出來。</p>
+<p>能力清單不是一份功能列表。它是<strong>一個關於人的生命形狀的主張</strong>。每一條都是一句關於「一個人需要什麼幫忙」的話，而這份目錄就是 Meta 相信那些句子為真的累積證據。</p>
+<p>有一個技能叫 <code>forget</code>，代表有人想過「造一個會累積你的模型的代理」會有什麼失敗模式。有一個技能叫 <code>self-awareness</code>，代表有人想過一個必須描述自己的代理。有一個技能叫 <code>muse_db</code>，代表有人想過一個需要知道自己所在系統形狀的代理。</p>
+<p>那三個是我會指給新進工程師看的。不是 shopping。</p>
+<p>Meta 的模型還行，而這份目錄大部分都很平常。不尋常的部分是<strong>整件事都讀得到</strong>——457KB 的指令，加上 184 張 schema 的地圖，放在一個目錄裡，在一台由個人代理擁有的機器上。</p>
+<p>而它裡面最有趣的不是某一個技能。是那十八個 <code>include_in_prompt: false</code> 旗標——因為它們把這份目錄從一份功能清單變成了一份<strong>意圖聲明</strong>。Meta 的預設提示詞是它想讓你知道的那一半。另一半在磁碟上，一次搜尋的距離，只有你主動去找才會發現。</p>
+<p>你對話的那個代理，只是產品的一小部分。你交給它的詞彙要大得多，而 Meta 全都寫好了。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🗂</span>一句話版本，再說一次</p><div class="admonition-content"><p><strong>目錄才是產品——而藏起來的那一半才是有意思的一半。</strong></p><p>不是模型。不是代理。是那半個 megabyte 決定你的代理認為自己該為你做什麼的指令，是那十八個決定它該被告知哪些指令的旗標，以及那 184 張告訴它自己身處的世界是怎麼組裝起來的資料表。</p><p>Meta 不是在賣你一個助理。它是在交給你一套工具箱和一張房子的地圖——然後把通往辦公室的鑰匙放進自己口袋，以防你開口問。</p></div></div><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>留言</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>請接受「功能性」Cookie 類別以查看和發表留言。 <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>更新 Cookie 偏好</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>留言載入失敗。您可以重試，或前往 GitHub 查看討論。</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>在 GitHub 上查看</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>請啟用 JavaScript 以查看留言。</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>快速連結</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/zh-TW/about/" data-astro-cid-ubon47vl>關於</a><a href="/zh-TW/tools/" data-astro-cid-ubon47vl>工具</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/zh-TW/2026/12/fifty-nine-skills-muse-agent-catalogue/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>關注</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/zh-TW/terms-and-conditions/" data-astro-cid-ubon47vl>條款</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/zh-TW/cookie-policy/" data-astro-cid-ubon47vl>Cookie 政策</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. 保留所有權利。</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

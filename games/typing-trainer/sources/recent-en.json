@@ -7,1806 +7,1806 @@
   },
   "sentences": [
     {
-      "text": "↵I asked an OpenCode agent to understand how Meta's Muse builds a Space.",
+      "text": "↵There is a directory on the Muse VM with 59 subdirectories in it, and every one of them is a thing the agent knows how to do.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Not a Space.",
+      "text": "I had been reading the platform for weeks — the machine, then the factory that builds on it — and I had never once looked at this.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "*The* mechanism — the thing that turns *\"build me a gift tracker\"* into a running web app with a database, a schema, migrations, an icon, and a Playwright audit trail.",
+      "text": "It was sitting there the whole time, in /opt/muse/skills/ , one line per capability, and I had walked straight past it.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "And the agent I asked was running **inside the machine it was describing.**",
+      "text": "Here is the entire catalogue, with each skill's own one-line description and the category Meta filed it under.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "That detail took me a while to appreciate.",
+      "text": "Descriptions are Meta's wording, trimmed to the first clause.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "In the previous post I installed OpenCode on the Muse VM as an *X-ray for the platform* — a way to read the Spaces runtime source and stop paying Meta's token meter for my own typing.",
+      "text": "| Skill | Category | What it does |↵|---|---|---|↵| advertising-campaigns | Business | Plan, launch and improve paid advertising, from business goal and audience to creative, budget and performance |↵| business-brief | Business | A short brief on what needs attention for one business: one dated finding and one next step |↵| business-finance | Finance | Reconcile business accounts, prepare and send invoices and follow up on payments |↵| custom-connector-setup | Learning and customization | Connect a service Muse does not bundle, through its API or MCP server, and save a reusable skill |↵| customer-outreach | Business | Plan and send consented email, SMS and newsletter outreach, then measure results |↵| device-data | Personal planning | Read cached contacts and calendar events from Muse storage, and delete the local copy |↵| documents | Work and knowledge | Read, write and revise documents, PDFs, spreadsheets and presentations |↵| email-management | Communication | Find, triage, draft and send email from the right mailbox |↵| event-tickets | Travel and local plans | Find the right event and seats, compare primary and resale by delivered total, and buy or resell |↵| experience-booking | Travel and local plans | Find and book things to do at a destination: tours, day trips, classes, attraction tickets |↵| file-hosting | Work and knowledge | Put a file where the right people can open it and return a safe link |↵| financial-planning | Finance | Build a budget, test whether a purchase is affordable, or plan debt repayment |↵| fitness-tracking | Health and fitness | Review activity, sleep, recovery and body measurements against the user's goals |↵| flight-booking | Travel and local plans | Find and book the best complete flight for the requested cabin, on verified total price |↵| flight-tracking | Travel and local plans | Check live flight status and monitor a booked trip for schedule, gate and fare changes |↵| food-ordering | Shopping | Order a meal for delivery or pickup |↵| forget | **Privacy** | Remove information the user explicitly asks Muse to forget, from memory and anything that could bring it back |↵| form-design | Creation | Design or revise a form or survey with clear questions and a tested respondent path |↵| generate_podcast | Media | Research, script and produce a podcast episode with one or more voices, then publish or schedule it |↵| goals | Personal planning | Guidance for helping users create and accomplish goals |↵| groceries | Shopping | Make grocery lists and shop for groceries and household essentials, delivery or pickup |↵| health-review | Health and fitness | Organize health records and recent changes into a summary for a clinician visit |↵| home-control | Home | Control home devices and routines, check recorded camera events, confirm each change landed |↵| home-search | Home | Find and compare homes to buy or rent, then plan open-house visits or request tours |↵| hotel-booking | Travel and local plans | Compare places to stay across hotel sites, platforms and rentals by full-stay price, then book |↵| image-search | Creation | Search the web by text query for image URLs and source pages |↵| knowledge-organization | Work and knowledge | Find, add to and organize notes and documents in Notion, Evernote, Google Docs and Drive |↵| live-page-checks | Shopping | Check a product's current price, stock or availability by reading its page, going live only if that fails |↵| marketplaces | Shopping | Buy, sell or value used items on resale marketplaces, with safe meetups and protected payments |↵| media-library | Media | Search and inspect the user's photo library, including connected device galleries |↵| meeting-follow-up | Communication | Turn a meeting's notes, transcript or recording into decisions, owned action items and the recap |↵| messaging | Communication | Message other people from the user's own accounts — WhatsApp, Messenger, Slack — and carry it to its result |↵| mortgage-comparison | Finance | Compare home-loan offers on the same assumptions: rate, APR, fees and monthly cost side by side |↵| muse-early-access | Learning and customization | Questions about Muse's early access program, joining it, and admission updates |↵| muse-feedback | Learning and customization | File feedback and feature requests to the Muse team — offered whenever the agent hits a capability gap |↵| muse_db | Work and knowledge | Inspect database-backed Muse records for diagnosis and cross-table tracing |↵| music-discovery | Media | Find the exact recording, recommend music, build a playlist and start playback |↵| place-discovery | Travel and local plans | Find and compare places to go, with verified locations, hours and a map |↵| proactive-work | Personal planning | A private copy of the main agent works for the user unasked and hands one result back |↵| remember-products | Shopping | Save products the user asked you to remember, and manage their saved product lists |↵| restaurant-reservations | Travel and local plans | Find a restaurant with a real available table, then book, change or cancel it |↵| scheduling | Communication | Find times that work across people, calendars and timezones, then hold, invite or book |↵| self-awareness | Learning and customization | Ground self-referential answers in the agent's actual filesystem — who it is, what it knows, what it follows |↵| share-ideas | Communication | Publish a reusable native Muse Idea, but never unprompted |↵| shopping | Shopping | Any product question except groceries: find, reverse image search, compare, buy, try on, cashback |↵| smb-product-shots | Business | Make a photo of something the user sells look better, for their shop, listing or Instagram |↵| social-content-performance | Business | How organic content performs on social accounts the user owns or manages |↵| social-publishing | Business | Write social posts for an account the user manages, in that account's own voice |↵| spoken-audio | Media | Send a voice note, or narrate text for an artifact or scheduled task, as an audio file |↵| store-operations | Business | Run an online store's catalog, inventory, orders, refunds and fulfillment |↵| subscription-status | Finance | Answer questions about the user's Muse subscription, plan, usage, tokens and reset timing |↵| task-management | Work and knowledge | Capture, organize and update the user's tasks in their own task app |↵| transcribe-recordings | Media | Transcribe audio or video in bounded chunks and resume interrupted work without starting over |↵| translation | Writing | Translate text, documents or videos for the intended reader, preserving meaning and formatting |↵| trip-planning | Travel and local plans | Plan a feasible trip in one living itinerary, coordinating flights, stays, transport and dining |↵| trip-transport | Travel and local plans | Compare and book rental cars, trains, ferries, buses, bikes and airport transfers |↵| wearables-comms | Communication | Place a call or text from the user's glasses, and change how it announces them |↵| wide-research | Work and knowledge | Broad parallel research across many independent inputs with a shared output schema |↵| workout-planning | Health and fitness | Design a practical workout or training program and adjust it from completed sessions |",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "I did not use it to write code.",
+      "text": "Read that again, slowly, and tell me what it tells you.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "I used it to look.",
+      "text": "There is mortgage-comparison in there.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "So the natural next question was not \"what can I build with this?\" It was **\"what is this thing?\"**",
+      "text": "And business-finance , whose real title is **\"Bookkeeping and Invoicing\"** — it does not do finance at all, it reconciles books and chases invoices.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Everyone else was asking their Muse to build things.",
+      "text": "There is advertising-campaigns , customer-outreach , store-operations , smb-product-shots .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "I asked mine to explain the factory.",
+      "text": "There is shopping with cashback and try-on.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The answer was considerably better than I expected, and in one place considerably worse.",
+      "text": "There is forget , filed under a category called Privacy .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "This post is what it found.",
+      "text": "There is self-awareness .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "---",
+      "text": "There is workout-planning next to wide-research .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "I am not going to re-tell the machine.",
+      "text": "**That is not a chatbot's feature list.** That is a product decision, rendered as 59 directory names.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The previous post did that: 2 vCPUs, 8GB of RAM, a 100GB LUKS2-encrypted home volume, no GPU, replaced every ~113 minutes, home is the only durable place.",
+      "text": "This post is what the catalogue contains, how the format works, and what it says about who Meta believes its users are.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "All still true.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Nothing in this post contradicts it.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "What changed is that the box now had **OpenCode itself** living on it as a first-class citizen, and that is the setup that makes the whole story possible.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The arrangement, roughly:",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "| Piece | What it does |↵|---|---|↵| ~/workspace/ts-spaces/opencode/ | A Space — Meta's own runtime — whose whole job is to drive the OpenCode agent |↵| ~/.opencode/bin/opencode | The agent binary, on the home volume, surviving VM replacement because it lives under ~ |↵| ~/workspace/opencode-relay/ | A hand-rolled RFC 6455 WebSocket client + Cloudflare Worker Durable Object, because this VM's egress is proxy-only on 443 and a tunnel connector can never reach the Argo edge |↵| ~/.local/share/opencode/opencode.db | Every session, every message, every tool call — in SQLite, on the home volume |",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The relay is the part worth a sentence, because it is pure constraint.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The Muse VM has no inbound connectivity, no public IP, and blocked UDP.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "cloudflared cannot work here.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "So the direction is reversed: the VM **dials out** over WSS/443 through the proxy to a Durable Object, and the DO relays to my browser.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Node's global WebSocket cannot do a CONNECT tunnel, so the client is hand-rolled.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Node's global fetch cannot either.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "And the agent's own sessions are persisted — session_v2 , session_message , tool calls, token counts, and cost.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The research session I am describing is in there:",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Read those numbers again, because they are the whole thesis of this post in one line: **$0.36 of tokens bought me the entire internal architecture of a competitor's agent platform.**",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Meta gives away a 2-vCPU Linux box.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "I gave it away 36 cents.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Between them, I read the source of the thing that builds Meta's apps.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
       "text": "---",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The first thing the agent found is that there are three places to look, and they are not equally interesting.",
+      "text": "The system prompt on the VM says one sentence about this directory, and it is worth reading because it tells you the entire lifecycle:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "| Layer | Path | What it answers |↵|---|---|---|↵| User docs | ~/docs/spaces.md , ~/docs/artifacts.md | What a Space *is*.",
+      "text": "/opt/muse/skills/ : system skills, read-only and replaced on every deployment.*",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "How publishing works.",
+      "text": "Read-only.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "|↵| Templates + SDK | /opt/hatch/skills/spaces/ | *How to write* one.",
+      "text": "Replaced every deploy.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The runtime.",
+      "text": "That is the whole story of how Meta ships skills: the image is rebuilt, the directory is swapped out from under you, and you cannot edit it.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "|↵| **Builder prompts** | /opt/hatch-private/prompts/hatch-engine/crates/hatch-agent/prompts/ | **How one actually gets made.** |",
+      "text": "Then, one line further down:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The first two are what a user could reasonably expect to find.",
+      "text": "~/workspace/custom-skills/ : custom skills saved for this user.*",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The third is the one that mattered, and it is worth saying plainly: **the authoritative description of Muse's development process is not in the workspace.** It is a directory of prompt fragments in a private path.",
+      "text": "Two trees.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The agent's first pass missed it entirely.",
+      "text": "One is Meta's, read-only and ephemeral.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "It searched ~/workspace/agents/ for builder conversations and found only tool-output captures — directories named exec-call_<id>.json , not transcripts.",
+      "text": "One is yours, and it persists.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "It then went looking in the daemon binary and recovered Rust crate paths, and only then did a subagent turn up the prompt tree.",
+      "text": "Let me get the shape of the first tree right, because the shape is the point:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": ":::tip{title=\"How to find the thing that is actually the thing\"}↵The workspace is not the product.",
+      "text": "**59 directories.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "/opt/hatch/skills/spaces/ is not the product either.",
+      "text": "445 files.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The product's *process* is written down in prompts, and prompts live wherever the agent runtime lives — which in this case is /opt/hatch-private/prompts/ , readable because the agent is running inside the daemon's own container as root.↵:::",
+      "text": "Not one stray file at the top level.** Every single thing in this tree belongs to a skill.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The name of the third layer is worth pausing on, because it is a bit funny: ** /opt/hatch-private/ .** \"Private\" — and readable.",
+      "text": "Now, the distribution.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The container the builder runs in has more visibility into Meta's internals than any consumer product should.",
+      "text": "Most skills are two files.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "That is not a bug I found.",
+      "text": "A minority have a references/ directory of supporting material.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "It is a consequence of the architecture: the builder subagent has to read these files to do its job, so they are mounted into the container it runs in.",
+      "text": "Three have a manifest.yaml .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "A different privilege boundary would have broken the product.",
+      "text": "A handful ship code.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "---",
+      "text": "| Shape | Count | Examples |↵|---|---|---|↵| SKILL.md + skill.yaml only | ~40 | business-finance , groceries , translation , wide-research |↵| + references/ | 15 | flight-tracking , trip-planning , email-management |↵| + manifest.yaml | 3 | flight-booking , hotel-booking , spoken-audio |↵| + scripts/ or bin/ | 5 | business-brief , documents , shopping , generate_podcast , custom-connector-setup |↵| + templates/ | 1 | custom-connector-setup |",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Here is the entire development process, quoted from new_preamble.md :",
+      "text": "And here is the number that made me stop:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "You work in four stages: **Plan, Build, Verify, Submit**.",
+      "text": "**457,071 bytes of instructions**, and they are wildly unevenly distributed.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Calling [tool:web_artifacts.finalize_plan] ends Plan, and the Build message follows.",
+      "text": "shopping alone is 77,150 bytes across 745 lines.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "And from builder_head.md , the mechanism:",
+      "text": "hotel-booking is 20,513.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Each stage has one tool call that completes it, and the next stage's message shows up right after the tool result; **you don't decide when to move on.**",
+      "text": "subscription-status is 1,522 across 23 lines.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "That is the detail I did not expect.",
+      "text": "A **51× spread** between the largest and the smallest.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The builder is not an agent with a plan it follows.",
+      "text": "One skill — shopping — is **16.9% of the entire corpus**.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The builder is an agent **being driven through a state machine by the runtime**, one tool call at a time.",
+      "text": "It is 745 lines of instructions about buying things.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The stage message arrives when the previous stage's tool returns.",
+      "text": ":::tip{title=\"Why the size spread is the interesting part\"}↵ subscription-status is 23 lines.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The agent never gets to decide it is done.",
+      "text": "It is a status readout.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The four stages, and the one tool call that closes each:",
+      "text": "shopping is 745 lines, and it is not padded — it covers catalog search, result resolution, a results widget, browser checkout, cashback comparison, deal search, gift planning, social shopping links, virtual try-on, and a product-image script.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "| Stage | The call | What it does |↵|---|---|---|↵| **1.",
+      "text": "Meta's own system prompt says: *\"Do not hard-code it or seed sample rows the user did not ask for.\"* The shopping skill honours that in a way that is almost funny — 745 lines of instructions about how to buy a product correctly, because the agent is expected to *actually buy it*.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Plan** | web_artifacts.finalize_plan | Probe every source for real, then submit a data plan |↵| **2.",
+      "text": "The size of a skill tells you how much trust Meta places in the agent doing that thing without checking.↵:::",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Build** | web_artifacts.build | Write source, apply migrations, bundle, audit |↵| **3.",
+      "text": "Each skill carries a category , and Meta's own taxonomy is more revealing than anything I would have grouped by hand — because I would have grouped by intuition, and Meta groups by what it is selling.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Verify** | web_artifacts.audit | Open the live app, drive it, judge it |↵| **4.",
+      "text": "| Category | Skills | In the default prompt | Withheld |↵|---|---|---|---|↵| Travel and local plans | 9 | 9 | 0 |↵| **Business** | **7** | **1** | **6** |↵| Communication | 6 | 5 | 1 |↵| Shopping | 6 | 6 | 0 |↵| Work and knowledge | 6 | 3 | 3 |↵| Media | 5 | 5 | 0 |↵| Finance | 4 | 2 | 2 |↵| Learning and customization | 4 | 3 | 1 |↵| Health and fitness | 3 | 2 | 1 |↵| Personal planning | 3 | 2 | 1 |↵| Creation | 2 | 1 | 1 |↵| Home | 2 | 1 | 1 |↵| Privacy | 1 | 1 | 0 |↵| Writing | 1 | 0 | 1 |",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Submit** | web_artifacts.exit_build | Ship it, or exit with needs_user_input |",
+      "text": "Two categories have exactly one skill in them, and both are surprising.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Before Plan is submitted, **you cannot edit the source.** finalize_plan unlocks write , edit , and web_artifacts.build .",
+      "text": "** Privacy is forget .** Not \"privacy\" as a theme — a single skill, whose title is \"Forgetting Personal Information,\" whose description is *\"Remove information the user explicitly asks Muse to forget, from memory, its copies and any work that could bring it back.\"* Meta filed deletion as its own category, because in an agent that accumulates a model of you, deletion is a first-class capability and not a settings toggle.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "That is a hard gate enforced by the tooling, not a rule the model is asked to follow.",
+      "text": "** Writing is translation .** That is the entire writing category.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "And the plan is not a hand-wave.",
+      "text": "Not \"writing\" the way a word processor means it.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "plan.md specifies the exact shape of data_plan.markdown :",
+      "text": "Translation and nothing else.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "And it is persisted **verbatim** to .harness/plan.json .",
+      "text": "And the categories that have no withheld skills at all — Travel and local plans (9/9 in prompt), Shopping (6/6), Media (5/5), Privacy (1/1) — are precisely the consumer ones.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The real thing on the Muse VM reads:",
+      "text": ":::anote{title=\"The sentence I think the catalogue actually says\" icon=\"🧭\"}↵Meta believes its users are **people with a life to administer** — travel, groceries, meals, tickets, media, shopping — and it puts all of that in the default prompt.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "A colour palette.",
+      "text": "The half of the catalogue that touches **money and work** — advertising, outreach, store operations, bookkeeping, social publishing, mortgage comparison — it does not.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "A typographic scale.",
+      "text": "Six of the seven Business skills are withheld.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "A moment description: *\"Neo on his phone wants to check a file in the neo01 clone Muse just downloaded, without firing off one shell command at a time.\"*",
+      "text": "That is not a coincidence of taxonomy.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "**Meta is generating design briefs.** There is a visual_design_cards.md in the prompt tree.",
+      "text": "That is a product decision about what to advertise.↵:::",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The builder is being handed a design system before it writes a line of CSS.",
+      "text": "Now.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "From plan.md :",
+      "text": "Which of these would you have guessed a personal AI agent shipped with?",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "A source that fails two real attempts through different paths is settled: record it as skipped or blocked and move on.",
+      "text": "mortgage-comparison is my answer for \"most surprising.\" It sits in the catalogue next to flight-tracking and groceries , unremarked, as though comparing mortgages were the same *kind* of thing as tracking a flight.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "And from the standing rules:",
+      "text": "And it comes with a spend capability.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Do not hard-code it or seed sample rows the user did not ask for.",
+      "text": "shopping names fifteen connectors, among them **Stripe Link** and **Shop Pay**, and the schema in muse_db has runtime.stripe_link_spend_requests , runtime.checkout_spend_operations , and runtime.checkout_spend_checkpoints in it.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Do not resolve partial dates, quantify qualitative preferences, or auto-populate synthetic plans, logs, history, totals, or counts.",
+      "text": "The agent can complete a purchase.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "These two lines together are a **product-integrity specification**.",
+      "text": "Meta built the receipt trail.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The failure mode Meta is engineering against is not \"the agent cannot code.\" It is \"the agent invents plausible data and the user believes it.\" The builder is instructed to *prove effects, not presence* — to --fill a unique marker, or read a count before and after — because a Space that looks right and is wrong is worse than no Space.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
       "text": "---",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Underneath the four stages is a Rust crate, hatch_spaces::build_pipeline::build_space .",
+      "text": "Every skill's skill.yaml has a boolean called include_in_prompt .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The binary is stripped, but the stage names survive in the string table, and they are exactly what you would guess:",
+      "text": "It is the mechanism I was looking for when I wrote in the first draft of this post that *\"half a megabyte cannot fit in a context window, so something decides what gets loaded when.\"* Here is what it actually decides.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Thirteen stages.",
+      "text": "**41 of 59 are true .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Each has a failure code of the form web_artifact_build_{stage}_failed .",
+      "text": "18 are false ** — and the flag does what it says.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The TypeScript implementations of the interesting ones ship alongside, in /opt/hatch/skills/spaces/ts-runtime/ :",
+      "text": "A false skill's description is not in the default prompt.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "| Concern | File |↵|---|---|↵| Client bundler | sdk/src/build.ts |↵| Server action validator | worker/src/validate-server-actions-cli.ts |↵| Client validator | worker/src/validate-client.ts |↵| Privileged contract extraction | worker/src/extract-privileged-contracts-cli.ts |↵| Drizzle migrator | worker/src/migrate-cli.ts |↵| Playwright audit | worker/src/playwright-audit.ts |↵| CVM bundler | cvm/src/build-cvm-client.ts |",
+      "text": "The agent has to go and fetch it.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The whole flow, end to end:",
+      "text": "The withheld eighteen:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Two things in there deserve attention.",
+      "text": "Look at that list again against the categories.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "** collaborator_review ** is a stage I have no documentation for, and it sits between bundling the client and producing the CVM bundle.",
+      "text": "**Six of the seven Business skills.** Both of the money-adjacent Finance skills I would have guessed were core — mortgage-comparison and business-finance .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The name suggests a model reviewing the built artifact.",
+      "text": "Three of six Work and knowledge — including muse_db and wide-research .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "I did not chase it.",
+      "text": "The only category with **zero** withheld skills is Writing , which is translation alone.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "** cloudflare_share_bundle ** is the last stage, and it is the only one that has nothing to do with running the Space.",
+      "text": "And here is the thing that made me stop reading and go back to the raw files:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "It exists to produce a publishable snapshot.",
+      "text": "** muse_db is on that list.**",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "A fullstack Space runs as a worker spawned by the daemon, loading server/dist/actions.js and speaking **NDJSON over stdin and FD 3**.",
+      "text": "The skill carrying all 184 tables of Meta's control-plane schema — runtime.messages , agent.sessions , ideas.bandit_arm_state , self_improvement.objective_state — is **not in the default prompt**.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The frames are ready , data , end , error , invalidate_queries .",
+      "text": ":::warning{title=\"Meta withholds its own control-plane schema from the default context\"}↵I had this backwards when I first wrote this post.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The environment carries HATCH_SPACE_DIR , HATCH_SPACE_SLUG , HATCH_ACTION_PROTOCOL_FD , HATCH_SPACE_INFERENCE_SOCKET , HATCH_SPACE_PRIVILEGED_SOCKET .",
+      "text": "I said the 184-table schema *\"ships by default, to every user.\"* It does not.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "And the ctx object handed to every action:",
+      "text": "include_in_prompt: false means the agent is expected to reach for it deliberately, in the moment it needs to trace something across tables — which is exactly what the description says: *\"Inspect database-backed Muse records for diagnosis and cross-table tracing when purpose-built product tools do not expose the needed state.\"*",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Two rules in the builder prompt are worth quoting because they show how much of the platform is guardrail rather than feature:",
+      "text": "That is a better design than what I claimed, and it is a more interesting one.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "ctx.inference.complete(prompt, {schema}) is the only sanctioned way to run a model in a Space — no client-side ML, no downloaded weights, no third-party inference API, no heuristic stand-in.",
+      "text": "The agent gets the **product tools** by default, and the **schema** as a fallback for when the product tools do not expose the state it needs.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "React Query is SDK-owned — spaceQueryClient is mandatory; validate-client.ts rejects new QueryClient(...) and star-imports.",
+      "text": "Meta built a read-only SQL window onto its own control plane, shipped the map, and then chose not to put the map in the prompt.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The agent has to know it exists before it can ask for it — and the way it knows is muse.skill_search .↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The practical version, for anyone who builds on this: a skill you rely on can be absent from a session, and the flag tells you which.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Six of seven Business skills are false .",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "If you are waiting for Muse to run an ad campaign and it never loads the skill, that is not a bug in the agent.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Three skills are not consumer capabilities at all.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "custom-connector-setup teaches the agent to extend itself.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "muse_db reads Meta's database.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "And forget deletes.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "forget is the one I would read end to end.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "It is 7,265 bytes and 77 lines, and it is the only capability in the catalogue whose failure mode is *destroying the user's data*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "It exists because a personal agent accumulates memory, and memory accumulates wrong.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "~/MEMORY.md , muse.memory_search , muse.memory_explain — and a way to make the agent let go of something.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "It even carries a references/artifact-inventory.md , because forgetting a Space's data is a different problem from forgetting a preference.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta built a deletion workflow with a plan/confirm gate into an agent that otherwise never asks permission for anything.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
       "text": "---",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Here is the single best thing in the whole investigation, and I want to give it room.",
+      "text": "Every skill is a directory.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "sdk/src/build.ts opens the client bundler with this:",
+      "text": "Every directory has a SKILL.md .",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Read that again.",
+      "text": "And here is the first thing that surprised me, because it is the opposite of what every other agent framework does:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "**Meta wrote a comment addressed directly to agents, explaining why the agent is not supposed to remove the guard.**",
+      "text": "**There is no YAML frontmatter in any of the 59 files.**",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "That is unusual and it is excellent.",
+      "text": "I checked every one:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Most guardrails against agent misbehaviour are enforced silently, or by hoping the model complies.",
+      "text": "Not one.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "This one says: *I know you are going to try this, I know you are going to think deleting the check is clever, here is why it will not work, and here is what to do instead.*",
+      "text": "58 of them start with a Markdown # heading.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The guard is HATCH_SPACES_BUILD_DRIVER !== \"1\" .",
+      "text": "One — custom-connector-setup — starts with an HTML comment block.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "It is one environment variable.",
+      "text": "The metadata lives in a **sibling file**, skill.yaml :",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "And since I was running as root inside the daemon's own container, I could set it.",
+      "text": "Six keys, and the key-frequency across all 59 files is exact:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": ":::warning{title=\"This is a correctness guard, not a security boundary\"}↵The comment says it plainly: *\"Running the build by hand compiles source but does NOT migrate, verify, register, or deploy anything, so your changes never reach the live web artifact.\"*",
+      "text": "| Key | Present in | What it is |↵|---|---|---|↵| name | 59 | snake_case identifier — spoken_audio , not spoken-audio |↵| title | 59 | The human label |↵| description | 59 | One sentence, quoted |↵| include_in_prompt | 59 | Boolean |↵| availability | 59 | A map of capability requirements |↵| category | 57 | The grouping |↵| features | **1** | A map of sub-capabilities — only shopping has one |",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "You get client/dist and server/dist .",
+      "text": "Two keys missing from two skills, one key present in exactly one.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "You do **not** get migrations applied, no .space-build/ , no CVM bundle, no privileged-contract extraction, no icon selection, no Playwright audit, no registration.",
+      "text": "That is not a schema anybody enforces with a linter.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The guard exists to stop a well-meaning agent from shipping a half-built Space and not noticing.",
+      "text": "That is a convention that grew.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "It is not stopping me.",
+      "text": "Every skill carries an availability: block.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "**Root inside the container defeats it in one export .**↵:::",
+      "text": "The common key is confidential_vm , and it is true for 53 of the 59.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "That distinction matters, because it is the difference between a guard and a wall — and I will come back to which one this is.",
+      "text": "The six exceptions are the interesting ones:",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "I went looking for the wall, because a guard you can export past is not a wall.",
+      "text": "| Skill | Category | Also withheld from prompt?",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The catalog is **remote Postgres**.",
+      "text": "|↵|---|---|---|↵| business-brief | Business | yes |↵| live-page-checks | Shopping | no |↵| muse-early-access | Learning and customization | no |↵| muse-feedback | Learning and customization | no |↵| share-ideas | Communication | no |↵| smb-product-shots | Business | no |",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "There are no local Postgres binaries, no data directory, no socket.",
+      "text": "Remember what Confidential VM is: the mode where the VM runs on hardware such that not even Meta can see inside it.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "spaces.spaces holds space_slug , space_root_path , current_build_id , construction_status , source='local' .",
+      "text": "It shipped later in 2026 and it is not the default.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "Credentials resolve through authd over a Unix socket.",
+      "text": "So these six skills **do not work in Confidential VM**.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "The daemon's HTTP API is ACL-gated by *trust class*.",
+      "text": "Four of them are the ones that talk to Meta's own services — early access, feedback, sharing an Idea — and two are the ones that reach into a business's live pages and accounts.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "My request to /run/hatch/noded/http-api.sock was reset, and the binary carries the refusal vocabulary:",
+      "text": "Meta drew the line at: *anything that hands data to Meta, or reads a business's live state, does not run where Meta cannot watch.*",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
-      "text": "And there is a read-only SQL facade, muse.db :",
+      "text": "That is a security boundary expressed as a field in a YAML file, in a directory of 59, and it is the only place in the whole skill system where a capability is withheld on privacy grounds rather than prompt-budget grounds.",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Fourteen skills have a title that is not simply the directory name capitalised.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Several of the gaps are large:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| Directory | Title |↵|---|---|↵| business-finance | **Bookkeeping and Invoicing** |↵| knowledge-organization | **Notes** |↵| email-management | **Email** |↵| messaging | **Messaging Other People** |↵| live-page-checks | **Price and Stock Checks** |↵| wearables-comms | **Calls and Texts from Glasses** |↵| forget | **Forgetting Personal Information** |↵| health-review | **Health Review and Visit Preparation** |↵| meeting-follow-up | **Meeting Notes and Follow-ups** |↵| generate_podcast | **Podcast Production** |↵| smb-product-shots | **Product shots** |↵| custom-connector-setup | **Custom Connectors and MCPs** |↵| muse_db | **Muse Db** |↵| music-discovery | **Music** |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "business-finance is my favourite.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The directory name promises personal finance; the title says *bookkeeping and invoicing*.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The skill does not budget your money — it reconciles a business's books and chases its invoices.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta renamed the concept in the human-facing label while leaving the directory name as the internal one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "That tells you something about which half of the catalogue is being steered at whom.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "shopping has a features: block, and it is the most sophisticated metadata in the tree:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "That is **sub-skill routing**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "A skill that contains three separately-addressable capabilities, each with a natural-language trigger phrase the agent matches against the user's message.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "This is how one skill does the work of three without three skills competing for the same query.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "wearables-comms is the only skill with a devices: list:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta Quest, Ray-Ban Display, Neural Band.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The skill declares which hardware it needs, and the agent presumably checks.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "And three skills carry a manifest.yaml that declares a **connector CLI**:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Those binaries are in /opt/hatch/bin/ — the same 410-entry directory I found when I went looking for privilege separation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "tts , flights , hotels are real executables, and the skill is the agent-facing wrapper around their subcommands.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Eleven skills reach for a CLI binary directly:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "facebook-cli is in shopping .",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "So the agent that helps you buy things is driving Meta's own first-party commerce tooling.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Here is the layout, in full:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Read the arrows carefully.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "**The agent does not read the directory.** It searches.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Every single one of the 59 skills names muse.skill_search — all 59, every one — and 105 of them name muse.connector_search .",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The catalogue is not a prompt that gets pasted in.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "It is an **index the agent queries**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The full tool-name census across the tree:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| Tool | Times named | What it is |↵|---|---|---|↵| muse.connector_search | 105 | Find a connector for a service |↵| muse.skill_search | 59 | Find a skill |↵| muse.create_options | 11 | Render reply choices |↵| muse.read | 4 | Read a file |↵| muse.exec | 4 | Run a command |↵| muse.db | 3 | Query the catalog |↵| muse.memory_search | 1 | Look up remembered facts |↵| muse.memory_explain | 1 | Explain where a memory came from |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Plus the non- muse namespaces: browser.browse (60), browser.open (26), browser.search (18), cron.add (8), device.list (6), user_goal.* , artifact.* , shopping.* , forget.* , tracking.* , traveler_details.* , wearables.* , widget.* , media.* , device.* , workflow.* .",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Only one skill reaches for the deferred-namespace mechanism:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Everything else assumes its namespaces are already resident.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "That is a meaningful asymmetry — remember-products is the one skill that must coordinate with *another* skill's tool surface, so it needs to control load order.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Here is a mechanism I missed until I read all 59 skill.yaml files end to end.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The description field is not only documentation — it is **loader instruction**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Several descriptions tell the agent how and when to load the skill, and some tell it what *not* to do.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Two skills claim priority outright:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Three claim exclusivity:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "And one skill routes *away from itself*:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Read that last one carefully, because it points at a skill that **does not exist**:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "There is no social-competitor-analysis skill in the tree.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "One skill's description tells the agent to go and find a skill that is not there.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "That is either a stale description from a removed skill, or a reference to something that ships separately — a skill outside /opt/muse/skills/ , or one delivered by the search tool itself.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "I could not determine which from the files alone.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "It is worth noticing because it is the seam.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The skills that *are* in the tree have descriptions written for a human reader — a shop owner, a traveller, a person who wants their photos organised.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The one description that is written for *another agent* is the one that points at a sibling skill, and it is the one that is broken.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "~/workspace/custom-skills/ holds skills you wrote, in the same format, and it survives VM replacement because it lives under ~ .",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "And custom-connector-setup ships the templates for both trees:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta ships a scaffolder that generates a **skill** and a **connector** together, along with bin/dynamic_credentials.py and bin/scaffold-connector-docs .",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The skill description says what it is for:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "*\"Connect a service Muse does not bundle through its API or MCP server, keep its credential in Muse's secure connection flow, and save the connector doc and any reusable skill.\"*",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "That is Meta telling you how to extend its agent, and handing you the templates.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "muse_db is not a capability.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "It is not a consumer or business workflow.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "It is **documentation of Meta's own production database**, and it is 42.5% of the entire skill tree.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "189 files.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "4 of them are instructions and references:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The other **184** are one markdown file per table:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Spread across 17 schemas:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| Schema | Tables | Schema | Tables |↵|---|---|---|---|↵| runtime | 36 | goals | 10 |↵| agent | 26 | spaces | 9 |↵| ideas | 24 | activity | 8 |↵| feed | 16 | health | 8 |↵| device | 13 | memory | 6 |↵| scheduler | 12 | media | 4 |↵| | | self_improvement | 4 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "184 tables of Meta's control plane, rendered as markdown reference documentation, shipped inside a skill the agent can load.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "The skill is 23 lines.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "It uses one tool:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "And the December post already found out what that tool will and will not do.",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "From the binary's own strings:",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     },
     {
       "text": "*\"accepts exactly one SELECT statement\"* … *\"data-changing statements are not allowed inside muse.db\"*",
       "sourceRef": {
         "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "So agents are *designed* to read the catalog.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "They are not designed to write it.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "And a write is possible — the SQL for insert into spaces.spaces is right there in the binary, and I had the credentials.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "I did not do it, and the reason is worth stating, because it is the reason you should not either.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": ":::tip{title=\"Why I stopped\"}↵I could have written the catalog row.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "I would have produced a Space that appears in the Library and misbehaves in ways that are tedious to debug — because the machinery that makes a Space *work* lives in the register stage, which the hand-run build skips: generated privileged contracts, applied migrations, the audit, version history, the construction_status lifecycle.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The catalog would say \"succeeded\" for something that was never verified.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "That is not a hack.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "That is vandalism with extra steps.↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Every Space that ships passes a Playwright audit.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The real report from my own file browser:",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Four seconds.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "One navigation.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "And then a report that reads like a security review rather than a smoke test.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The things worth noticing:",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "**The ARIA snapshot is the centre of it.** The audit addresses elements by *accessible name* — it reads the accessibility tree, not the DOM.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Which is why the scaffold tells builders: *\"Name every control you render.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The audit addresses an element by its accessible name.\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "An unnamed button is not a style problem.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "It is an element the audit cannot address, and therefore cannot verify.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "**Egress lockdown is on by default and it is enforced at the transport layer.** transport_ledger_active: true , egress_lockdown: true , and then a full ledger of every connection the page made.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "unexplained_transport_hosts: [] — the page made two connections, both to the capture harness, and nothing else.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "external_blocked: { \"count\": 0 } .",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "** overflow_px: 0 at 390px.** Touch-first is enforced, not suggested.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The builder prompt says so explicitly: *\"touch comes first (often there is no hover)\"* and *\"phone width must work without horizontal scroll.\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "** interactive_nodes: 46 ** — and the report has separate buckets for unreachable_controls , clipped , broken_images , text_issues , console_errors , external_fetch_failures , blocked_affordances , blocked_requests .",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": ":::anote{title=\"What this audit is actually for\" icon=\"🔍\"}↵It is not a screenshot comparison.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "It is not a snapshot test.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "It is an **accessibility-and-egress conformance gate**.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The Space has to be drivable by name, readable at phone width, and provably not talking to anyone it should not.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "That is a much higher bar than \"it renders\", and it is a bar that happens to make the generated apps *better* — because an app whose every control has a name is an app a screen reader can use and a test can drive.↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "And note the last line of verify.md :",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "*\"For a creation, drive each kind of control or flow once… Prove effects, not presence: --fill a unique marker, or read a count before and after.\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The audit does not check that the button exists.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "It checks that **the button does something**.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Spaces can reach the host.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "That is the whole point of a Space — it is a web app that can do real things to real files.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "And the mechanism is clean.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "You declare capabilities in server/src/privileged.ts :",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The build then generates a portable descriptor from it:",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "And the worker advertises, in its ready frame, which contracts each action is allowed to call.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The action declares the contract and calls ctx.executePrivileged .",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Here is where it gets good, and where the story turns.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The vm-terminal Space — the browser terminal over the Muse VM — discovered during its own build that **privileged filesystem access is jailed to the Space's own folder.** Its source says so, in a comment I did not write and Meta did not put in a changelog:",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "*\"privileged invocations are filesystem-jailed to this Space's own folder under /home/hatch (verified during the build: ls ~ shows only workspace/ts-spaces/vm-terminal), so a command run here could never reach the user's real home directory or the neo01 clone.\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "So the terminal could not reach the filesystem.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "And the fix it chose is the most interesting line in the entire platform:",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "*\"the startCommand action spawns an agent task on the real VM that runs a server-generated script verbatim.\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "ctx.agent.spawnTask(message, { expectsAction: \"<actionName>\" }) starts a **detached Muse agent** that runs on the real machine and writes its result back by calling a Space action.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Read that sentence carefully, because it is the shape of the whole system:",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The Space cannot touch the host.↵The Space can ask an agent to.↵The agent writes back through the same typed action boundary the UI uses.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "**The agent is a runtime primitive, not a feature.** It is how a sandboxed web app gets capabilities, and it is the same primitive the file browser uses to read your real home directory, because the privileged jail blocks that too.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The neo01-file-browser solves it the same way, with agent-read.mjs , and then re-applies the safety rules *after* the agent returns — finishAgentRead re-validates the payload with zod, strips protected content to metadata, and drops protected search matches.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The agent's output is untrusted input to a second validator.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "And it has to be, because the agent is a language model reading a filesystem.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": ":::tip{title=\"The shape of the whole platform in one sentence\"}↵**A Space is sandboxed from the host, and an agent is the sanctioned bridge back.**",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Which means the agent is simultaneously the most powerful thing in the architecture and the least trustworthy.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "Meta's design answers that by never letting the agent's output skip a typed, validated action boundary.↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "I asked the agent this directly, because the answer was not obvious from the source.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "*\"Is it possible to develop and deploy space app from opencode to muse and completely by pass muse\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
-      }
-    },
-    {
-      "text": "The answer splits three ways, and the three ways are different boundaries.",
-      "sourceRef": {
-        "type": "post",
-        "id": "i-let-an-agent-read-metas-agent-factory",
-        "title": "I Let an Agent Read Meta's Agent Factory",
-        "url": "/blog/i-let-an-agent-read-metas-agent-factory/"
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
+        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
     }
   ],
   "hasMore": true,
-  "totalCount": 2101
+  "totalCount": 2275
 }

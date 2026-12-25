@@ -1,0 +1,1812 @@
+{
+  "sourceId": "post-fifty-nine-skills-muse-agent-catalogue-zh-TW",
+  "locale": "zh-TW",
+  "source": {
+    "kind": "single-post",
+    "postId": "fifty-nine-skills-muse-agent-catalogue"
+  },
+  "sentences": [
+    {
+      "text": "↵Muse 的 VM 上有一個目錄，裡面有 59 個子目錄，而每一個都是代理會的一件事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "我讀這個平台讀了好幾個禮拜——先是那台機器，然後是在上面蓋東西的那座工廠——卻從來沒看過這個。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它一直都在那裡，在 /opt/muse/skills/ ，一行一個能力，而我直接走過去了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "接下來是整份目錄，每個技能附上它自己那一行說明，以及 Meta 把它歸進哪個類別。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "說明文字是 Meta 自己的原文，我只截了第一個子句。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| 技能 | 類別 | 它做什麼 |↵|---|---|---|↵| advertising-campaigns | Business | 規劃、推出並改善付費廣告，從商業目標與受眾，一路到創意、預算與成效分析 |↵| business-brief | Business | 針對單一商家的一份短簡報：一個有日期的發現，加上一個下一步 |↵| business-finance | Finance | 對帳、製作與寄送發票、追蹤款項 |↵| custom-connector-setup | Learning and customization | 透過 API 或 MCP 連上 Muse 沒有內建的服务，並存成可重用的技能 |↵| customer-outreach | Business | 規劃並寄送經過同意的 email、SMS 與電子報外發，再衡量成效 |↵| device-data | Personal planning | 讀取 Muse 儲存區裡快取的聯絡人與行事曆事件，並刪掉本機副本 |↵| documents | Work and knowledge | 讀取、撰寫與修訂文件、PDF、試算表與簡報 |↵| email-management | Communication | 從正確的信箱裡收發、分類與草擬郵件 |↵| event-tickets | Travel and local plans | 找到對的活動與座位，以實際到手總價比較一手與轉售票，然後買下、轉讓或轉售 |↵| experience-booking | Travel and local plans | 找出並預訂目的地要做的事：導覽、一日遊、課程、景點門票 |↵| file-hosting | Work and knowledge | 把檔案放到對的人打得開的地方，並回傳一個安全連結 |↵| financial-planning | Finance | 編預算、測試一筆消費買不買得起，或規劃還債 |↵| fitness-tracking | Health and fitness | 對照使用者的目標，檢視活動量、睡眠、恢復與身體量測的變化 |↵| flight-booking | Travel and local plans | 為指定的艙等找到並預訂最完整的航班，以經核實的總價與飛行時間為準 |↵| flight-tracking | Travel and local plans | 查航班即時狀態，並監控已預訂的行程，看有沒有值得處理的班次、登機口與票價變動 |↵| food-ordering | Shopping | 點一份餐點外送或自取 |↵| forget | **Privacy** | 移除使用者明確要求 Muse 忘記的資訊，從記憶到任何可能把它帶回來的工作 |↵| form-design | Creation | 設計或修訂表單與問卷，問題清楚、填答路徑經過測試、答案讀得回來 |↵| generate_podcast | Media | 蒐集、寫稿並製作一集 podcast，可用一個或多個聲音，再依使用者授權的範圍交付、發布或排程 |↵| goals | Personal planning | 協助使用者建立並達成目標的指引 |↵| groceries | Shopping | 列購物清單並採買雜貨與居家必需品，外送或自取，含每週補貨與一道菜的備料 |↵| health-review | Health and fitness | 把健康紀錄與近期變化成一份摘要，供就診時向醫師提問 |↵| home-control | Home | 控制居家裝置與例行作業、查看錄下的攝影機事件，並確認每次變更都到位 |↵| home-search | Home | 找出並比較要買或要租的房子，然後安排看屋或預約導覽 |↵| hotel-booking | Travel and local plans | 以整段住宿總價比較各訂房網站、平台與短租，再訂下選定的房價 |↵| image-search | Creation | 以文字查詢網路，取得圖片 URL 與來源頁面 |↵| knowledge-organization | Work and knowledge | 在 Notion、Evernote、Google Docs 與 Drive 裡找出、加入並整理筆記與文件 |↵| live-page-checks | Shopping | 先讀取商品頁來確認現價、庫存與可購狀態，只有讀不到才啟動即時瀏覽器 |↵| marketplaces | Shopping | 在二手市集買賣或估價二手貨，附上安全的面交方式與有保障的付款 |↵| media-library | Media | 搜尋並檢視使用者的照片圖庫，包含已連接裝置的相簿 |↵| meeting-follow-up | Communication | 把會議的筆記、逐字稿或錄音變成決策、有明確負責人的待辦事項，以及復盤 |↵| messaging | Communication | 用使用者自己的帳號——WhatsApp、Messenger、Slack——傳訊息給別人，並把對話一路帶到結果 |↵| mortgage-comparison | Finance | 在相同前提下比較房貸方案：利率、APR、手續費與每月負擔並排對照 |↵| muse-early-access | Learning and customization | 關於 Muse 早期_access 計畫的問題、申請加入、查詢與撤回 |↵| muse-feedback | Learning and customization | 向 Muse 團隊提交意見與功能需求——每當代理撞上能力缺口時主動提出一次 |↵| muse_db | Work and knowledge | 查閱以資料庫支撐的 Muse 紀錄，用於診斷與跨表追蹤 |↵| music-discovery | Media | 找到正確的錄音、推薦音樂、建立或更新播放清單，並在指定裝置開始播放 |↵| place-discovery | Travel and local plans | 找出並比較可去的地方，附經核實的地點、營業時間與地圖 |↵| proactive-work | Personal planning | 主代理的一份私人副本，在使用者沒要求的情況下替他工作，並交回一個結果 |↵| remember-products | Shopping | 記住使用者要你保存的商品，並管理他的商品清單 |↵| restaurant-reservations | Travel and local plans | 找到真的有位子的餐廳，再透過餐廳自己的訂位管道或訂位平台訂位、更改或取消 |↵| scheduling | Communication | 找出跨人與跨時區都可行的時間，再下保留、發出邀請、分享預約連結或完成訂位 |↵| self-awareness | Learning and customization | 把關於自身的回答建立在代理的真實檔案系統上——它是誰、知道什麼、遵循哪些規則 |↵| share-ideas | Communication | 發布可重用的原生 Muse Idea，但絕不主動提起 |↵| shopping | Shopping | 除雜貨以外的任何商品問題：搜尋、反向圖片搜尋、比較、購買、試穿、現金回饋 |↵| smb-product-shots | Business | 把使用者要賣的東西的照片修得更好看，用於他的店鋪、刊登或 Instagram |↵| social-content-performance | Business | 使用者擁有或管理的社群帳號，自然內容的表現如何 |↵| social-publishing | Business | 以該帳號自己的語氣，為使用者管理的帳號撰寫貼文 |↵| spoken-audio | Media | 傳送語音訊息，或為 artifact 或排程任務配音，輸出成音訊檔 |↵| store-operations | Business | 經營線上商店的商品目錄、庫存、訂單、退款與出貨 |↵| subscription-status | Finance | 回答關於使用者 Muse 訂閱、方案、用量、token 與重設時間的問題 |↵| task-management | Work and knowledge | 在使用者自己的待辦工具（Todoist、Asana、Linear、Google Tasks）裡收錄、整理與更新任務 |↵| transcribe-recordings | Media | 以有界區塊轉錄音訊或影片，中斷後能續做而不必從頭來 |↵| translation | Writing | 為目標讀者翻譯文字、文件或影片，保留原意與可用格式 |↵| trip-planning | Travel and local plans | 規劃一趟可行的旅程，集中在同一份活的行程表，協調航班、住宿、交通、用餐與活動 |↵| trip-transport | Travel and local plans | 比較並預訂租車、火車、渡輪、巴士、單車與機場接送 |↵| wearables-comms | Communication | 從使用者的眼鏡撥打電話或發送簡訊，並調整它通知電話與簡訊的方式 |↵| wide-research | Work and knowledge | 針對多個彼此獨立的輸入做廣泛平行研究，產出共用的結構 |↵| workout-planning | Health and fitness | 設計一份實務的訓練或健身計畫，並依已完成的課表、強度與恢復狀況調整 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "再讀一次，慢慢讀，然後告訴我它說了什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "裡面有 mortgage-comparison 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還有 business-finance ，而它的真實標題是 **「Bookkeeping and Invoicing」**——它根本不做財務，它做的是對帳與催款。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還有 advertising-campaigns 、 customer-outreach 、 store-operations 、 smb-product-shots 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還有 shopping ，裡面有現金回饋與試穿。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還有 forget ，被歸在一個叫 Privacy 的類別下。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還有 self-awareness 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還有 workout-planning 緊挨著 wide-research 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "**那不是一份聊天機器人的功能清單。**那是一個產品決策，被渲染成 59 個目錄名稱。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這篇文章就是那份目錄裡有什麼、格式怎麼運作，以及它透露了 Meta 認為它的使用者是誰。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "VM 上的系統提示詞對這個目錄只有一句話，而這句話值得讀，因為它把整個生命週期都講完了：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "/opt/muse/skills/ ：系統技能，唯讀，且每次部署都會被替換。*",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "唯讀。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "每次部署都替換。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這就是 Meta 發佈技能的全部故事：映像檔被重新建置，目錄在你腳底下被換掉，你無法編輯它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "再往下幾行：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "~/workspace/custom-skills/ ：為這個使用者保存的自訂技能。*",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "兩棵樹。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "一棵是 Meta 的，唯讀而且短命。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "另一棵是你的，而且會留下。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "先把第一棵樹的形狀講準，因為形狀就是重點：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "**59 個目錄。445 個檔案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "最上層一個散落檔案都沒有。**這棵樹裡的每一樣東西都屬於某個技能。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "然後是分布。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "大多數技能是兩個檔案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "少數帶著一個 references/ 目錄放補充資料。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "三個有 manifest.yaml 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "幾個會附上程式碼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| 形狀 | 數量 | 例子 |↵|---|---|---|↵| 只有 SKILL.md + skill.yaml | ~40 | business-finance 、 groceries 、 translation 、 wide-research |↵| 加上 references/ | 15 | flight-tracking 、 trip-planning 、 email-management |↵| 加上 manifest.yaml | 3 | flight-booking 、 hotel-booking 、 spoken-audio |↵| 加上 scripts/ 或 bin/ | 5 | business-brief 、 documents 、 shopping 、 generate_podcast 、 custom-connector-setup |↵| 加上 templates/ | 1 | custom-connector-setup |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "然後是那個讓我停下來的數字：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "**457,071 位元組的指令。**而且分佈極不平均： shopping 一個就 77,150 位元組、745 行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "hotel-booking 是 20,513。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "subscription-status 是 1,522、23 行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "最大的和最小的之間差了 **51 倍**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "光是 shopping 一個技能就佔了整個語料的 **16.9%**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那是 745 行關於怎麼買東西的指令。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"為什麼尺寸落差才是重點\"}↵ subscription-status 是 23 行，它只是一個狀態讀取器。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "shopping 是 745 行，而且它不是灌水的——它涵蓋了目錄搜尋、結果解析、結果 widget、瀏覽器結帳、現金回饋比較、優惠搜尋、送禮規劃、社群購物連結、虛擬試穿，以及一個商品圖片腳本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta 自己的系統提示詞說：*「不要硬編碼，也不要植入使用者沒有要求的範例資料。」*而 shopping 技能以一種幾乎好笑的方式遵守了這條——745 行關於如何正確地買一件商品的指令，因為代理預期要*真的把它買下來*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "一個技能多大，告訴你 Meta 對代理在無人複查的情況下做那件事有多少信任。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "每個技能都帶著一個 category ，而 Meta 自己的分類法比我憑直覺分組更有意義——因為我會憑直覺分，而 Meta 是照著它在賣什麼來分的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| 類別 | 技能數 | 在預設提示詞裡 | 被排除 |↵|---|---|---|---|↵| Travel and local plans | 9 | 9 | 0 |↵| **Business** | **7** | **1** | **6** |↵| Communication | 6 | 5 | 1 |↵| Shopping | 6 | 6 | 0 |↵| Work and knowledge | 6 | 3 | 3 |↵| Media | 5 | 5 | 0 |↵| Finance | 4 | 2 | 2 |↵| Learning and customization | 4 | 3 | 1 |↵| Health and fitness | 3 | 2 | 1 |↵| Personal planning | 3 | 2 | 1 |↵| Creation | 2 | 1 | 1 |↵| Home | 2 | 1 | 1 |↵| Privacy | 1 | 1 | 0 |↵| Writing | 1 | **0** | **1** |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "有兩個類別裡只有一個技能，而且兩個都很意外。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "** Privacy 就是 forget 。**不是「隱私」這種主題——而是單一的一個技能，標題是「Forgetting Personal Information」，說明是*「移除使用者明確要求 Muse 忘記的資訊，從記憶、從它的副本，以及從任何可能把它帶回來的工作。」*Meta 把刪除本身歸成一個類別，因為在一個會累積你模型的代理裡，刪除是一項第一級能力，不是一個設定開關。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "** Writing 就是 translation 。**那就是整個寫作類別。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "不是一般人理解的那種「寫作」。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "只有翻譯，沒有別的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "而那些完全沒有被排除任何技能的類別—— Travel and local plans （9 個全在）、 Shopping （6 個全在）、 Media （5 個全在）、 Privacy （1 個全在）——恰恰就是消費者的那一批。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"我認為這份目錄真正在說的那句話\" icon=\"🧭\"}↵Meta 認為它的使用者是**有一些生活要管理的人**——旅行、雜貨、餐點、門票、影音、購物——而它把這全部放進預設提示詞。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "但那半邊會碰到**錢與工作**的目錄——廣告投放、外展、店務營運、記帳、社群發文、房貸比較——它沒有放。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "七個 Business 技能裡有六個被排除。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這不是分類法上的巧合。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這是關於要推銷什麼的產品決策。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那麼，這裡面哪些是你原本以為個人 AI 代理會附帶的？",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "我選 mortgage-comparison 當「最意外」的答案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它就擺在目錄裡，緊鄰著 flight-tracking 和 groceries ，毫無特別標示，仿佛比較房貸跟追蹤航班是同一*種*事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "而且它還附帶一套消費能力。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "shopping 點名十五個連接器，其中就有 **Stripe Link** 和 **Shop Pay**，而 muse_db 裡的 schema 也有 runtime.stripe_link_spend_requests 、 runtime.checkout_spend_operations 和 runtime.checkout_spend_checkpoints 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "代理可以完成一筆購買。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta 連收據軌跡都做好了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "每個技能的 skill.yaml 都有一個叫 include_in_prompt 的布林值。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "我第一次寫這篇文章時寫道：*「半個 megabyte 塞不進上下文視窗，所以一定有某個機制決定什麼時候載入。」*這就是它實際上決定的東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "**59 個裡有 41 個是 true 。18 個是 false **——而這個旗標的行為正如其名。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "false 的技能，它的說明不在預設提示詞裡。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "代理必須自己去取。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "被排除的那十八個：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "再把這份清單對照類別看一次。**七個 Business 技能裡的六個。**我原本會以為是核心的那兩個跟錢有關的 Finance 技能—— mortgage-comparison 和 business-finance 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "六個 Work and knowledge 裡的三個——包含 muse_db 和 wide-research 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "唯一**完全沒有**任何技能被排除的類別是 Writing ，而它就是 translation 一個。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "然後是那個讓我停下閱讀、回去翻原始檔案的東西：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "** muse_db 就在那份清單上。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那個帶著 Meta 控制平面全部 184 張資料表的技能—— runtime.messages 、 agent.sessions 、 ideas.bandit_arm_state 、 self_improvement.objective_state ——**不在預設提示詞裡**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": ":::warning{title=\"Meta 刻意不把自家控制平面的 schema 放進預設上下文\"}↵我第一次寫這篇文章時把這件事講反了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "我說那 184 張資料表的 schema*「預設就隨每個使用者一起出貨」*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "不是的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "include_in_prompt: false 代表代理預期要刻意去取它，在它需要跨表追查的那個當下——而它的說明正是這樣寫的：*「查閱以資料庫支撐的 Muse 紀錄，用於診斷與跨表追蹤，當專為此設計的產品工具沒有暴露所需狀態時。」*",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這比我原本宣稱的設計更好，也更有意思。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "代理預設拿到的是**產品工具**，而**schema** 則是當產品工具沒有暴露它需要的狀態時的後備。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta 做了一個對自家控制平面的唯讀 SQL 視窗，出貨了那份地圖，然後選擇不把地圖放進提示詞。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "代理得先知道它存在才能去要——而它知道的方式，就是 muse.skill_search 。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "實務上的版本，給要在這上面做東西的人：你依賴的某個技能可能不在某個工作階段裡，而這個旗標會告訴你是哪一個。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "七個 Business 技能裡有六個是 false 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "如果你在等 Muse 跑一場廣告投放而它就是沒有載入那個技能，那不是代理的 bug。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "有三個技能根本不是消費能力。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "custom-connector-setup 教代理如何擴充自己。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "muse_db 讀 Meta 的資料庫。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "而 forget 刪除東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "forget 是我會從頭讀到尾的那一個。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它 7,265 位元組、77 行，而且它是整份目錄裡唯一一個失敗模式是*摧毀使用者資料*的能力。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它的存在，是因為個人代理會累積記憶，而記憶會累積出錯。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "~/MEMORY.md 、 muse.memory_search 、 muse.memory_explain ——還有一個讓代理能放掉某件事的管道。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它甚至還帶了一份 references/artifact-inventory.md ，因為忘掉一個 Space 的資料跟忘掉一個偏好是兩回事。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta 在一個從不要求許可的代理裡，內建了一套帶著 plan／confirm 關卡的刪除流程。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "每個技能都是一個目錄。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "每個目錄都有一個 SKILL.md 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "而第一件讓我意外的事，是它跟其他每一套代理框架的做法都相反：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "**59 個檔案裡沒有任何一個有 YAML frontmatter。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "我每一個都查了：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "一個都沒有。58 個以 Markdown 的 # 標題開頭。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "一個—— custom-connector-setup ——以一段 HTML 註解區塊開頭。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "中繼資料放在一個**同層的檔案**裡， skill.yaml ：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "六個鍵，而且這 59 個檔案的鍵頻率是精確的：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| 鍵 | 出現於 | 它是什麼 |↵|---|---|---|↵| name | 59 | snake_case 識別碼——是 spoken_audio ，不是 spoken-audio |↵| title | 59 | 給人看的標籤 |↵| description | 59 | 一句話，加上引號 |↵| include_in_prompt | 59 | 布林值 |↵| availability | 59 | 一張能力需求對照表 |↵| category | 57 | 分組 |↵| features | **1** | 子能力的對照表——只有 shopping 有 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "兩個鍵各缺兩個技能，一個鍵只出現在一個技能裡。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這不是任何人会用 linter 強迫的 schema。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這是一個長出來的慣例。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "每個技能都帶著一個 availability: 區塊。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "共同的鍵是 confidential_vm ，在 59 個裡有 53 個是 true 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那六個例外才是有意思的：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| 技能 | 類別 | 同時也被排除在提示詞外？",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "|↵|---|---|---|↵| business-brief | Business | 是 |↵| live-page-checks | Shopping | 否 |↵| muse-early-access | Learning and customization | 否 |↵| muse-feedback | Learning and customization | 否 |↵| share-ideas | Communication | 否 |↵| smb-product-shots | Business | 否 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還記得 Confidential VM 是什麼嗎：那個讓虛擬機跑在連 Meta 自己都看不進去的硬體上的模式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它在 2026 年稍晚推出，而且不是預設值。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "所以這六個技能**在 Confidential VM 裡不能運作**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "其中四個是會把資料交給 Meta 自己的服務的——早期存取、回饋、分享一個 Idea——另外兩個則是會伸進商家線上頁面與帳戶的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta 劃的線是：*任何會把資料交給 Meta、或會讀取商家即時狀態的東西，都不在 Meta 看不到的地方執行。*",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那是用 YAML 檔案裡的一個欄位表達出來的安全邊界，在 59 個目錄之中，而且它是整個技能系統裡唯一一個以隱私為由（而非提示詞預算）排除能力的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "有十四個技能的 title 並不是把目錄名首字母大寫而已。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "其中幾個差距很大：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| 目錄 | 標題 |↵|---|---|↵| business-finance | **Bookkeeping and Invoicing** |↵| knowledge-organization | **Notes** |↵| email-management | **Email** |↵| messaging | **Messaging Other People** |↵| live-page-checks | **Price and Stock Checks** |↵| wearables-comms | **Calls and Texts from Glasses** |↵| forget | **Forgetting Personal Information** |↵| health-review | **Health Review and Visit Preparation** |↵| meeting-follow-up | **Meeting Notes and Follow-ups** |↵| generate_podcast | **Podcast Production** |↵| smb-product-shots | **Product shots** |↵| custom-connector-setup | **Custom Connectors and MCPs** |↵| muse_db | **Muse Db** |↵| music-discovery | **Music** |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "我最喜歡 business-finance 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "目錄名承諾的是個人財務；標題說的卻是*記帳與開立發票*。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這個技能不做你的預算——它對商家的帳本，並追它的應收帳款。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta 在給人看的標籤裡改掉了這個概念，卻把目錄名留成內部那個。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這告訴你，這份目錄的哪一半在被導向誰。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "shopping 有一個 features: 區塊，而它是整棵樹裡最高階的中繼資料：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那是**子技能路由**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "一個技能裡含著三個可以各自定址的能力，每個都帶一句自然語言的觸發片語，讓代理拿來比對使用者的訊息。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這就是一個技能可以做成三個技能的工作量，卻不會讓三個技能搶同一個查詢。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "wearables-comms 是唯一帶著 devices: 清單的技能：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta Quest、Ray-Ban Display、Neural Band。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "技能宣告它需要哪些硬體，而代理大概會去確認。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "而有三個技能帶著宣告**連接器 CLI** 的 manifest.yaml ：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那些執行檔就在 /opt/hatch/bin/ ——就是我去找特權分離時發現的那個有 410 個項目的目錄。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "tts 、 flights 、 hotels 都是真的執行檔，而技能是包在它們子命令外層、給代理用的那一層。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "有十一個技能會直接呼叫某個 CLI 執行檔：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "facebook-cli 就在 shopping 裡面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "所以那個幫你買東西的代理，驅動的是 Meta 自家的第一方商務工具。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "完整配置長這樣：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "仔細看那些箭頭。**代理並不會讀那個目錄。**它會搜尋。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "59 個技能每一個都點名了 muse.skill_search ——全部 59 個，一個不漏——而其中 105 個點名了 muse.connector_search 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這份目錄不是一段被貼進去的提示詞。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它是一份**代理會去查的索引**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "整棵樹的工具名普查：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| 工具 | 被點名次數 | 它是什麼 |↵|---|---|---|↵| muse.connector_search | 105 | 為某個服務找連接器 |↵| muse.skill_search | 59 | 找技能 |↵| muse.create_options | 11 | 顯示回覆選項 |↵| muse.read | 4 | 讀檔案 |↵| muse.exec | 4 | 執行命令 |↵| muse.db | 3 | 查目錄 |↵| muse.memory_search | 1 | 查記住的事實 |↵| muse.memory_explain | 1 | 解釋某段記憶的來源 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "再加上非 muse 的命名空間： browser.browse （60）、 browser.open （26）、 browser.search （18）、 cron.add （8）、 device.list （6）、 user_goal.* 、 artifact.* 、 shopping.* 、 forget.* 、 tracking.* 、 traveler_details.* 、 wearables.* 、 widget.* 、 media.* 、 device.* 、 workflow.* 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "只有一個技能會去碰那個延遲載入的機制：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "其他所有技能都假設自己的命名空間已經在位。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這個不對稱是有意義的—— remember-products 是唯一一個必須與*別的*技能的工具介面協調的技能，所以它需要控制載入順序。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還有一個機制，是我直到把 59 個 skill.yaml 全部從頭讀到尾才發現的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "description 欄位不只是文件——它是**載入指令**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "有幾個說明會告訴代理該怎麼、以及何時載入這個技能，有些則會告訴它*不要*做什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "兩個技能直接宣示優先權：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "三個宣示排他性：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "還有一個技能會把自己*往外*路由：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "仔細讀最後這一段，因為它指向一個**並不存在**的技能：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "目錄裡沒有 social-competitor-analysis 這個技能。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "有一個技能的說明叫代理去找一個不在那裡的技能。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那可能是被移除的技能留下的過期說明，也可能是指向某個另外送出的東西——一個 /opt/muse/skills/ 之外的技能，或是搜尋工具自己提供的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "我只從檔案裡沒辦法分辨。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這值得一提，因為那正是接縫所在。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "在樹裡的技能，說明是寫給人看的——店主、旅客、想整理照片的人。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "而唯一一段寫給*另一個代理*看的說明，就是那段指向同儕技能的，而它壞了。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "~/workspace/custom-skills/ 放著你寫的技能，同樣的格式，而且因為位於 ~ 之下，VM 被替換時它會留下。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "而 custom-connector-setup 同時為兩棵樹附上了樣板：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "Meta 出貨了一個可以同時產生**技能**與**連接器**的鷹架工具，外加 bin/dynamic_credentials.py 和 bin/scaffold-connector-docs 。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那個技能的說明寫著它是做什麼的：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "*「透過 API 或 MCP 連上 Muse 沒有內建的服务，把它的憑證留在 Muse 的安全連線流程裡，並存下連接器文件與任何可重用的技能。」*",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "這是 Meta 在告訴你怎麼擴充它的代理，並且把樣板直接交給你。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "muse_db 不是能力，也不是消費或商業流程。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它是**Meta 自家生產環境資料庫的文件**，而且它佔了整棵技能樹的 42.5%。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "189 個檔案。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "其中 4 個是指令與參考資料：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "另外 **184** 個是一張資料表一個 markdown 檔：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "散布在 17 個 schema 裡：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "| Schema | 資料表 | Schema | 資料表 |↵|---|---|---|---|↵| runtime | 36 | goals | 10 |↵| agent | 26 | spaces | 9 |↵| ideas | 24 | activity | 8 |↵| feed | 16 | health | 8 |↵| device | 13 | memory | 6 |↵| scheduler | 12 | media | 4 |↵| | | self_improvement | 4 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "184 張 Meta 控制平面的資料表，被渲染成 markdown 參考文件，裝在一個代理可以載入的技能裡。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "那個技能只有 23 行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "它只用一個工具：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "而十二月的文章已經查過這個工具能做什麼、不能做什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "來自執行檔本身的字串：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "*「accepts exactly one SELECT statement」*……*「data-changing statements are not allowed inside muse.db」*",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "所以代理有一個**通往 Meta 自家資料庫的唯讀 SQL 視窗**，還有一張 184 張表的地圖可以導航，而那份 schema 裡包括：",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "再讀一次那張清單，告訴我那是什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "**那是代理經濟的索引。**每個工作階段花了多少 token。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "壓縮程序對上下文做了什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "有沒有技能被作廢。prompt-scope 的裁決是什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "點子引擎挑中了哪一條 bandit 臂。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    },
+    {
+      "text": "自律改進子系統決定了什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "fifty-nine-skills-muse-agent-catalogue",
+        "title": "我讓一個代理讀懂了 Meta 的代理工廠",
+        "url": "/zh-TW/blog/fifty-nine-skills-muse-agent-catalogue/"
+      }
+    }
+  ],
+  "hasMore": true,
+  "totalCount": 311
+}
