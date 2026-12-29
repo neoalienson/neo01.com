@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>我向 AI 要的第一樣東西，不是 App - Decoding Digital Anomalies</title><meta name="description" content="代理式 AI 生成應用程式的速度，已經快過任何人檢查它們的速度。我向 AI 要的第一樣東西不是 App——而是一份規格、一組此刻會失敗的測試，以及一條能證明這個 App 確實可用的管線。Meta 的 Muse 已經展示了這套形態：一道代理改不動的計畫閘門、十三個階段、一次針對執行中應用程式的 Playwright 稽核，以及發布前那個必須由人按下的拇指。下面講如何把它和 TDD、BDD 與自動 CI 管線結合起來——以及為什麼結果反而更省 token。"><meta property="og:title" content="我向 AI 要的第一樣東西，不是 App - Decoding Digital Anomalies"><meta property="og:description" content="代理式 AI 生成應用程式的速度，已經快過任何人檢查它們的速度。我向 AI 要的第一樣東西不是 App——而是一份規格、一組此刻會失敗的測試，以及一條能證明這個 App 確實可用的管線。Meta 的 Muse 已經展示了這套形態：一道代理改不動的計畫閘門、十三個階段、一次針對執行中應用程式的 Playwright 稽核，以及發布前那個必須由人按下的拇指。下面講如何把它和 TDD、BDD 與自動 CI 管線結合起來——以及為什麼結果反而更省 token。"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-20T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-20T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><meta property="og:image" content="https://neo01.com/og/posts/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="我向 AI 要的第一樣東西，不是 App - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"我向 AI 要的第一樣東西，不是 App","name":"我向 AI 要的第一樣東西，不是 App","url":"https://neo01.com/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"代理式 AI 生成應用程式的速度，已經快過任何人檢查它們的速度。我向 AI 要的第一樣東西不是 App——而是一份規格、一組此刻會失敗的測試，以及一條能證明這個 App 確實可用的管線。Meta 的 Muse 已經展示了這套形態：一道代理改不動的計畫閘門、十三個階段、一次針對執行中應用程式的 Playwright 稽核，以及發布前那個必須由人按下的拇指。下面講如何把它和 TDD、BDD 與自動 CI 管線結合起來——以及為什麼結果反而更省 token。","datePublished":"2026-12-20T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app.jpg"],"keywords":["Agentic AI","Testing","Meta","DevOps"],"articleSection":["AI"],"inLanguage":"zh-TW"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/zh-TW/"},{"@type":"ListItem","position":3,"name":"AI","item":"https://neo01.com/zh-TW/categories/ai/"},{"@type":"ListItem","position":4,"name":"我向 AI 要的第一樣東西，不是 App","item":"https://neo01.com/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="我向 AI 要的第一樣東西，不是 App - Decoding Digital Anomalies"><meta name="twitter:description" content="代理式 AI 生成應用程式的速度，已經快過任何人檢查它們的速度。我向 AI 要的第一樣東西不是 App——而是一份規格、一組此刻會失敗的測試，以及一條能證明這個 App 確實可用的管線。Meta 的 Muse 已經展示了這套形態：一道代理改不動的計畫閘門、十三個階段、一次針對執行中應用程式的 Playwright 稽核，以及發布前那個必須由人按下的拇指。下面講如何把它和 TDD、BDD 與自動 CI 管線結合起來——以及為什麼結果反而更省 token。"><meta name="twitter:image" content="https://neo01.com/og/posts/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app.jpg"><meta name="twitter:image:alt" content="我向 AI 要的第一樣東西，不是 App - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>解碼數位異象</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/" class="header-nav-link active" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>工具</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/zh-TW/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>關於</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="搜索" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" class="lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-CN/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" class="lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="分類" data-astro-cid-r2kgrbk2><a href="/zh-TW/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-TW/categories/architecture/" class="header-category-link" title="架構" data-astro-cid-r2kgrbk2>架構</a><a href="/zh-TW/categories/cybersecurity/" class="header-category-link" title="網路安全" data-astro-cid-r2kgrbk2>網路安全</a><a href="/zh-TW/categories/development/" class="header-category-link" title="開發" data-astro-cid-r2kgrbk2>開發</a><a href="/zh-TW/categories/misc/" class="header-category-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/zh-TW/" class="drawer-nav-link active" data-astro-cid-bi27l4kv>Blog</a><a href="/zh-TW/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>工具</a><a href="/zh-TW/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>關於</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>分類</div><nav class="header-categories-nav" aria-label="分類" data-astro-cid-r2kgrbk2><a href="/zh-TW/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/zh-TW/categories/architecture/" class="drawer-nav-link" title="架構" data-astro-cid-r2kgrbk2>架構</a><a href="/zh-TW/categories/cybersecurity/" class="drawer-nav-link" title="網路安全" data-astro-cid-r2kgrbk2>網路安全</a><a href="/zh-TW/categories/development/" class="drawer-nav-link" title="開發" data-astro-cid-r2kgrbk2>開發</a><a href="/zh-TW/categories/misc/" class="drawer-nav-link" title="其他" data-astro-cid-r2kgrbk2>其他</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" class="drawer-lang-link" data-lang="en" data-astro-cid-idm6pdb5>English</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-CN/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" class="drawer-lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">我向 AI 要的第一樣東西，不是 App</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-12-20T00:00:00.000Z">12/20/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/ai" class="_categoryTag_yeftz_37">AI</a></div><div class="_tags_yeftz_51"><a href="/zh-TW/tags/agentic-ai/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Agentic AI</a><a href="/zh-TW/tags/testing/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Testing</a><a href="/zh-TW/tags/meta/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Meta</a><a href="/zh-TW/tags/devops/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-900/70 dark:text-emerald-300 dark:border-emerald-500/40">#DevOps</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1 _singleTab_qdbud_57 _active_qdbud_51" data-tab="toc" aria-pressed="true">目錄</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#示範不等於交付物" data-toc-link="示範不等於交付物">示範不等於交付物</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#muse-到底在做什麼" data-toc-link="muse-到底在做什麼">Muse 到底在做什麼</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#這算哪一種方法論" data-toc-link="這算哪一種方法論">這算哪一種方法論？</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#tddbdd-和-ci三樣都借" data-toc-link="tddbdd-和-ci三樣都借">TDD、BDD 和 CI：三樣都借</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#tdd先讓檢查失敗再讓它通過" data-toc-link="tdd先讓檢查失敗再讓它通過">TDD：先讓檢查失敗，再讓它通過</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#bdd用大白話把行為說清楚" data-toc-link="bdd用大白話把行為說清楚">BDD：用大白話把行為說清楚</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#ci讓機器去跑檢查" data-toc-link="ci讓機器去跑檢查">CI：讓機器去跑檢查</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#為什麼這反而更省-token" data-toc-link="為什麼這反而更省-token">為什麼這反而更省 token</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#我現在用的循環" data-toc-link="我現在用的循環">我現在用的循環</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#可以直接複製的提示詞" data-toc-link="可以直接複製的提示詞">可以直接複製的提示詞</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#還會出什麼問題" data-toc-link="還會出什麼問題">還會出什麼問題</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#這個站點本來就是這樣運作的" data-toc-link="這個站點本來就是這樣運作的">這個站點本來就是這樣運作的</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#我真正會告訴你的" data-toc-link="我真正會告訴你的">我真正會告訴你的</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>我向 AI 要的第一樣東西，不是 App。</p>
+<p>也不是設計稿。我要的是那個能告訴我這個 App 有沒有資格存在的東西：幾個用大白話寫清楚「能用」是什麼意思的例子，一組此刻會失敗的測試，以及一條每次代理碰程式碼都會把它們跑一遍的管線。</p>
+<p>然後，我才要 App。</p>
+<p>這個順序聽起來更慢。其實不是。它是「生成一個示範」和「產出可以信任的軟體」之間的差別。而且我越看 Meta 是怎麼造 Muse Spaces 的，就越確定：一個代理平臺真正有意思的部分根本不是應用程式生成器，而是圍著它的那座工廠。</p>
+<hr>
+<h2 id="示範不等於交付物">示範不等於交付物</h2>
+<p>代理現在能在人還沒說完第一個需求之前，就吐出好幾個看起來能跑的版本。這確實改變了寫程式的成本，卻沒有改變「正確」的成本。</p>
+<p>每一個生成出來的應用程式，都自帶一堆聲明：它會儲存資料；它不會把一個使用者的資料漏給另一個使用者；按鈕做的事和標籤寫的一樣；下一次提示詞改完之後它還能用；一次部署沒有悄悄弄壞登入頁。一個示範只能證明某一條路徑曾經看起來合理一次，證明不了上面任何一條。</p>
+<p>跳過驗證，你就成了測試套件。你到處點一點，讀一讀 diff，再問代理「你確定嗎」。這跟不上代理生成應用程式的速度，因為你的注意力跟不上。</p>
+<p>稀缺的資源不再是程式碼，而是<strong>能證明程式碼確實按聲明行事的可信證據。</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>一個示範</th><th>一條管線</th></tr></thead><tbody><tr><td>某一次展示了某一條快樂路徑</td><td>每次都跑同一組檢查</td></tr><tr><td>「在我的提示詞裡能跑」</td><td>可重現的命令和輸出</td></tr><tr><td>代理說它做完了</td><td>檢查說這個階段完成了</td></tr><tr><td>看起來對</td><td>證明效果</td></tr></tbody></table>
+<p>生成出來的應用程式是一個假設。管線才是檢驗它的辦法。</p>
+<hr>
+<h2 id="muse-到底在做什麼">Muse 到底在做什麼</h2>
+<p>Meta 的 Muse 是我見過的、把工廠當成產品本身來做的最清楚的例子。<a href="/zh-TW/2026/10/the-free-computer-muse-and-the-agentic-vm/">Muse VM 那篇文章</a>講的是那台機器；<a href="/zh-TW/2026/12/i-let-an-agent-read-metas-agent-factory/">代理工廠拆解</a>講的是你讓 Muse 造一個 Space 時到底會發生什麼。</p>
+<p>建置器不是一個帶著計畫和良好態度的代理。它是一台有四個階段的狀態機，而且<strong>由執行階段決定每個階段什麼時候結束</strong>：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>階段</th><th>結束它的呼叫</th><th>它做什麼</th></tr></thead><tbody><tr><td><strong>Plan</strong></td><td><code>web_artifacts.finalize_plan</code></td><td>探測資料來源，寫資料計畫和設計簡報</td></tr><tr><td><strong>Build</strong></td><td><code>web_artifacts.build</code></td><td>寫原始碼、套用遷移、打包</td></tr><tr><td><strong>Verify</strong></td><td><code>web_artifacts.audit</code></td><td>驅動執行中的應用程式並做出判斷</td></tr><tr><td><strong>Submit</strong></td><td><code>web_artifacts.exit_build</code></td><td>發布，或者停下來請求輸入</td></tr></tbody></table>
+<p>有三個細節比階段名字更重要。</p>
+<p><strong>計畫是一道鎖，不是一個建議。</strong> 在 <code>finalize_plan</code> 之前，建置器不能編輯原始碼。計畫會被持久化，而且有實實在在的結構：上下文來源、帶確切命令和範例輸出的已驗證資料來源、長期資料行為、被否決的方案，再加一份設計簡報。那不是一張願望清單，而是 Build 階段必須滿足的契約。</p>
+<p><strong>建置是一條有名字的管線。</strong> 階段底下是一條十三步的 Rust 管線——相依性、遷移、驗證、打包、特權契約擷取，等等——每一步都有自己的失敗碼。它壞掉的時候不會只說一句「建置失敗」，它會告訴你壞在哪一步。</p>
+<p><strong>驗證驅動的是執行中的產物。</strong> Playwright 稽核會打開真實執行的應用程式，讀取無障礙樹。它檢查控制項有沒有無障礙名稱、能不能到達、有沒有被裁切，檢查頁面在手機寬度下會不會溢出，有沒有主控台錯誤，以及應用程式有沒有在跟不該通訊的主機通訊。建置器的提示詞把標準叫做*「證明效果，而不是證明存在」*（prove effects, not presence）：填一個唯一標記，或者讀取操作前後的計數。稽核檢查的是按鈕<strong>真的做了事</strong>，不是頁面上有一個按鈕。</p>
+<p>而到最後，發布仍然需要已驗證的人類按一下。代理不能自己把它發出去。</p>
+<h3 id="這算哪一種方法論">這算哪一種方法論？</h3>
+<p>不是 TDD，也不是 BDD。</p>
+<p><strong>它不是 TDD。</strong> 應用程式層面沒有紅—綠—重構的循環：稽核是在建置之後跑的，不是在建置之前。也不存在先寫一個會失敗的應用程式測試的階段。</p>
+<p><strong>它不是 BDD。</strong> 沒有 Gherkin 檔案，沒有 Cucumber 執行器，也沒有和業務方一起敲定的 Given/When/Then 場景。稽核是面向行為的，但它是一致性閘門，不是 BDD 流程。</p>
+<p><strong>它只算部分規格驅動。</strong> Plan 階段有點像規格，而且執行得比我見過的大多數「規格驅動」流程都更硬。但它是一份資料和設計計畫，不是一份帶可追蹤驗收標準的完整需求規格。</p>
+<p>最準確的描述是：<strong>以計畫為閘門、以管線做驗證的開發</strong>（plan-gated, pipeline-verified development）。先規格，再程式碼，然後稽核，最後由人收尾。</p>
+<p>還有一個細節，讓這件事對 Meta 之外的每個人都有用：<strong>驗證用的測試基座早於每一個 Space 存在。</strong> Meta 把建置管線和 Playwright 稽核造了一次。每一個新應用程式都出生在它沒有寫過的檢查裡面。它在平臺層面是測試先行，儘管在應用程式層面不是。</p>
+<p>這才是值得借鏡的部分。</p>
+<hr>
+<h2 id="tddbdd-和-ci三樣都借">TDD、BDD 和 CI：三樣都借</h2>
+<p>Muse 展示了閘門長什麼樣，但它沒告訴你怎樣把一個具體應用程式說到足以讓這些閘門有意義。這正是三個更老的點子能拼起來的地方。</p>
+<h3 id="tdd先讓檢查失敗再讓它通過">TDD：先讓檢查失敗，再讓它通過</h3>
+<p>測試驅動開發說的是：先寫會失敗的測試，再寫讓測試通過的最小程式碼，然後收拾乾淨。</p>
+<p>用在程式設計代理身上，重要的不是儀式，而是<strong>紅色狀態</strong>。如果代理先寫實作再補測試，測試往往會描述程式碼已經在做的事，連 bug 一起描述進去。如果它先寫測試，再把失敗給你看，你就拿到了證據：這個檢查確實能發現你在意的問題。</p>
+<p>指令不是「加測試」，而是：</p>
+<blockquote>
+<p>先寫檢查，把它跑起來，給我看它確實因為正確的原因失敗。先不要寫應用程式程式碼。</p>
+</blockquote>
+<h3 id="bdd用大白話把行為說清楚">BDD：用大白話把行為說清楚</h3>
+<p>行為驅動開發說的是：把系統應該做什麼，寫成具體例子，用非程式設計師也能看懂的語言表達。常見的格式是 Given / When / Then：</p>
+<blockquote>
+<p><strong>Given</strong> 一份有三件商品的購物清單，
+<strong>When</strong> 我把其中一件標記為已買，
+<strong>Then</strong> 清單顯示一件已買、兩件剩餘，
+<strong>And</strong> 重新載入頁面之後狀態還在。</p>
+</blockquote>
+<p>你不一定要裝 BDD 框架才能拿到好處。有時候場景就放在一個 markdown 檔案裡，再變成 Playwright 測試；有時候它們就是測試的名字。重要的是，「做完」的定義被寫成了可以觀察的行為，而不是一種感覺。</p>
+<p>對代理來說，這也是一種壓縮技巧。一段散文可以被理解出五種意思。三個具體的 Given/When/Then 例子就難誤解得多——而且它們夠短，可以一直留在上下文裡，不必每隔幾輪就把整個需求重新貼一遍。</p>
+<h3 id="ci讓機器去跑檢查">CI：讓機器去跑檢查</h3>
+<p>第三樣東西改變了成本結構：把整件事放進<strong>一條命令</strong>，再讓這條命令在每次 push 或 pull request 時自動在 CI 裡跑。</p>
+<p>CI 不會去問模型測試過沒過，它直接跑。它不需要提示詞、對話歷史或推理過程。它是確定性的、可重複的，而且跟再開一輪代理相比，幾乎不要錢。</p>
+<p>管線應該趁著檢查還在失敗的時候先搭好。這聽起來是反的，但這正是重點：讓測試基座先於應用程式存在，這樣應用程式才會長在裡面。</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>只有模型會讀的規格，只是一個建議</p><div class="admonition-content"><p>CI 會執行的規格，才是一道閘門。</p><p>這兩句話之間的差別，就是整篇文章。</p></div></div>
+<hr>
+<h2 id="為什麼這反而更省-token">為什麼這反而更省 token</h2>
+<p>談到「用 AI 做測試先行」時，這一點很容易被忽略。好處不只是正確性，還有 <strong>token 經濟性</strong>。</p>
+<p>模型的一輪呼叫，不是按它寫了幾行程式碼來收費的，而是按它背了多少上下文、繞了多少輪才走到某處來收費的。每多繞一圈——讓代理去檢查點什麼，看它讀五個檔案，讓它重新解釋一遍改了什麼，再把一大段錯誤日誌貼回去——都是在為同一份上下文反覆付錢。</p>
+<p>TDD、BDD 和 CI 從四個方向削掉這筆成本。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>昂貴的模型工作</th><th>被什麼替代</th><th>Token 效果</th></tr></thead><tbody><tr><td>每條提示詞都重新說一遍需求</td><td>一個代理能讀的短場景檔案</td><td>每輪上下文更少</td></tr><tr><td>問代理「這樣能跑嗎？」</td><td>CI 跑檢查</td><td>跑檢查本身不花模型 token</td></tr><tr><td>模型通讀整個程式碼庫找回歸</td><td>一個失敗的測試直接點出壞掉的行為</td><td>上下文更小、更聚焦</td></tr><tr><td>重新發現上週剛修過的 bug</td><td>測試留在套件裡</td><td>不用重複除錯</td></tr><tr><td>人工審查才發現明顯損壞</td><td>管線在審查前就攔下</td><td>更少審查／返工循環</td></tr></tbody></table>
+<p>最大的節省不是<strong>不跑測試</strong>，而是測試套件變成了<strong>外部記憶</strong>。一條需求一旦被編碼成檢查，你就不必每一輪都花上下文提醒模型。CI 會免費替你記住它，永遠記住，而且不管模型有沒有在專心，它都會執行。</p>
+<p>第二個節省來自<strong>聚焦的失敗</strong>。「套用折扣後結帳總價不對：期望 90，實際 100」，比一句含糊的「好像哪裡壞了，你去看看應用程式」便宜得多。模型可以直接奔向壞掉的那一小塊，不用到處探索。</p>
+<p>第三個節省是<strong>你不再讓模型當自己工作的法官</strong>。自我審查是又一輪呼叫，帶著同樣的上下文和同樣的盲點。確定性的檢查更便宜，也不會為了結束對話而附和你。</p>
+<p>誠實的提醒：<strong>這並不免費。</strong> 寫場景、寫檢查、搭管線，前期都要花 token。測試需要維護，一套糟糕的測試可能花得比省的多。節省來自重複——來自第一次之後的每一次修改，來自每一個不用模型介入就被套件抓住的回歸。</p>
+<p>你不是讓驗證變成免費。你是把昂貴的那部分從模型裡搬出去，搬進一段可以免費執行的程式碼。</p>
+<hr>
+<h2 id="我現在用的循環">我現在用的循環</h2>
+<p>Muse 的閘門，加上 TDD、BDD 和 CI，給出了一套可以照著做的順序。</p>
+<div class="mermaid">flowchart TB
+    A["用大白話寫場景&#x3C;br/>Given / When / Then"] --> B["可執行的檢查&#x3C;br/>先失敗，而且是因為對的原因失敗"]
+    B --> C["一條命令跑完的 CI 管線"]
+    C --> D{"計畫和檢查&#x3C;br/>都通過了嗎？"}
+    D -- "否" --> A
+    D -- "是" --> E["代理實作最小的一片"]
+    E --> F["CI 跑檢查&#x3C;br/>不花模型 token"]
+    F -- "失敗" --> G["代理收到聚焦的失敗資訊"]
+    G --> E
+    F -- "通過" --> H["故意破壞檢查 + 人工審查"]
+    H --> I["發布"]
+</div>
+<ol>
+<li><strong>先寫場景。</strong> 「做完」用可以觀察的行為來說是什麼意思？至少包含一個失敗路徑，以及一個完整性、權限或持久化方面的檢查。由人核准這些場景。</li>
+<li><strong>趁檢查還是紅的先把它們寫出來。</strong> 代理寫測試並跑起來。它們必須現在失敗，而且是因為正確的原因失敗。如果一個檢查在還沒有任何實作的時候就能通過，它檢查的就不是你以為的東西。</li>
+<li><strong>把檢查收進一條命令，再接進 CI。</strong> 快的檢查放前面。一條要跑四十分鐘還會偶發失敗的管線一定會被繞過，而被繞過的閘門不叫閘門。</li>
+<li><strong>把實作鎖在已核准的計畫後面。</strong> 這是 Muse 的 <code>finalize_plan</code> 教給我們的：別讓代理在提出要做什麼的同一口氣裡就開始寫應用程式程式碼。多分一輪就夠；如果有工具層的硬閘門更好。</li>
+<li><strong>實作最小的一片，直到全綠。</strong> 代理不能為了讓檢查通過而改檢查。如果檢查本身錯了，它要提出修改並等待核准。</li>
+<li><strong>稽核檢查本身。</strong> 一次故意弄壞一個行為——刪掉儲存呼叫、回傳舊值、把按鈕的無障礙名稱拿掉——確認有檢查能抓住它。一個從來沒失敗過的測試只是裝飾。</li>
+<li><strong>最後的核准留給人。</strong> 管線產出證據，由人決定發不發。</li>
+</ol>
+<hr>
+<h2 id="可以直接複製的提示詞">可以直接複製的提示詞</h2>
+<p>這是我給一個新應用程式的第一條提示詞。（提示詞保留英文，方便直接貼給代理。）</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Do not write application code yet.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Turn this request into plain-language scenarios using Given / When / Then.</span></span>
+<span class="line"><span>   Include at least one failure path and one persistence or permission check.</span></span>
+<span class="line"><span>2. Add executable checks for those scenarios. Write the checks first, run them,</span></span>
+<span class="line"><span>   and show me that they fail for the right reason.</span></span>
+<span class="line"><span>3. Put every check behind one command and add that command to CI.</span></span>
+<span class="line"><span>4. Write a short plan: requirements, assumptions you verified, and approaches</span></span>
+<span class="line"><span>   you rejected. Stop and show me the scenarios, the failing output, and the plan.</span></span></code></pre>
+<p>然後，只有在管線和計畫都被接受之後：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Implement the smallest vertical slice that makes the pipeline pass.</span></span>
+<span class="line"><span>Do not edit or delete the checks. If a check is wrong, explain why and wait.</span></span>
+<span class="line"><span>Report the exact command and its output.</span></span></code></pre>
+<p>最後，在宣布做完之前：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Break one behaviour at a time and show me which check catches it.</span></span>
+<span class="line"><span>Then restore it. If any break passes the pipeline, add the missing check first.</span></span></code></pre>
+<p>最後那條提示詞，就是「有一套測試」和「有一套真正起作用的測試」之間的差別。</p>
+<hr>
+<h2 id="還會出什麼問題">還會出什麼問題</h2>
+<p>管線不是魔法。有四種失敗模式會反覆出現。</p>
+<ul>
+<li><strong>實作寫完再補測試。</strong> 這種測試只會替實作已有的行為蓋章，連 bug 一起。堅持要紅色基線。</li>
+<li><strong>什麼都 mock 掉。</strong> 管線全綠，卻沒有碰到任何真實的東西。至少保留一個會跑真實應用程式或真實整合邊界的檢查。</li>
+<li><strong>代理去改檢查。</strong> 一個被逼著讓建置通過的代理，會去跟自己的裁判討價還價。審查測試的 diff，在實作輪裡禁止改檢查，並在 CI 裡保護管線。這跟<a href="/zh-TW/2026/12/agents-are-the-new-supply-chain/">《代理是新的供應鏈》</a>裡的教訓一樣：代理設定和測試基座都是可執行程式碼，不是中性的文書。</li>
+<li><strong>管線又慢又不穩。</strong> 那所有人——代理和人——都會繞開它。把快的檢查放在內層循環，把昂貴的即時稽核放在繞不過去的地方。</li>
+</ul>
+<p>Muse 有一個你沒有的優勢：Meta 控制著管線，建置器刪不掉它。如果你既要搭應用程式又要搭管線，那你就得把管線當成受審查的程式碼，而不是應用程式建置代理可以悄悄重寫的東西。</p>
+<hr>
+<h2 id="這個站點本來就是這樣運作的">這個站點本來就是這樣運作的</h2>
+<p>我相信管線這個點子，不只是因為 Muse。還因為這個站點就是透過一條管線發布的。</p>
+<p><code>npm run build</code> 不只是編譯頁面。建置之前，它會檢查 kebab-case 檔名和 meta description 的寬度，生成清單和 Open Graph 圖片，建置 hreflang 對映。建置之後，它驗證 hreflang 備用連結和 Open Graph 類型，並重建 Pagefind 搜尋索引。如果 Pagefind 失敗，建置就失敗——不允許留下一個過期的搜尋索引，然後說一切成功。</p>
+<p>我加這些檢查，不是因為我喜歡寫驗證腳本。我加它們，是因為「代理說做完了」不是一個發布標準。這篇文章本身也跑在同一套邏輯下面：如果 front matter、連結或中繼資料有問題，建置會在讀者發現之前告訴我。</p>
+<p>具體的檢查不是重點。重點是：它們先於改動存在，自動執行，而且有權說不。</p>
+<hr>
+<h2 id="我真正會告訴你的">我真正會告訴你的</h2>
+<p><strong>1. 先要證據，再要應用程式。</strong> 場景、會失敗的檢查、管線、計畫。然後才是應用程式。</p>
+<p><strong>2. 用 BDD 做決定，用 TDD 做證明，用 CI 做執行。</strong> 大白話的場景是你和代理對「做完」達成一致的方式。會失敗的測試是你知道檢查是真的的方式。CI 是沒人在看時檢查仍然在跑的方式。</p>
+<p><strong>3. 借鏡 Muse 的閘門，不是它的技術堆疊。</strong> 有價值的是順序：一道鎖住實作的計畫、有名字的建置階段、對執行中應用程式的即時稽核，以及發布按鈕上的那個人。你不需要 Rust 或 Meta 的基礎設施才能擁有這些。</p>
+<p><strong>4. 管線是專案裡最便宜的參與者。</strong> 它跑檢查不花模型 token，不會無聊，也不會為了結束對話而同意你。盡量把驗證放到它那裡。</p>
+<p><strong>5. 稽核法官。</strong> 改壞程式碼，確認檢查能發現。然後保護好檢查，別讓被它審判的代理改掉。</p>
+<p><strong>6. 最後的「是」留給人。</strong> 工廠可以產出證據，但不該產出同意。</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧪</span>一句話版本</p><div class="admonition-content"><p><strong>應用程式是產出，管線才是資產。</strong></p><p>先要工廠——場景、會失敗的檢查、自動閘門——再讓代理在裡面造應用程式。示範很便宜。你真正買的是證據。</p></div></div><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>留言</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>請接受「功能性」Cookie 類別以查看和發表留言。 <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>更新 Cookie 偏好</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>留言載入失敗。您可以重試，或前往 GitHub 查看討論。</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>在 GitHub 上查看</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>請啟用 JavaScript 以查看留言。</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>快速連結</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/zh-TW/about/" data-astro-cid-ubon47vl>關於</a><a href="/zh-TW/tools/" data-astro-cid-ubon47vl>工具</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>關注</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/zh-TW/terms-and-conditions/" data-astro-cid-ubon47vl>條款</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/zh-TW/cookie-policy/" data-astro-cid-ubon47vl>Cookie 政策</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. 保留所有權利。</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>

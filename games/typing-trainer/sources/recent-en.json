@@ -7,6 +7,1590 @@
   },
   "sentences": [
     {
+      "text": "↵The first thing I ask an AI for is not an app.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is not a design either.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the thing that will tell me whether the app is allowed to exist: a handful of plain-language examples of what \"working\" means, a set of tests that currently fail, and a pipeline that will run both every time the agent touches the code.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Then I ask for the app.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That order sounds slower.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the difference between generating a demo and producing software you can trust.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "And the more I look at how Meta built Muse Spaces, the more obvious it becomes that the interesting part of an agent platform is not the app generator at all.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the factory around it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "An agent can now produce several working-looking implementations before a human has finished describing the first one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That is a real change in what coding costs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is not a change in what correctness costs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Every generated app arrives with a pile of claims attached: that it saves data, that it keeps one user's data away from another's, that the button does what the label says, that it still works after the next prompt, that a deploy has not quietly broken the login page.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A demo proves that one path looked plausible once.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It does not prove any of those claims.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "When you skip verification, you become the test suite.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You click around.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You read diffs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You ask the agent whether it is sure.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That does not scale with the number of apps the agent can generate, because your attention does not scale with it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The scarce resource is no longer code.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is **trustworthy evidence that the code behaves as claimed.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| A demo | A pipeline |↵|---|---|↵| Shows one happy path once | Runs the same checks every time |↵| \"It works in my prompt\" | A reproducible command and output |↵| The agent says it is done | A check says the stage is complete |↵| Looks right | Proves the effect |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A generated app is a hypothesis.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A pipeline is how you test it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Meta's Muse is the clearest example I have found of a platform treating the factory as the product.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The Muse VM post covered the machine; the agent-factory teardown covered what happens when you ask Muse to build a Space.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The builder is not a single agent with a plan and a good attitude.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is a state machine with four stages, and **the runtime decides when each stage ends**:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| Stage | The call that closes it | What it does |↵|---|---|---|↵| **Plan** | web_artifacts.finalize_plan | Probe sources, write the data plan and design brief |↵| **Build** | web_artifacts.build | Write source, apply migrations, bundle |↵| **Verify** | web_artifacts.audit | Drive the live app and judge it |↵| **Submit** | web_artifacts.exit_build | Ship it, or stop and ask for input |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Three details matter more than the stage names.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**The plan is a lock, not a suggestion.** Before finalize_plan , the builder cannot edit the source.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The plan is persisted and has a real shape: context provenance, tested sources with the exact command and sample output, long-term data behaviour, rejected approaches, plus a design brief.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That is not a wish list.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the contract the Build stage has to satisfy.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**The build is a named pipeline.** Underneath the stages sits a thirteen-step Rust pipeline — dependencies, migrations, validation, bundling, privileged-contract extraction, and the rest — with a specific failure code for each step.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "When it breaks, it does not just say \"build failed.\" It says which stage failed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Verification drives the running artifact.** The Playwright audit opens the live app and reads the accessibility tree.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It checks that controls have accessible names, that they are reachable and not clipped, that the page does not overflow at phone width, that there are no console errors, and that the app is not talking to hosts it should not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The builder prompt calls the standard *\"prove effects, not presence\"*: fill a unique marker, or read a count before and after.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The audit checks that the button **does something**, not that a button exists.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "And at the end, publishing still needs an authenticated human tap.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The agent cannot ship on its own.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Not TDD, and not BDD.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**It is not TDD.** There is no red-green-refactor loop for the app: the audit runs after the build, not before it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "There is no stage where a failing app-specific test is written first.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**It is not BDD.** There are no Gherkin files, no Cucumber runner, no Given/When/Then scenarios agreed with a business owner.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The audit is behaviour-oriented, but it is a conformance gate, not a BDD process.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**It is only partly spec-driven.** The Plan stage is spec-like, and it is enforced harder than most \"spec-driven\" workflows I have seen.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "But it is a data and design plan, not a full requirements specification with traceable acceptance criteria.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The most accurate description is **plan-gated, pipeline-verified development**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Spec first, code second, audit last, human at the end.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "There is one more detail that makes it relevant to everyone outside Meta: **the verification harness predates every Space.** Meta built the build pipeline and the Playwright audit once.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Each new app is born inside checks it did not write.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is test-first at the platform level, even though it is not test-first at the app level.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That is the part worth stealing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse shows the gates.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It does not show you how to specify an individual app well enough that the gates mean something.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That is where three older ideas fit together.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Test-driven development says: write the failing test, then write the smallest code that makes it pass, then clean up.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "With a coding agent, the important part is not the ceremony.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the **red state**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If the agent writes the implementation first and the test second, the test tends to describe whatever the code already does — bugs included.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If it writes the test first and shows you the failure, you have evidence that the check can detect the thing you care about.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The instruction is not \"add tests.\" It is:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Write the check first, run it, and show me that it fails for the right reason.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Do not write application code yet.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Behaviour-driven development says: describe what the system should do as concrete examples, in language a non-programmer can read.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The common form is Given/When/Then:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Given** a shopping list with three items,↵**When** I mark one item as bought,↵**Then** the list shows one bought and two remaining,↵**And** the state is still there after I reload the page.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You do not need to install a BDD framework to get the benefit.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Sometimes the scenarios live in a markdown file and become Playwright tests; sometimes they are test names.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "What matters is that the definition of done is written down as observable behaviour, not as a feeling.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "For an agent, this is also a compression trick.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A paragraph of prose can be interpreted five ways.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Three concrete Given/When/Then examples are much harder to misinterpret — and they are short enough to keep in context without re-pasting the whole request every few turns.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The third piece is the one that changes the economics: put the whole thing behind **one command**, and run that command automatically in CI on every push or pull request.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI does not ask the model whether the tests pass.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It runs them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It does not need a prompt, a conversation history, or a reasoning trace.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is deterministic, repeatable, and — compared with another agent turn — effectively free.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The pipeline should be built while the checks are still failing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That sounds backwards.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the point: you want the harness to exist before the app does, so the app grows inside it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"A spec that only the model reads is a suggestion\"}↵A spec that CI executes is a gate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The difference between those two sentences is the whole article.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Here is the part that is easy to miss when people talk about \"test-first with AI.\" The benefit is not only correctness.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is **token economics**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A model turn is not priced by the line of code it produces.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is priced by the context the model has to carry and the number of turns it takes to get somewhere.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Every extra loop — ask the agent to check something, watch it read five files, ask it to re-explain what it changed, paste a huge error log back in — pays for the same context again.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "TDD, BDD and CI attack that cost from four directions.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| Expensive model work | What replaces it | Token effect |↵|---|---|---|↵| Repeating the requirements in every prompt | A short scenario file the agent can read | Less context per turn |↵| Asking the agent \"does it work?\" | CI runs the checks | Zero model tokens for the run |↵| The model reading a whole codebase to find a regression | A failing test names the broken behaviour | Smaller, focused context |↵| Rediscovering a bug that was fixed last week | The test stays in the suite | No repeated debugging |↵| Human review finding obvious breakage | The pipeline blocks it before review | Fewer review/fix cycles |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The biggest saving is **not running the tests**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is that a test suite is **external memory**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Once a requirement is encoded as a check, you do not need to spend context reminding the model of it every turn.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI remembers it for free, forever, and enforces it whether or not the model is paying attention.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A second saving is that the agent gets a **focused failure**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "\"Checkout total is wrong when a discount is applied: expected 90, got 100\" is a much cheaper input than a vague \"something is broken, inspect the app.\" The model can go straight to the failing slice instead of exploring.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A third saving is that **you stop asking the model to be the judge of its own work**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Self-review is another turn, with the same context and the same blind spots.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A deterministic check is cheaper and less agreeable.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The honest caveat: **this is not free.** Writing the scenarios, writing the checks and building the pipeline all cost tokens up front.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Tests need maintenance, and a bad test suite can cost more than it saves.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The saving comes from repetition — from every change after the first one, and from every regression the suite catches without a model in the loop.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You are not making verification free.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You are moving the expensive part out of the model and into code that runs for free.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse's gates plus TDD, BDD and CI give a practical sequence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Write the scenarios first.** What does \"done\" mean as observable behaviour?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Include at least one negative case and one integrity, permission or persistence case.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A human approves these.↵**Write the checks while they are red.** The agent writes the tests and runs them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "They must fail now, for the right reason.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If a check passes before any implementation exists, it is not checking what you think it is.↵**Put the checks behind one command and wire it into CI.** Keep the fast checks first.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A pipeline that takes forty minutes and flakes will be bypassed, and a bypassed gate is not a gate.↵**Lock implementation behind the approved plan.** This is Muse's finalize_plan lesson: do not let the agent start writing app code in the same breath as proposing what to build.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A separate turn is enough; a hard tool gate is better.↵**Build the smallest slice until green.** The agent may not edit the checks to make them pass.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If a check is wrong, it proposes the change and waits.↵**Audit the checks themselves.** Deliberately break one behaviour at a time — remove the save call, return a stale value, unname a button — and confirm a check catches it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A test that has never failed is decoration.↵**Keep the final approval human.** The pipeline produces evidence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A person decides whether to ship.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "This is the first prompt I give an agent on a new app.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Then, only after the pipeline and plan are accepted:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Finally, before calling it done:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That last prompt is the difference between a suite that exists and a suite that works.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The pipeline is not magic.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Four failure modes show up again and again.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Tests written after the code.** They ratify whatever the implementation already does.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Insist on the red baseline.↵**Everything is mocked.** The pipeline is green and nothing real was exercised.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Keep at least one check that runs the actual app or the real integration boundary.↵**The agent edits the checks.** An agent under pressure to make a build pass will negotiate with its own judge.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Review test diffs, forbid check edits in implementation turns, and protect the pipeline in CI.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "This is the same supply-chain lesson from Agents Are the New Supply Chain: the agent configuration and the harness are executable code, not neutral paperwork.↵**The pipeline is slow or flaky.** Then everyone — agent and human — routes around it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Keep the fast checks in the inner loop and put the expensive live audit where it cannot be skipped.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse has an advantage here that you do not: Meta controls the pipeline and the builder cannot remove it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If you are the one assembling both, you have to treat the pipeline as code under review — not as something the app-building agent may quietly rewrite.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The reason I trust the pipeline idea is not only Muse.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is that this site is published through one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "npm run build does not just compile pages.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Before the build, it checks kebab-case filenames and meta-description widths, generates manifests and Open Graph images, and builds the hreflang map.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "After the build, it validates hreflang alternates and Open Graph types, and rebuilds the Pagefind search index.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If Pagefind fails, the build fails — it is not allowed to leave a stale search index behind and call it a success.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "I did not add those checks because I enjoy writing validation scripts.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "I added them because \"the agent said it was done\" is not a release criterion.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The same logic runs underneath this post: if the front matter, the links or the metadata are wrong, the build tells me before a reader does.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The specific checks are not the point.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The point is that they exist before the change, run automatically, and can say no.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Ask for the evidence before the app.** Scenarios, failing checks, a pipeline, a plan.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Then the app.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Use BDD to decide, TDD to prove, CI to enforce.** Scenarios in plain language are how you and the agent agree what \"done\" means.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Failing tests are how you know the checks are real.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI is how the checks keep running when nobody is watching.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Copy Muse's gates, not its stack.** The valuable part is the order: a plan that locks implementation, named build stages, a live audit of the running app, and a human at the publish button.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You do not need Rust or Meta's infrastructure to have those things.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The pipeline is the cheapest participant in the project.** It runs your checks for zero model tokens, never gets bored, and never agrees with you just to end the conversation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Put as much of the verification as possible there.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**5.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Audit the judge.** Mutate the code and make sure the checks notice.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Then protect the checks from the agent that is being judged.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**6.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Keep the final yes human.** The factory can produce the evidence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It should not produce the consent.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The one-line version\" icon=\"🧪\"}↵**The app is the output.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The pipeline is the asset.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Ask for the factory first — the scenarios, the failing checks, the automatic gate — and let the agent build the app inside it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The demo is cheap.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The evidence is what you are actually buying.↵:::↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
       "text": "↵There is a directory on the Muse VM with 59 subdirectories in it, and every one of them is a thing the agent knows how to do.",
       "sourceRef": {
         "type": "post",
@@ -221,1592 +1805,8 @@
         "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
         "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
-    },
-    {
-      "text": "Two trees.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "One is Meta's, read-only and ephemeral.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "One is yours, and it persists.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Let me get the shape of the first tree right, because the shape is the point:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**59 directories.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "445 files.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Not one stray file at the top level.** Every single thing in this tree belongs to a skill.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Now, the distribution.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Most skills are two files.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "A minority have a references/ directory of supporting material.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Three have a manifest.yaml .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "A handful ship code.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| Shape | Count | Examples |↵|---|---|---|↵| SKILL.md + skill.yaml only | ~40 | business-finance , groceries , translation , wide-research |↵| + references/ | 15 | flight-tracking , trip-planning , email-management |↵| + manifest.yaml | 3 | flight-booking , hotel-booking , spoken-audio |↵| + scripts/ or bin/ | 5 | business-brief , documents , shopping , generate_podcast , custom-connector-setup |↵| + templates/ | 1 | custom-connector-setup |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And here is the number that made me stop:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**457,071 bytes of instructions**, and they are wildly unevenly distributed.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "shopping alone is 77,150 bytes across 745 lines.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "hotel-booking is 20,513.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "subscription-status is 1,522 across 23 lines.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "A **51× spread** between the largest and the smallest.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "One skill — shopping — is **16.9% of the entire corpus**.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It is 745 lines of instructions about buying things.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": ":::tip{title=\"Why the size spread is the interesting part\"}↵ subscription-status is 23 lines.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It is a status readout.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "shopping is 745 lines, and it is not padded — it covers catalog search, result resolution, a results widget, browser checkout, cashback comparison, deal search, gift planning, social shopping links, virtual try-on, and a product-image script.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta's own system prompt says: *\"Do not hard-code it or seed sample rows the user did not ask for.\"* The shopping skill honours that in a way that is almost funny — 745 lines of instructions about how to buy a product correctly, because the agent is expected to *actually buy it*.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The size of a skill tells you how much trust Meta places in the agent doing that thing without checking.↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Each skill carries a category , and Meta's own taxonomy is more revealing than anything I would have grouped by hand — because I would have grouped by intuition, and Meta groups by what it is selling.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| Category | Skills | In the default prompt | Withheld |↵|---|---|---|---|↵| Travel and local plans | 9 | 9 | 0 |↵| **Business** | **7** | **1** | **6** |↵| Communication | 6 | 5 | 1 |↵| Shopping | 6 | 6 | 0 |↵| Work and knowledge | 6 | 3 | 3 |↵| Media | 5 | 5 | 0 |↵| Finance | 4 | 2 | 2 |↵| Learning and customization | 4 | 3 | 1 |↵| Health and fitness | 3 | 2 | 1 |↵| Personal planning | 3 | 2 | 1 |↵| Creation | 2 | 1 | 1 |↵| Home | 2 | 1 | 1 |↵| Privacy | 1 | 1 | 0 |↵| Writing | 1 | 0 | 1 |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Two categories have exactly one skill in them, and both are surprising.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "** Privacy is forget .** Not \"privacy\" as a theme — a single skill, whose title is \"Forgetting Personal Information,\" whose description is *\"Remove information the user explicitly asks Muse to forget, from memory, its copies and any work that could bring it back.\"* Meta filed deletion as its own category, because in an agent that accumulates a model of you, deletion is a first-class capability and not a settings toggle.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "** Writing is translation .** That is the entire writing category.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Not \"writing\" the way a word processor means it.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Translation and nothing else.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And the categories that have no withheld skills at all — Travel and local plans (9/9 in prompt), Shopping (6/6), Media (5/5), Privacy (1/1) — are precisely the consumer ones.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": ":::anote{title=\"The sentence I think the catalogue actually says\" icon=\"🧭\"}↵Meta believes its users are **people with a life to administer** — travel, groceries, meals, tickets, media, shopping — and it puts all of that in the default prompt.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The half of the catalogue that touches **money and work** — advertising, outreach, store operations, bookkeeping, social publishing, mortgage comparison — it does not.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Six of the seven Business skills are withheld.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is not a coincidence of taxonomy.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is a product decision about what to advertise.↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Now.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Which of these would you have guessed a personal AI agent shipped with?",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "mortgage-comparison is my answer for \"most surprising.\" It sits in the catalogue next to flight-tracking and groceries , unremarked, as though comparing mortgages were the same *kind* of thing as tracking a flight.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And it comes with a spend capability.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "shopping names fifteen connectors, among them **Stripe Link** and **Shop Pay**, and the schema in muse_db has runtime.stripe_link_spend_requests , runtime.checkout_spend_operations , and runtime.checkout_spend_checkpoints in it.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The agent can complete a purchase.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta built the receipt trail.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Every skill's skill.yaml has a boolean called include_in_prompt .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It is the mechanism I was looking for when I wrote in the first draft of this post that *\"half a megabyte cannot fit in a context window, so something decides what gets loaded when.\"* Here is what it actually decides.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**41 of 59 are true .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "18 are false ** — and the flag does what it says.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "A false skill's description is not in the default prompt.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The agent has to go and fetch it.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The withheld eighteen:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Look at that list again against the categories.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**Six of the seven Business skills.** Both of the money-adjacent Finance skills I would have guessed were core — mortgage-comparison and business-finance .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Three of six Work and knowledge — including muse_db and wide-research .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The only category with **zero** withheld skills is Writing , which is translation alone.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And here is the thing that made me stop reading and go back to the raw files:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "** muse_db is on that list.**",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The skill carrying all 184 tables of Meta's control-plane schema — runtime.messages , agent.sessions , ideas.bandit_arm_state , self_improvement.objective_state — is **not in the default prompt**.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": ":::warning{title=\"Meta withholds its own control-plane schema from the default context\"}↵I had this backwards when I first wrote this post.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "I said the 184-table schema *\"ships by default, to every user.\"* It does not.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "include_in_prompt: false means the agent is expected to reach for it deliberately, in the moment it needs to trace something across tables — which is exactly what the description says: *\"Inspect database-backed Muse records for diagnosis and cross-table tracing when purpose-built product tools do not expose the needed state.\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is a better design than what I claimed, and it is a more interesting one.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The agent gets the **product tools** by default, and the **schema** as a fallback for when the product tools do not expose the state it needs.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta built a read-only SQL window onto its own control plane, shipped the map, and then chose not to put the map in the prompt.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The agent has to know it exists before it can ask for it — and the way it knows is muse.skill_search .↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The practical version, for anyone who builds on this: a skill you rely on can be absent from a session, and the flag tells you which.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Six of seven Business skills are false .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "If you are waiting for Muse to run an ad campaign and it never loads the skill, that is not a bug in the agent.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Three skills are not consumer capabilities at all.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "custom-connector-setup teaches the agent to extend itself.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "muse_db reads Meta's database.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And forget deletes.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "forget is the one I would read end to end.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It is 7,265 bytes and 77 lines, and it is the only capability in the catalogue whose failure mode is *destroying the user's data*.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It exists because a personal agent accumulates memory, and memory accumulates wrong.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "~/MEMORY.md , muse.memory_search , muse.memory_explain — and a way to make the agent let go of something.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It even carries a references/artifact-inventory.md , because forgetting a Space's data is a different problem from forgetting a preference.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta built a deletion workflow with a plan/confirm gate into an agent that otherwise never asks permission for anything.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Every skill is a directory.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Every directory has a SKILL.md .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And here is the first thing that surprised me, because it is the opposite of what every other agent framework does:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**There is no YAML frontmatter in any of the 59 files.**",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "I checked every one:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Not one.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "58 of them start with a Markdown # heading.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "One — custom-connector-setup — starts with an HTML comment block.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The metadata lives in a **sibling file**, skill.yaml :",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Six keys, and the key-frequency across all 59 files is exact:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| Key | Present in | What it is |↵|---|---|---|↵| name | 59 | snake_case identifier — spoken_audio , not spoken-audio |↵| title | 59 | The human label |↵| description | 59 | One sentence, quoted |↵| include_in_prompt | 59 | Boolean |↵| availability | 59 | A map of capability requirements |↵| category | 57 | The grouping |↵| features | **1** | A map of sub-capabilities — only shopping has one |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Two keys missing from two skills, one key present in exactly one.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is not a schema anybody enforces with a linter.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is a convention that grew.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Every skill carries an availability: block.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The common key is confidential_vm , and it is true for 53 of the 59.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The six exceptions are the interesting ones:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| Skill | Category | Also withheld from prompt?",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "|↵|---|---|---|↵| business-brief | Business | yes |↵| live-page-checks | Shopping | no |↵| muse-early-access | Learning and customization | no |↵| muse-feedback | Learning and customization | no |↵| share-ideas | Communication | no |↵| smb-product-shots | Business | no |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Remember what Confidential VM is: the mode where the VM runs on hardware such that not even Meta can see inside it.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It shipped later in 2026 and it is not the default.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "So these six skills **do not work in Confidential VM**.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Four of them are the ones that talk to Meta's own services — early access, feedback, sharing an Idea — and two are the ones that reach into a business's live pages and accounts.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta drew the line at: *anything that hands data to Meta, or reads a business's live state, does not run where Meta cannot watch.*",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is a security boundary expressed as a field in a YAML file, in a directory of 59, and it is the only place in the whole skill system where a capability is withheld on privacy grounds rather than prompt-budget grounds.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Fourteen skills have a title that is not simply the directory name capitalised.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Several of the gaps are large:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| Directory | Title |↵|---|---|↵| business-finance | **Bookkeeping and Invoicing** |↵| knowledge-organization | **Notes** |↵| email-management | **Email** |↵| messaging | **Messaging Other People** |↵| live-page-checks | **Price and Stock Checks** |↵| wearables-comms | **Calls and Texts from Glasses** |↵| forget | **Forgetting Personal Information** |↵| health-review | **Health Review and Visit Preparation** |↵| meeting-follow-up | **Meeting Notes and Follow-ups** |↵| generate_podcast | **Podcast Production** |↵| smb-product-shots | **Product shots** |↵| custom-connector-setup | **Custom Connectors and MCPs** |↵| muse_db | **Muse Db** |↵| music-discovery | **Music** |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "business-finance is my favourite.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The directory name promises personal finance; the title says *bookkeeping and invoicing*.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The skill does not budget your money — it reconciles a business's books and chases its invoices.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta renamed the concept in the human-facing label while leaving the directory name as the internal one.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That tells you something about which half of the catalogue is being steered at whom.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "shopping has a features: block, and it is the most sophisticated metadata in the tree:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is **sub-skill routing**.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "A skill that contains three separately-addressable capabilities, each with a natural-language trigger phrase the agent matches against the user's message.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "This is how one skill does the work of three without three skills competing for the same query.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "wearables-comms is the only skill with a devices: list:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta Quest, Ray-Ban Display, Neural Band.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The skill declares which hardware it needs, and the agent presumably checks.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And three skills carry a manifest.yaml that declares a **connector CLI**:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Those binaries are in /opt/hatch/bin/ — the same 410-entry directory I found when I went looking for privilege separation.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "tts , flights , hotels are real executables, and the skill is the agent-facing wrapper around their subcommands.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Eleven skills reach for a CLI binary directly:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "facebook-cli is in shopping .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "So the agent that helps you buy things is driving Meta's own first-party commerce tooling.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Here is the layout, in full:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Read the arrows carefully.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**The agent does not read the directory.** It searches.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Every single one of the 59 skills names muse.skill_search — all 59, every one — and 105 of them name muse.connector_search .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The catalogue is not a prompt that gets pasted in.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It is an **index the agent queries**.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The full tool-name census across the tree:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| Tool | Times named | What it is |↵|---|---|---|↵| muse.connector_search | 105 | Find a connector for a service |↵| muse.skill_search | 59 | Find a skill |↵| muse.create_options | 11 | Render reply choices |↵| muse.read | 4 | Read a file |↵| muse.exec | 4 | Run a command |↵| muse.db | 3 | Query the catalog |↵| muse.memory_search | 1 | Look up remembered facts |↵| muse.memory_explain | 1 | Explain where a memory came from |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Plus the non- muse namespaces: browser.browse (60), browser.open (26), browser.search (18), cron.add (8), device.list (6), user_goal.* , artifact.* , shopping.* , forget.* , tracking.* , traveler_details.* , wearables.* , widget.* , media.* , device.* , workflow.* .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Only one skill reaches for the deferred-namespace mechanism:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Everything else assumes its namespaces are already resident.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is a meaningful asymmetry — remember-products is the one skill that must coordinate with *another* skill's tool surface, so it needs to control load order.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Here is a mechanism I missed until I read all 59 skill.yaml files end to end.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The description field is not only documentation — it is **loader instruction**.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Several descriptions tell the agent how and when to load the skill, and some tell it what *not* to do.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Two skills claim priority outright:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Three claim exclusivity:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And one skill routes *away from itself*:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Read that last one carefully, because it points at a skill that **does not exist**:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "There is no social-competitor-analysis skill in the tree.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "One skill's description tells the agent to go and find a skill that is not there.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is either a stale description from a removed skill, or a reference to something that ships separately — a skill outside /opt/muse/skills/ , or one delivered by the search tool itself.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "I could not determine which from the files alone.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It is worth noticing because it is the seam.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The skills that *are* in the tree have descriptions written for a human reader — a shop owner, a traveller, a person who wants their photos organised.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The one description that is written for *another agent* is the one that points at a sibling skill, and it is the one that is broken.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "~/workspace/custom-skills/ holds skills you wrote, in the same format, and it survives VM replacement because it lives under ~ .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And custom-connector-setup ships the templates for both trees:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta ships a scaffolder that generates a **skill** and a **connector** together, along with bin/dynamic_credentials.py and bin/scaffold-connector-docs .",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The skill description says what it is for:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "*\"Connect a service Muse does not bundle through its API or MCP server, keep its credential in Muse's secure connection flow, and save the connector doc and any reusable skill.\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "That is Meta telling you how to extend its agent, and handing you the templates.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "muse_db is not a capability.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It is not a consumer or business workflow.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It is **documentation of Meta's own production database**, and it is 42.5% of the entire skill tree.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "189 files.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "4 of them are instructions and references:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The other **184** are one markdown file per table:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Spread across 17 schemas:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| Schema | Tables | Schema | Tables |↵|---|---|---|---|↵| runtime | 36 | goals | 10 |↵| agent | 26 | spaces | 9 |↵| ideas | 24 | activity | 8 |↵| feed | 16 | health | 8 |↵| device | 13 | memory | 6 |↵| scheduler | 12 | media | 4 |↵| | | self_improvement | 4 |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "184 tables of Meta's control plane, rendered as markdown reference documentation, shipped inside a skill the agent can load.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "The skill is 23 lines.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "It uses one tool:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "And the December post already found out what that tool will and will not do.",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "From the binary's own strings:",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "*\"accepts exactly one SELECT statement\"* … *\"data-changing statements are not allowed inside muse.db\"*",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "Fifty-Nine Skills: What Meta's Personal Agent Ships With",
-        "url": "/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
     }
   ],
   "hasMore": true,
-  "totalCount": 2275
+  "totalCount": 2269
 }

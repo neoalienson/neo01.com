@@ -1,0 +1,1452 @@
+{
+  "sourceId": "post-the-first-thing-i-ask-ai-for-is-not-an-app-zh-TW",
+  "locale": "zh-TW",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-first-thing-i-ask-ai-for-is-not-an-app"
+  },
+  "sentences": [
+    {
+      "text": "↵我向 AI 要的第一樣東西，不是 App。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "也不是設計稿。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "我要的是那個能告訴我這個 App 有沒有資格存在的東西：幾個用大白話寫清楚「能用」是什麼意思的例子，一組此刻會失敗的測試，以及一條每次代理碰程式碼都會把它們跑一遍的管線。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "然後，我才要 App。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這個順序聽起來更慢。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "其實不是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它是「生成一個示範」和「產出可以信任的軟體」之間的差別。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "而且我越看 Meta 是怎麼造 Muse Spaces 的，就越確定：一個代理平臺真正有意思的部分根本不是應用程式生成器，而是圍著它的那座工廠。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "代理現在能在人還沒說完第一個需求之前，就吐出好幾個看起來能跑的版本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這確實改變了寫程式的成本，卻沒有改變「正確」的成本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "每一個生成出來的應用程式，都自帶一堆聲明：它會儲存資料；它不會把一個使用者的資料漏給另一個使用者；按鈕做的事和標籤寫的一樣；下一次提示詞改完之後它還能用；一次部署沒有悄悄弄壞登入頁。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一個示範只能證明某一條路徑曾經看起來合理一次，證明不了上面任何一條。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "跳過驗證，你就成了測試套件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你到處點一點，讀一讀 diff，再問代理「你確定嗎」。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這跟不上代理生成應用程式的速度，因為你的注意力跟不上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "稀缺的資源不再是程式碼，而是**能證明程式碼確實按聲明行事的可信證據。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| 一個示範 | 一條管線 |↵|---|---|↵| 某一次展示了某一條快樂路徑 | 每次都跑同一組檢查 |↵| 「在我的提示詞裡能跑」 | 可重現的命令和輸出 |↵| 代理說它做完了 | 檢查說這個階段完成了 |↵| 看起來對 | 證明效果 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "生成出來的應用程式是一個假設。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "管線才是檢驗它的辦法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Meta 的 Muse 是我見過的、把工廠當成產品本身來做的最清楚的例子。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse VM 那篇文章講的是那台機器；代理工廠拆解講的是你讓 Muse 造一個 Space 時到底會發生什麼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "建置器不是一個帶著計畫和良好態度的代理。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它是一台有四個階段的狀態機，而且**由執行階段決定每個階段什麼時候結束**：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| 階段 | 結束它的呼叫 | 它做什麼 |↵|---|---|---|↵| **Plan** | web_artifacts.finalize_plan | 探測資料來源，寫資料計畫和設計簡報 |↵| **Build** | web_artifacts.build | 寫原始碼、套用遷移、打包 |↵| **Verify** | web_artifacts.audit | 驅動執行中的應用程式並做出判斷 |↵| **Submit** | web_artifacts.exit_build | 發布，或者停下來請求輸入 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "有三個細節比階段名字更重要。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**計畫是一道鎖，不是一個建議。** 在 finalize_plan 之前，建置器不能編輯原始碼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "計畫會被持久化，而且有實實在在的結構：上下文來源、帶確切命令和範例輸出的已驗證資料來源、長期資料行為、被否決的方案，再加一份設計簡報。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "那不是一張願望清單，而是 Build 階段必須滿足的契約。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**建置是一條有名字的管線。** 階段底下是一條十三步的 Rust 管線——相依性、遷移、驗證、打包、特權契約擷取，等等——每一步都有自己的失敗碼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它壞掉的時候不會只說一句「建置失敗」，它會告訴你壞在哪一步。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**驗證驅動的是執行中的產物。** Playwright 稽核會打開真實執行的應用程式，讀取無障礙樹。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它檢查控制項有沒有無障礙名稱、能不能到達、有沒有被裁切，檢查頁面在手機寬度下會不會溢出，有沒有主控台錯誤，以及應用程式有沒有在跟不該通訊的主機通訊。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "建置器的提示詞把標準叫做*「證明效果，而不是證明存在」*（prove effects, not presence）：填一個唯一標記，或者讀取操作前後的計數。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "稽核檢查的是按鈕**真的做了事**，不是頁面上有一個按鈕。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "而到最後，發布仍然需要已驗證的人類按一下。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "代理不能自己把它發出去。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "不是 TDD，也不是 BDD。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**它不是 TDD。** 應用程式層面沒有紅—綠—重構的循環：稽核是在建置之後跑的，不是在建置之前。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "也不存在先寫一個會失敗的應用程式測試的階段。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**它不是 BDD。** 沒有 Gherkin 檔案，沒有 Cucumber 執行器，也沒有和業務方一起敲定的 Given/When/Then 場景。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "稽核是面向行為的，但它是一致性閘門，不是 BDD 流程。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**它只算部分規格驅動。** Plan 階段有點像規格，而且執行得比我見過的大多數「規格驅動」流程都更硬。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "但它是一份資料和設計計畫，不是一份帶可追蹤驗收標準的完整需求規格。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最準確的描述是：**以計畫為閘門、以管線做驗證的開發**（plan-gated, pipeline-verified development）。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先規格，再程式碼，然後稽核，最後由人收尾。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "還有一個細節，讓這件事對 Meta 之外的每個人都有用：**驗證用的測試基座早於每一個 Space 存在。** Meta 把建置管線和 Playwright 稽核造了一次。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "每一個新應用程式都出生在它沒有寫過的檢查裡面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它在平臺層面是測試先行，儘管在應用程式層面不是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這才是值得借鏡的部分。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse 展示了閘門長什麼樣，但它沒告訴你怎樣把一個具體應用程式說到足以讓這些閘門有意義。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這正是三個更老的點子能拼起來的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "測試驅動開發說的是：先寫會失敗的測試，再寫讓測試通過的最小程式碼，然後收拾乾淨。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "用在程式設計代理身上，重要的不是儀式，而是**紅色狀態**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果代理先寫實作再補測試，測試往往會描述程式碼已經在做的事，連 bug 一起描述進去。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果它先寫測試，再把失敗給你看，你就拿到了證據：這個檢查確實能發現你在意的問題。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "指令不是「加測試」，而是：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先寫檢查，把它跑起來，給我看它確實因為正確的原因失敗。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先不要寫應用程式程式碼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "行為驅動開發說的是：把系統應該做什麼，寫成具體例子，用非程式設計師也能看懂的語言表達。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "常見的格式是 Given / When / Then：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Given** 一份有三件商品的購物清單，↵**When** 我把其中一件標記為已買，↵**Then** 清單顯示一件已買、兩件剩餘，↵**And** 重新載入頁面之後狀態還在。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你不一定要裝 BDD 框架才能拿到好處。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "有時候場景就放在一個 markdown 檔案裡，再變成 Playwright 測試；有時候它們就是測試的名字。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "重要的是，「做完」的定義被寫成了可以觀察的行為，而不是一種感覺。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "對代理來說，這也是一種壓縮技巧。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一段散文可以被理解出五種意思。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "三個具體的 Given/When/Then 例子就難誤解得多——而且它們夠短，可以一直留在上下文裡，不必每隔幾輪就把整個需求重新貼一遍。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "第三樣東西改變了成本結構：把整件事放進**一條命令**，再讓這條命令在每次 push 或 pull request 時自動在 CI 裡跑。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI 不會去問模型測試過沒過，它直接跑。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它不需要提示詞、對話歷史或推理過程。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它是確定性的、可重複的，而且跟再開一輪代理相比，幾乎不要錢。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "管線應該趁著檢查還在失敗的時候先搭好。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這聽起來是反的，但這正是重點：讓測試基座先於應用程式存在，這樣應用程式才會長在裡面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"只有模型會讀的規格，只是一個建議\"}↵CI 會執行的規格，才是一道閘門。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這兩句話之間的差別，就是整篇文章。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "談到「用 AI 做測試先行」時，這一點很容易被忽略。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "好處不只是正確性，還有 **token 經濟性**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "模型的一輪呼叫，不是按它寫了幾行程式碼來收費的，而是按它背了多少上下文、繞了多少輪才走到某處來收費的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "每多繞一圈——讓代理去檢查點什麼，看它讀五個檔案，讓它重新解釋一遍改了什麼，再把一大段錯誤日誌貼回去——都是在為同一份上下文反覆付錢。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "TDD、BDD 和 CI 從四個方向削掉這筆成本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| 昂貴的模型工作 | 被什麼替代 | Token 效果 |↵|---|---|---|↵| 每條提示詞都重新說一遍需求 | 一個代理能讀的短場景檔案 | 每輪上下文更少 |↵| 問代理「這樣能跑嗎？」 | CI 跑檢查 | 跑檢查本身不花模型 token |↵| 模型通讀整個程式碼庫找回歸 | 一個失敗的測試直接點出壞掉的行為 | 上下文更小、更聚焦 |↵| 重新發現上週剛修過的 bug | 測試留在套件裡 | 不用重複除錯 |↵| 人工審查才發現明顯損壞 | 管線在審查前就攔下 | 更少審查／返工循環 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最大的節省不是**不跑測試**，而是測試套件變成了**外部記憶**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一條需求一旦被編碼成檢查，你就不必每一輪都花上下文提醒模型。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI 會免費替你記住它，永遠記住，而且不管模型有沒有在專心，它都會執行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "第二個節省來自**聚焦的失敗**。「套用折扣後結帳總價不對：期望 90，實際 100」，比一句含糊的「好像哪裡壞了，你去看看應用程式」便宜得多。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "模型可以直接奔向壞掉的那一小塊，不用到處探索。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "第三個節省是**你不再讓模型當自己工作的法官**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "自我審查是又一輪呼叫，帶著同樣的上下文和同樣的盲點。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "確定性的檢查更便宜，也不會為了結束對話而附和你。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "誠實的提醒：**這並不免費。** 寫場景、寫檢查、搭管線，前期都要花 token。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "測試需要維護，一套糟糕的測試可能花得比省的多。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "節省來自重複——來自第一次之後的每一次修改，來自每一個不用模型介入就被套件抓住的回歸。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你不是讓驗證變成免費。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你是把昂貴的那部分從模型裡搬出去，搬進一段可以免費執行的程式碼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse 的閘門，加上 TDD、BDD 和 CI，給出了一套可以照著做的順序。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**先寫場景。** 「做完」用可以觀察的行為來說是什麼意思？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "至少包含一個失敗路徑，以及一個完整性、權限或持久化方面的檢查。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "由人核准這些場景。↵**趁檢查還是紅的先把它們寫出來。** 代理寫測試並跑起來。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它們必須現在失敗，而且是因為正確的原因失敗。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果一個檢查在還沒有任何實作的時候就能通過，它檢查的就不是你以為的東西。↵**把檢查收進一條命令，再接進 CI。** 快的檢查放前面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一條要跑四十分鐘還會偶發失敗的管線一定會被繞過，而被繞過的閘門不叫閘門。↵**把實作鎖在已核准的計畫後面。** 這是 Muse 的 finalize_plan 教給我們的：別讓代理在提出要做什麼的同一口氣裡就開始寫應用程式程式碼。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "多分一輪就夠；如果有工具層的硬閘門更好。↵**實作最小的一片，直到全綠。** 代理不能為了讓檢查通過而改檢查。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果檢查本身錯了，它要提出修改並等待核准。↵**稽核檢查本身。** 一次故意弄壞一個行為——刪掉儲存呼叫、回傳舊值、把按鈕的無障礙名稱拿掉——確認有檢查能抓住它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一個從來沒失敗過的測試只是裝飾。↵**最後的核准留給人。** 管線產出證據，由人決定發不發。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這是我給一個新應用程式的第一條提示詞。（提示詞保留英文，方便直接貼給代理。）",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "然後，只有在管線和計畫都被接受之後：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最後，在宣布做完之前：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最後那條提示詞，就是「有一套測試」和「有一套真正起作用的測試」之間的差別。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "管線不是魔法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "有四種失敗模式會反覆出現。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**實作寫完再補測試。** 這種測試只會替實作已有的行為蓋章，連 bug 一起。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "堅持要紅色基線。↵**什麼都 mock 掉。** 管線全綠，卻沒有碰到任何真實的東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "至少保留一個會跑真實應用程式或真實整合邊界的檢查。↵**代理去改檢查。** 一個被逼著讓建置通過的代理，會去跟自己的裁判討價還價。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "審查測試的 diff，在實作輪裡禁止改檢查，並在 CI 裡保護管線。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這跟《代理是新的供應鏈》裡的教訓一樣：代理設定和測試基座都是可執行程式碼，不是中性的文書。↵**管線又慢又不穩。** 那所有人——代理和人——都會繞開它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "把快的檢查放在內層循環，把昂貴的即時稽核放在繞不過去的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse 有一個你沒有的優勢：Meta 控制著管線，建置器刪不掉它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果你既要搭應用程式又要搭管線，那你就得把管線當成受審查的程式碼，而不是應用程式建置代理可以悄悄重寫的東西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "我相信管線這個點子，不只是因為 Muse。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "還因為這個站點就是透過一條管線發布的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "npm run build 不只是編譯頁面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "建置之前，它會檢查 kebab-case 檔名和 meta description 的寬度，生成清單和 Open Graph 圖片，建置 hreflang 對映。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "建置之後，它驗證 hreflang 備用連結和 Open Graph 類型，並重建 Pagefind 搜尋索引。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果 Pagefind 失敗，建置就失敗——不允許留下一個過期的搜尋索引，然後說一切成功。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "我加這些檢查，不是因為我喜歡寫驗證腳本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "我加它們，是因為「代理說做完了」不是一個發布標準。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "這篇文章本身也跑在同一套邏輯下面：如果 front matter、連結或中繼資料有問題，建置會在讀者發現之前告訴我。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "具體的檢查不是重點。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "重點是：它們先於改動存在，自動執行，而且有權說不。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先要證據，再要應用程式。** 場景、會失敗的檢查、管線、計畫。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "然後才是應用程式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "用 BDD 做決定，用 TDD 做證明，用 CI 做執行。** 大白話的場景是你和代理對「做完」達成一致的方式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "會失敗的測試是你知道檢查是真的的方式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI 是沒人在看時檢查仍然在跑的方式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "借鏡 Muse 的閘門，不是它的技術堆疊。** 有價值的是順序：一道鎖住實作的計畫、有名字的建置階段、對執行中應用程式的即時稽核，以及發布按鈕上的那個人。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你不需要 Rust 或 Meta 的基礎設施才能擁有這些。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "管線是專案裡最便宜的參與者。** 它跑檢查不花模型 token，不會無聊，也不會為了結束對話而同意你。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "盡量把驗證放到它那裡。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**5.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "稽核法官。** 改壞程式碼，確認檢查能發現。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "然後保護好檢查，別讓被它審判的代理改掉。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**6.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最後的「是」留給人。** 工廠可以產出證據，但不該產出同意。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"一句話版本\" icon=\"🧪\"}↵**應用程式是產出，管線才是資產。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先要工廠——場景、會失敗的檢查、自動閘門——再讓代理在裡面造應用程式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "示範很便宜。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你真正買的是證據。↵:::↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一樣東西，不是 App",
+        "url": "/zh-TW/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalCount": 160
+}

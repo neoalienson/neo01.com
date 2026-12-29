@@ -1,0 +1,1596 @@
+{
+  "sourceId": "post-the-first-thing-i-ask-ai-for-is-not-an-app-en",
+  "locale": "en",
+  "source": {
+    "kind": "single-post",
+    "postId": "the-first-thing-i-ask-ai-for-is-not-an-app"
+  },
+  "sentences": [
+    {
+      "text": "↵The first thing I ask an AI for is not an app.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is not a design either.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the thing that will tell me whether the app is allowed to exist: a handful of plain-language examples of what \"working\" means, a set of tests that currently fail, and a pipeline that will run both every time the agent touches the code.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Then I ask for the app.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That order sounds slower.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the difference between generating a demo and producing software you can trust.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "And the more I look at how Meta built Muse Spaces, the more obvious it becomes that the interesting part of an agent platform is not the app generator at all.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the factory around it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "An agent can now produce several working-looking implementations before a human has finished describing the first one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That is a real change in what coding costs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is not a change in what correctness costs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Every generated app arrives with a pile of claims attached: that it saves data, that it keeps one user's data away from another's, that the button does what the label says, that it still works after the next prompt, that a deploy has not quietly broken the login page.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A demo proves that one path looked plausible once.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It does not prove any of those claims.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "When you skip verification, you become the test suite.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You click around.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You read diffs.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You ask the agent whether it is sure.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That does not scale with the number of apps the agent can generate, because your attention does not scale with it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The scarce resource is no longer code.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is **trustworthy evidence that the code behaves as claimed.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| A demo | A pipeline |↵|---|---|↵| Shows one happy path once | Runs the same checks every time |↵| \"It works in my prompt\" | A reproducible command and output |↵| The agent says it is done | A check says the stage is complete |↵| Looks right | Proves the effect |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A generated app is a hypothesis.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A pipeline is how you test it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Meta's Muse is the clearest example I have found of a platform treating the factory as the product.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The Muse VM post covered the machine; the agent-factory teardown covered what happens when you ask Muse to build a Space.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The builder is not a single agent with a plan and a good attitude.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is a state machine with four stages, and **the runtime decides when each stage ends**:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| Stage | The call that closes it | What it does |↵|---|---|---|↵| **Plan** | web_artifacts.finalize_plan | Probe sources, write the data plan and design brief |↵| **Build** | web_artifacts.build | Write source, apply migrations, bundle |↵| **Verify** | web_artifacts.audit | Drive the live app and judge it |↵| **Submit** | web_artifacts.exit_build | Ship it, or stop and ask for input |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Three details matter more than the stage names.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**The plan is a lock, not a suggestion.** Before finalize_plan , the builder cannot edit the source.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The plan is persisted and has a real shape: context provenance, tested sources with the exact command and sample output, long-term data behaviour, rejected approaches, plus a design brief.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That is not a wish list.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the contract the Build stage has to satisfy.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**The build is a named pipeline.** Underneath the stages sits a thirteen-step Rust pipeline — dependencies, migrations, validation, bundling, privileged-contract extraction, and the rest — with a specific failure code for each step.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "When it breaks, it does not just say \"build failed.\" It says which stage failed.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Verification drives the running artifact.** The Playwright audit opens the live app and reads the accessibility tree.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It checks that controls have accessible names, that they are reachable and not clipped, that the page does not overflow at phone width, that there are no console errors, and that the app is not talking to hosts it should not.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The builder prompt calls the standard *\"prove effects, not presence\"*: fill a unique marker, or read a count before and after.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The audit checks that the button **does something**, not that a button exists.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "And at the end, publishing still needs an authenticated human tap.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The agent cannot ship on its own.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Not TDD, and not BDD.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**It is not TDD.** There is no red-green-refactor loop for the app: the audit runs after the build, not before it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "There is no stage where a failing app-specific test is written first.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**It is not BDD.** There are no Gherkin files, no Cucumber runner, no Given/When/Then scenarios agreed with a business owner.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The audit is behaviour-oriented, but it is a conformance gate, not a BDD process.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**It is only partly spec-driven.** The Plan stage is spec-like, and it is enforced harder than most \"spec-driven\" workflows I have seen.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "But it is a data and design plan, not a full requirements specification with traceable acceptance criteria.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The most accurate description is **plan-gated, pipeline-verified development**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Spec first, code second, audit last, human at the end.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "There is one more detail that makes it relevant to everyone outside Meta: **the verification harness predates every Space.** Meta built the build pipeline and the Playwright audit once.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Each new app is born inside checks it did not write.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is test-first at the platform level, even though it is not test-first at the app level.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That is the part worth stealing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse shows the gates.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It does not show you how to specify an individual app well enough that the gates mean something.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That is where three older ideas fit together.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Test-driven development says: write the failing test, then write the smallest code that makes it pass, then clean up.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "With a coding agent, the important part is not the ceremony.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the **red state**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If the agent writes the implementation first and the test second, the test tends to describe whatever the code already does — bugs included.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If it writes the test first and shows you the failure, you have evidence that the check can detect the thing you care about.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The instruction is not \"add tests.\" It is:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Write the check first, run it, and show me that it fails for the right reason.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Do not write application code yet.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Behaviour-driven development says: describe what the system should do as concrete examples, in language a non-programmer can read.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The common form is Given/When/Then:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Given** a shopping list with three items,↵**When** I mark one item as bought,↵**Then** the list shows one bought and two remaining,↵**And** the state is still there after I reload the page.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You do not need to install a BDD framework to get the benefit.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Sometimes the scenarios live in a markdown file and become Playwright tests; sometimes they are test names.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "What matters is that the definition of done is written down as observable behaviour, not as a feeling.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "For an agent, this is also a compression trick.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A paragraph of prose can be interpreted five ways.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Three concrete Given/When/Then examples are much harder to misinterpret — and they are short enough to keep in context without re-pasting the whole request every few turns.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The third piece is the one that changes the economics: put the whole thing behind **one command**, and run that command automatically in CI on every push or pull request.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI does not ask the model whether the tests pass.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It runs them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It does not need a prompt, a conversation history, or a reasoning trace.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is deterministic, repeatable, and — compared with another agent turn — effectively free.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The pipeline should be built while the checks are still failing.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That sounds backwards.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is the point: you want the harness to exist before the app does, so the app grows inside it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"A spec that only the model reads is a suggestion\"}↵A spec that CI executes is a gate.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The difference between those two sentences is the whole article.↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Here is the part that is easy to miss when people talk about \"test-first with AI.\" The benefit is not only correctness.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is **token economics**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A model turn is not priced by the line of code it produces.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is priced by the context the model has to carry and the number of turns it takes to get somewhere.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Every extra loop — ask the agent to check something, watch it read five files, ask it to re-explain what it changed, paste a huge error log back in — pays for the same context again.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "TDD, BDD and CI attack that cost from four directions.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| Expensive model work | What replaces it | Token effect |↵|---|---|---|↵| Repeating the requirements in every prompt | A short scenario file the agent can read | Less context per turn |↵| Asking the agent \"does it work?\" | CI runs the checks | Zero model tokens for the run |↵| The model reading a whole codebase to find a regression | A failing test names the broken behaviour | Smaller, focused context |↵| Rediscovering a bug that was fixed last week | The test stays in the suite | No repeated debugging |↵| Human review finding obvious breakage | The pipeline blocks it before review | Fewer review/fix cycles |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The biggest saving is **not running the tests**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is that a test suite is **external memory**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Once a requirement is encoded as a check, you do not need to spend context reminding the model of it every turn.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI remembers it for free, forever, and enforces it whether or not the model is paying attention.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A second saving is that the agent gets a **focused failure**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "\"Checkout total is wrong when a discount is applied: expected 90, got 100\" is a much cheaper input than a vague \"something is broken, inspect the app.\" The model can go straight to the failing slice instead of exploring.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A third saving is that **you stop asking the model to be the judge of its own work**.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Self-review is another turn, with the same context and the same blind spots.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A deterministic check is cheaper and less agreeable.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The honest caveat: **this is not free.** Writing the scenarios, writing the checks and building the pipeline all cost tokens up front.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Tests need maintenance, and a bad test suite can cost more than it saves.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The saving comes from repetition — from every change after the first one, and from every regression the suite catches without a model in the loop.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You are not making verification free.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You are moving the expensive part out of the model and into code that runs for free.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse's gates plus TDD, BDD and CI give a practical sequence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Write the scenarios first.** What does \"done\" mean as observable behaviour?",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Include at least one negative case and one integrity, permission or persistence case.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A human approves these.↵**Write the checks while they are red.** The agent writes the tests and runs them.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "They must fail now, for the right reason.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If a check passes before any implementation exists, it is not checking what you think it is.↵**Put the checks behind one command and wire it into CI.** Keep the fast checks first.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A pipeline that takes forty minutes and flakes will be bypassed, and a bypassed gate is not a gate.↵**Lock implementation behind the approved plan.** This is Muse's finalize_plan lesson: do not let the agent start writing app code in the same breath as proposing what to build.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A separate turn is enough; a hard tool gate is better.↵**Build the smallest slice until green.** The agent may not edit the checks to make them pass.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If a check is wrong, it proposes the change and waits.↵**Audit the checks themselves.** Deliberately break one behaviour at a time — remove the save call, return a stale value, unname a button — and confirm a check catches it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A test that has never failed is decoration.↵**Keep the final approval human.** The pipeline produces evidence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "A person decides whether to ship.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "This is the first prompt I give an agent on a new app.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Then, only after the pipeline and plan are accepted:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Finally, before calling it done:",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "That last prompt is the difference between a suite that exists and a suite that works.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The pipeline is not magic.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Four failure modes show up again and again.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Tests written after the code.** They ratify whatever the implementation already does.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Insist on the red baseline.↵**Everything is mocked.** The pipeline is green and nothing real was exercised.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Keep at least one check that runs the actual app or the real integration boundary.↵**The agent edits the checks.** An agent under pressure to make a build pass will negotiate with its own judge.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Review test diffs, forbid check edits in implementation turns, and protect the pipeline in CI.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "This is the same supply-chain lesson from Agents Are the New Supply Chain: the agent configuration and the harness are executable code, not neutral paperwork.↵**The pipeline is slow or flaky.** Then everyone — agent and human — routes around it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Keep the fast checks in the inner loop and put the expensive live audit where it cannot be skipped.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse has an advantage here that you do not: Meta controls the pipeline and the builder cannot remove it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If you are the one assembling both, you have to treat the pipeline as code under review — not as something the app-building agent may quietly rewrite.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The reason I trust the pipeline idea is not only Muse.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It is that this site is published through one.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "npm run build does not just compile pages.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Before the build, it checks kebab-case filenames and meta-description widths, generates manifests and Open Graph images, and builds the hreflang map.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "After the build, it validates hreflang alternates and Open Graph types, and rebuilds the Pagefind search index.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "If Pagefind fails, the build fails — it is not allowed to leave a stale search index behind and call it a success.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "I did not add those checks because I enjoy writing validation scripts.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "I added them because \"the agent said it was done\" is not a release criterion.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The same logic runs underneath this post: if the front matter, the links or the metadata are wrong, the build tells me before a reader does.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The specific checks are not the point.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The point is that they exist before the change, run automatically, and can say no.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Ask for the evidence before the app.** Scenarios, failing checks, a pipeline, a plan.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Then the app.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Use BDD to decide, TDD to prove, CI to enforce.** Scenarios in plain language are how you and the agent agree what \"done\" means.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Failing tests are how you know the checks are real.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI is how the checks keep running when nobody is watching.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Copy Muse's gates, not its stack.** The valuable part is the order: a plan that locks implementation, named build stages, a live audit of the running app, and a human at the publish button.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "You do not need Rust or Meta's infrastructure to have those things.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The pipeline is the cheapest participant in the project.** It runs your checks for zero model tokens, never gets bored, and never agrees with you just to end the conversation.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Put as much of the verification as possible there.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**5.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Audit the judge.** Mutate the code and make sure the checks notice.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Then protect the checks from the agent that is being judged.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**6.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Keep the final yes human.** The factory can produce the evidence.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "It should not produce the consent.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"The one-line version\" icon=\"🧪\"}↵**The app is the output.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The pipeline is the asset.**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Ask for the factory first — the scenarios, the failing checks, the automatic gate — and let the agent build the app inside it.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The demo is cheap.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "The evidence is what you are actually buying.↵:::↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "The First Thing I Ask AI for Is Not an App",
+        "url": "/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    }
+  ],
+  "hasMore": false,
+  "totalCount": 176
+}

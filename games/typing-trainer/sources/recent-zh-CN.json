@@ -7,6 +7,1446 @@
   },
   "sentences": [
     {
+      "text": "↵我向 AI 要的第一样东西，不是 App。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "也不是设计稿。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "我要的是那个能告诉我这个 App 有没有资格存在的东西：几个用大白话写清楚“能用”是什么意思的例子，一组此刻会失败的测试，以及一条每次代理碰代码都会把它们跑一遍的管线。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "然后，我才要 App。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这个顺序听起来更慢。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "其实不是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它是“生成一个演示”和“产出可以信任的软件”之间的区别。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "而且我越看 Meta 是怎么造 Muse Spaces 的，就越确定：一个代理平台真正有意思的部分根本不是应用生成器，而是围着它的那座工厂。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "代理现在能在人还没说完第一个需求之前，就吐出好几个看起来能跑的版本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这确实改变了写代码的成本，却没有改变“正确”的成本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "每一个生成出来的应用，都自带一堆声明：它会保存数据；它不会把一个用户的数据漏给另一个用户；按钮做的事和标签写的一样；下一次提示词改完之后它还能用；一次部署没有悄悄弄坏登录页。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一个演示只能证明某一条路径曾经看起来合理一次，证明不了上面任何一条。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "跳过验证，你就成了测试套件。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你到处点一点，读一读 diff，再问代理“你确定吗”。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这跟不上代理生成应用的速度，因为你的注意力跟不上。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "稀缺的资源不再是代码，而是**能证明代码确实按声明行事的可信证据。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| 一个演示 | 一条管线 |↵|---|---|↵| 某一次展示了某一条快乐路径 | 每次都跑同一组检查 |↵| “在我的提示词里能跑” | 可复现的命令和输出 |↵| 代理说它做完了 | 检查说这个阶段完成了 |↵| 看起来对 | 证明效果 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "生成出来的应用是一个假设。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "管线才是检验它的办法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Meta 的 Muse 是我见过的、把工厂当成产品本身来做的最清楚的例子。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse VM 那篇文章讲的是那台机器；代理工厂拆解讲的是你让 Muse 造一个 Space 时到底会发生什么。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "构建器不是一个带着计划和良好态度的代理。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它是一台有四个阶段的状态机，而且**由运行时决定每个阶段什么时候结束**：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| 阶段 | 结束它的调用 | 它做什么 |↵|---|---|---|↵| **Plan** | web_artifacts.finalize_plan | 探测数据源，写数据计划和设计简报 |↵| **Build** | web_artifacts.build | 写源码、应用迁移、打包 |↵| **Verify** | web_artifacts.audit | 驱动运行中的应用并做出判断 |↵| **Submit** | web_artifacts.exit_build | 发布，或者停下来请求输入 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "有三个细节比阶段名字更重要。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**计划是一道锁，不是一个建议。** 在 finalize_plan 之前，构建器不能编辑源码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "计划会被持久化，而且有实实在在的结构：上下文来源、带确切命令和样例输出的已验证数据源、长期数据行为、被否决的方案，再加一份设计简报。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "那不是一张愿望清单，而是 Build 阶段必须满足的契约。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**构建是一条有名字的管线。** 阶段底下是一条十三步的 Rust 管线——依赖、迁移、校验、打包、特权契约提取，等等——每一步都有自己的失败码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它坏掉的时候不会只说一句“构建失败”，它会告诉你坏在哪一步。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**验证驱动的是运行中的产物。** Playwright 审计会打开真实运行的应用，读取无障碍树。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它检查控件有没有无障碍名称、能不能到达、有没有被裁切，检查页面在手机宽度下会不会溢出，有没有控制台报错，以及应用有没有在跟不该通信的主机通信。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "构建器的提示词把标准叫做*“证明效果，而不是证明存在”*（prove effects, not presence）：填一个唯一标记，或者读取操作前后的计数。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "审计检查的是按钮**真的做了事**，不是页面上有一个按钮。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "而到最后，发布仍然需要已认证的人类按一下。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "代理不能自己把它发出去。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "不是 TDD，也不是 BDD。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**它不是 TDD。** 应用层面没有红—绿—重构的循环：审计是在构建之后跑的，不是在构建之前。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "也不存在先写一个会失败的应用测试的阶段。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**它不是 BDD。** 没有 Gherkin 文件，没有 Cucumber 运行器，也没有和业务方一起敲定的 Given/When/Then 场景。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "审计是面向行为的，但它是一道一致性闸门，不是 BDD 流程。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**它只算部分规格驱动。** Plan 阶段有点像规格，而且执行得比我见过的大多数“规格驱动”流程都更硬。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "但它是一份数据和设计计划，不是一份带可追踪验收标准的完整需求规格。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最准确的描述是：**以计划为闸门、以管线做验证的开发**（plan-gated, pipeline-verified development）。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先规格，再代码，然后审计，最后由人收尾。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "还有一个细节，让这件事对 Meta 之外的每个人都有用：**验证用的夹具早于每一个 Space 存在。** Meta 把构建管线和 Playwright 审计造了一次。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "每一个新应用都出生在它没有写过的检查里面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它在平台层面是测试先行，尽管在应用层面不是。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这才是值得借鉴的部分。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse 展示了闸门长什么样，但它没告诉你怎样把一个具体应用说到足以让这些闸门有意义。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这正是三个更老的点子能拼起来的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "测试驱动开发说的是：先写会失败的测试，再写让测试通过的最小代码，然后收拾干净。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "用在编程代理身上，重要的不是仪式，而是**红色状态**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果代理先写实现再补测试，测试往往会描述代码已经在做的事，连 bug 一起描述进去。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果它先写测试，再把失败给你看，你就拿到了证据：这个检查确实能发现你在意的问题。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "指令不是“加测试”，而是：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先写检查，把它跑起来，给我看它确实因为正确的原因失败。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先不要写应用代码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "行为驱动开发说的是：把系统应该做什么，写成具体例子，用非程序员也能看懂的语言表达。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "常见的格式是 Given / When / Then：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**Given** 一份有三件商品的购物清单，↵**When** 我把其中一件标为已买，↵**Then** 清单显示一件已买、两件剩余，↵**And** 刷新页面之后状态还在。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你不一定要装 BDD 框架才能拿到好处。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "有时候场景就放在一个 markdown 文件里，再变成 Playwright 测试；有时候它们就是测试的名字。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "重要的是，“做完”的定义被写成了可以观察的行为，而不是一种感觉。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "对代理来说，这也是一种压缩技巧。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一段散文可以被理解出五种意思。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "三个具体的 Given/When/Then 例子就难误解得多——而且它们足够短，可以一直留在上下文里，不必每隔几轮就把整个需求重新粘贴一遍。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "第三样东西改变了成本结构：把整件事放进**一条命令**，再让这条命令在每次 push 或 pull request 时自动在 CI 里跑。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI 不会去问模型测试过没过，它直接跑。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它不需要提示词、对话历史或推理过程。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它是确定性的、可重复的，而且跟再开一轮代理相比，几乎不要钱。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "管线应该趁着检查还在失败的时候先搭好。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这听起来是反的，但这正是重点：让夹具先于应用存在，这样应用才会长在里面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": ":::tip{title=\"只有模型会读的规格，只是一个建议\"}↵CI 会执行的规格，才是一道闸门。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这两句话之间的差别，就是整篇文章。↵:::",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "谈到“用 AI 做测试先行”时，这一点很容易被忽略。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "好处不只是正确性，还有 **token 经济性**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "模型的一轮调用，不是按它写了几行代码来收费的，而是按它背了多少上下文、绕了多少轮才走到某处来收费的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "每多绕一圈——让代理去检查点什么，看它读五个文件，让它重新解释一遍改了什么，再把一大段错误日志贴回去——都是在为同一份上下文反复付钱。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "TDD、BDD 和 CI 从四个方向削掉这笔成本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "| 昂贵的模型工作 | 被什么替代 | Token 效果 |↵|---|---|---|↵| 每条提示词都重新说一遍需求 | 一个代理能读的短场景文件 | 每轮上下文更少 |↵| 问代理“这样能跑吗？” | CI 跑检查 | 跑检查本身不花模型 token |↵| 模型通读整个代码库找回归 | 一个失败的测试直接点出坏掉的行为 | 上下文更小、更聚焦 |↵| 重新发现上周刚修过的 bug | 测试留在套件里 | 不用重复调试 |↵| 人工审查才发现明显损坏 | 管线在审查前就拦下 | 更少审查／返工循环 |",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最大的节省不是**不跑测试**，而是测试套件变成了**外部记忆**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一条需求一旦被编码成检查，你就不必每一轮都花上下文提醒模型。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI 会免费替你记住它，永远记住，而且不管模型有没有在专心，它都会执行。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "第二个节省来自**聚焦的失败**。“应用折扣后结账总价不对：期望 90，实际 100”，比一句含糊的“好像哪里坏了，你去看看应用”便宜得多。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "模型可以直接奔向坏掉的那一小块，不用到处探索。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "第三个节省是**你不再让模型当自己工作的法官**。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "自我审查是又一轮调用，带着同样的上下文和同样的盲区。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "确定性的检查更便宜，也不会为了结束对话而附和你。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "诚实的提醒：**这并不免费。** 写场景、写检查、搭管线，前期都要花 token。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "测试需要维护，一套糟糕的测试可能花得比省的多。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "节省来自重复——来自第一次之后的每一次修改，来自每一个不用模型介入就被套件抓住的回归。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你不是让验证变成免费。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你是把昂贵的那部分从模型里搬出去，搬进一段可以免费运行的代码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse 的闸门，加上 TDD、BDD 和 CI，给出了一套可以照着做的顺序。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**先写场景。** “做完”用可以观察的行为来说是什么意思？",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "至少包含一个失败路径，以及一个完整性、权限或持久化方面的检查。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "由人批准这些场景。↵**趁检查还是红的先把它们写出来。** 代理写测试并跑起来。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "它们必须现在失败，而且是因为正确的原因失败。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果一个检查在还没有任何实现的时候就能通过，它检查的就不是你以为的东西。↵**把检查收进一条命令，再接进 CI。** 快的检查放前面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一条要跑四十分钟还会偶发失败的管线一定会被绕过，而被绕过的闸门不叫闸门。↵**把实现锁在已批准的计划后面。** 这是 Muse 的 finalize_plan 教给我们的：别让代理在提出要做什么的同一口气里就开始写应用代码。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "多分一轮就够；如果有工具层的硬闸门更好。↵**实现最小的一片，直到全绿。** 代理不能为了让检查通过而改检查。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果检查本身错了，它要提出修改并等待批准。↵**审计检查本身。** 一次故意弄坏一个行为——删掉保存调用、返回旧值、把按钮的无障碍名称拿掉——确认有检查能抓住它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "一个从来没失败过的测试只是装饰。↵**最后的批准留给人。** 管线产出证据，由人决定发不发。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这是我给一个新应用的第一条提示词。（提示词保留英文，方便直接粘贴给代理。）",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "然后，只有在管线和计划都被接受之后：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最后，在宣布做完之前：",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最后那条提示词，就是“有一套测试”和“有一套真正起作用的测试”之间的差别。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "管线不是魔法。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "有四种失败模式会反复出现。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**实现写完再补测试。** 这种测试只会给实现已有的行为盖章，连 bug 一起。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "坚持要红色基线。↵**什么都 mock 掉。** 管线全绿，却没有碰到任何真实的东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "至少保留一个会跑真实应用或真实集成边界的检查。↵**代理去改检查。** 一个被逼着让构建通过的代理，会去跟自己的法官讨价还价。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "审查测试的 diff，在实现轮里禁止改检查，并在 CI 里保护管线。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这跟《代理是新的供应链》里的教训一样：代理配置和夹具都是可执行代码，不是中性的文书。↵**管线又慢又不稳。** 那所有人——代理和人——都会绕开它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "把快的检查放在内层循环，把昂贵的实时审计放在绕不过去的地方。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "Muse 有一个你没有的优势：Meta 控制着管线，构建器删不掉它。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果你既要搭应用又要搭管线，那你就得把管线当成受审查的代码，而不是应用构建代理可以悄悄重写的东西。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "我相信管线这个点子，不只是因为 Muse。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "还因为这个站点就是通过一条管线发布的。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "npm run build 不只是编译页面。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "构建之前，它会检查 kebab-case 文件名和 meta description 的宽度，生成清单和 Open Graph 图片，构建 hreflang 映射。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "构建之后，它校验 hreflang 备用链接和 Open Graph 类型，并重建 Pagefind 搜索索引。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "如果 Pagefind 失败，构建就失败——不允许留下一个过期的搜索索引，然后说一切成功。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "我加这些检查，不是因为我喜欢写校验脚本。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "我加它们，是因为“代理说做完了”不是一个发布标准。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "这篇文章本身也跑在同一套逻辑下面：如果 front matter、链接或元数据有问题，构建会在读者发现之前告诉我。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "具体的检查不是重点。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "重点是：它们先于改动存在，自动运行，而且有权说不。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "---",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**1.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先要证据，再要应用。** 场景、会失败的检查、管线、计划。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "然后才是应用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**2.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "用 BDD 做决定，用 TDD 做证明，用 CI 做执行。** 大白话的场景是你和代理对“做完”达成一致的方式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "会失败的测试是你知道检查是真的的方式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "CI 是没人在看时检查仍然在跑的方式。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**3.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "借鉴 Muse 的闸门，不是它的技术栈。** 有价值的是顺序：一道锁住实现的计划、有名字的构建阶段、对运行中应用的实时审计，以及发布按钮上的那个人。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你不需要 Rust 或 Meta 的基础设施才能拥有这些。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**4.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "管线是项目里最便宜的参与者。** 它跑检查不花模型 token，不会无聊，也不会为了结束对话而同意你。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "尽量把验证放到它那里。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**5.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "审计法官。** 改坏代码，确认检查能发现。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "然后保护好检查，别让被它审判的代理改掉。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "**6.",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "最后的“是”留给人。** 工厂可以产出证据，但不该产出同意。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": ":::anote{title=\"一句话版本\" icon=\"🧪\"}↵**应用是产出，管线才是资产。**",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "先要工厂——场景、会失败的检查、自动闸门——再让代理在里面造应用。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "演示很便宜。",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
+      "text": "你真正买的是证据。↵:::↵",
+      "sourceRef": {
+        "type": "post",
+        "id": "the-first-thing-i-ask-ai-for-is-not-an-app",
+        "title": "我向 AI 要的第一样东西，不是 App",
+        "url": "/zh-CN/blog/the-first-thing-i-ask-ai-for-is-not-an-app/"
+      }
+    },
+    {
       "text": "↵Muse 的 VM 上有一个目录，里面有 59 个子目录，而每一个都是代理会做的一件事。",
       "sourceRef": {
         "type": "post",
@@ -365,1448 +1805,8 @@
         "title": "我让一个代理读懂了 Meta 的代理工厂",
         "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
       }
-    },
-    {
-      "text": "最大的和最小的之间差了 **51 倍**。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "光是 shopping 一个技能就占了整个语料的 **16.9%**。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那是 745 行关于怎么买东西的指令。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": ":::tip{title=\"为什么尺寸落差才是重点\"}↵ subscription-status 是 23 行，它只是一个状态读取器。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "shopping 是 745 行，而且它不是灌水的——它涵盖了目录搜索、结果解析、结果 widget、浏览器结账、现金返现比较、优惠搜索、送礼规划、社交购物链接、虚拟试穿，以及一个商品图片脚本。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta 自己的系统提示词说：*“不要硬编码，也不要植入用户没有要求的示例数据。”*而 shopping 技能以一种几乎好笑的方式遵守了这条——745 行关于如何正确地买一件商品的指令，因为代理预期要*真的把它买下来*。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "一个技能多大，告诉你 Meta 对代理在无人复查的情况下做那件事有多少信任。↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "每个技能都带着一个 category ，而 Meta 自己的分类法比我凭直觉分组更有意义——因为我会凭直觉分，而 Meta 是照着它在卖什么来分的。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| 类别 | 技能数 | 在默认提示词里 | 被排除 |↵|---|---|---|---|↵| Travel and local plans | 9 | 9 | 0 |↵| **Business** | **7** | **1** | **6** |↵| Communication | 6 | 5 | 1 |↵| Shopping | 6 | 6 | 0 |↵| Work and knowledge | 6 | 3 | 3 |↵| Media | 5 | 5 | 0 |↵| Finance | 4 | 2 | 2 |↵| Learning and customization | 4 | 3 | 1 |↵| Health and fitness | 3 | 2 | 1 |↵| Personal planning | 3 | 2 | 1 |↵| Creation | 2 | 1 | 1 |↵| Home | 2 | 1 | 1 |↵| Privacy | 1 | 1 | 0 |↵| Writing | 1 | **0** | **1** |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "有两个类别里只有一个技能，而且两个都很意外。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "** Privacy 就是 forget 。**不是“隐私”这种主题——而是单独的一个技能，标题是“Forgetting Personal Information”，说明是*“移除用户明确要求 Muse 忘掉的信息，从记忆、从它的副本，以及从任何可能把它带回来的工作。”*Meta 把删除本身归成一个类别，因为在一个会累积你模型的代理里，删除是一项第一等能力，不是一个设置开关。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "** Writing 就是 translation 。**那就是整个写作类别。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "不是一般人理解的那种“写作”。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "只有翻译，没有别的。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "而那些完全没有排除任何技能的类别—— Travel and local plans （9 个全在）、 Shopping （6 个全在）、 Media （5 个全在）、 Privacy （1 个全在）——恰恰就是消费者的那一批。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": ":::anote{title=\"我认为这份目录真正在说的那句话\" icon=\"🧭\"}↵Meta 认为它的用户是**有一些生活要管理的人**——旅行、杂货、餐食、门票、音视频、购物——而它把这一切全放进默认提示词。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "但那半边会碰到**钱与工作**的目录——广告投放、拓客、店铺运营、记账、社交发帖、房贷比较——它没有放。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "七个 Business 技能里有六个被排除。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这不是分类法上的巧合。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这是关于要推销什么的产品决策。↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那么，这里面哪些是你原本以为个人 AI 代理会附带的？",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "我选 mortgage-comparison 当“最意外”的答案。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "它就摆在目录里，紧挨着 flight-tracking 和 groceries ，毫无特别标注，仿佛比较房贷跟跟踪航班是同一*种*事。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "而且它还附带一套消费能力。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "shopping 点名十五个连接器，其中就有 **Stripe Link** 和 **Shop Pay**，而 muse_db 里的 schema 也有 runtime.stripe_link_spend_requests 、 runtime.checkout_spend_operations 和 runtime.checkout_spend_checkpoints 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "代理可以完成一笔购买。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta 连收据轨迹都做好了。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "每个技能的 skill.yaml 都有一个叫 include_in_prompt 的布尔值。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "我第一次写这篇文章时写道：*“半个 megabyte 塞不进上下文窗口，所以一定有某个机制决定什么时候加载。”*这就是它实际决定的东西。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**59 个里有 41 个是 true 。18 个是 false **——而这个标志的行为正如其名。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "false 的技能，它的说明不在默认提示词里。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "代理必须自己去取。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "被排除的那十八个：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "再把这份清单对照类别看一次。**七个 Business 技能里的六个。**我原本会以为是核心的那两个跟钱有关的 Finance 技能—— mortgage-comparison 和 business-finance 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "六个 Work and knowledge 里的三个——包含 muse_db 和 wide-research 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "唯一**完全没有**任何技能被排除的类别是 Writing ，而它就是 translation 一个。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "然后是那个让我停下阅读、回去翻原始文件的东西：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "** muse_db 就在那份清单上。**",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那个带着 Meta 控制平面全部 184 张数据表的技能—— runtime.messages 、 agent.sessions 、 ideas.bandit_arm_state 、 self_improvement.objective_state ——**不在默认提示词里**。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": ":::warning{title=\"Meta 刻意不把自家控制平面的 schema 放进默认上下文\"}↵我第一次写这篇文章时把这件事讲反了。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "我说过那 184 张表的 schema*“默认就随每个用户一起出货”*。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "不是的。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "include_in_prompt: false 意味着代理预期要刻意去取它，在它需要跨表追踪的那个当下——而它的说明正是这么写的：*“查阅以数据库支撑的 Muse 记录，用于诊断与跨表追踪，当专门为此设计的产品工具没有暴露所需状态时。”*",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这比我原先声称的设计更好，也更有意思。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "代理默认拿到的是**产品工具**，而**schema** 则是当产品工具没有暴露它需要的状态时的后备。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta 做了一个对自己控制平面的只读 SQL 窗口，出货了那张地图，然后选择不把地图放进提示词。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "代理得先知道它存在才能去要——而它知道的方式，就是 muse.skill_search 。↵:::",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "实务上的版本，给要在这上面做事的人：你依赖的某个技能可能不在某个会话里，而这个标志会告诉你是哪一个。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "七个 Business 技能里有六个是 false 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "如果你在等 Muse 跑一场广告投放而它就是没有加载那个技能，那不是代理的 bug。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "有三个技能根本不是消费者能力。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "custom-connector-setup 教代理如何扩展自己。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "muse_db 读 Meta 的数据库。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "而 forget 删除东西。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "forget 是我会从头读到尾的那一个。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "它 7,265 字节、77 行，而且它是整份目录里唯一一个失败模式是*摧毁用户数据*的能力。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "它的存在，是因为个人代理会累积记忆，而记忆会累积出错。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "~/MEMORY.md 、 muse.memory_search 、 muse.memory_explain ——还有一个让代理能放掉某件事的通道。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "它甚至还带了一份 references/artifact-inventory.md ，因为忘掉一个 Space 的数据和忘掉一个偏好是两回事。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta 在一个从不要求许可的代理里，内建了一套带着 plan／confirm 关卡的删除流程。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "每个技能都是一个目录。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "每个目录都有一个 SKILL.md 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "而第一件让我意外的事，是它跟其他每一套代理框架的做法都相反：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**59 个文件里没有任何一个有 YAML frontmatter。**",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "我每一个都查了：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "一个都没有。58 个以 Markdown 的 # 标题开头。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "一个—— custom-connector-setup ——以一段 HTML 注释块开头。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "元数据放在一个**同层文件**里， skill.yaml ：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "六个键，而且这 59 个文件的键频次是精确的：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| 键 | 出现于 | 它是什么 |↵|---|---|---|↵| name | 59 | snake_case 标识符——是 spoken_audio ，不是 spoken-audio |↵| title | 59 | 给人看的标签 |↵| description | 59 | 一句话，加引号 |↵| include_in_prompt | 59 | 布尔值 |↵| availability | 59 | 一张能力需求对照表 |↵| category | 57 | 分组 |↵| features | **1** | 子能力的对照表——只有 shopping 有 |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "两个键各缺两个技能，一个键只出现在一个技能里。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这不是任何人会用 linter 强制的 schema。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这是一个长出来的惯例。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "每个技能都带着一个 availability: 块。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "共同的键是 confidential_vm ，在 59 个里有 53 个是 true 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那六个例外才是有意思的：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| 技能 | 类别 | 同时也被排除在提示词外？",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "|↵|---|---|---|↵| business-brief | Business | 是 |↵| live-page-checks | Shopping | 否 |↵| muse-early-access | Learning and customization | 否 |↵| muse-feedback | Learning and customization | 否 |↵| share-ideas | Communication | 否 |↵| smb-product-shots | Business | 否 |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "还记得 Confidential VM 是什么吗：那个让虚拟机跑在连 Meta 自己都看不进去的硬件上的模式。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "它在 2026 年稍晚推出，而且不是默认。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "所以这六个技能**在 Confidential VM 里不能运行**。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "其中四个是会把数据交给 Meta 自己的服务的——早期体验、反馈、分享一个 Idea——另外两个则是会伸进商家线上页面与账号的。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta 划的线是：*任何会把数据交给 Meta、或会读取商家实时状态的东西，都不在 Meta 看不到的地方运行。*",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那是用 YAML 文件里的一个字段表达出来的安全边界，在 59 个目录之中，而且它是整个技能系统里唯一一个以隐私为由（而非提示词预算）排除能力的地方。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "有十四个技能的 title 并不是把目录名首字母大写而已。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "其中几个差距很大：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| 目录 | 标题 |↵|---|---|↵| business-finance | **Bookkeeping and Invoicing** |↵| knowledge-organization | **Notes** |↵| email-management | **Email** |↵| messaging | **Messaging Other People** |↵| live-page-checks | **Price and Stock Checks** |↵| wearables-comms | **Calls and Texts from Glasses** |↵| forget | **Forgetting Personal Information** |↵| health-review | **Health Review and Visit Preparation** |↵| meeting-follow-up | **Meeting Notes and Follow-ups** |↵| generate_podcast | **Podcast Production** |↵| smb-product-shots | **Product shots** |↵| custom-connector-setup | **Custom Connectors and MCPs** |↵| muse_db | **Muse Db** |↵| music-discovery | **Music** |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "我最喜欢 business-finance 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "目录名承诺的是个人财务；标题说的却是*记账与开具发票*。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这个技能不做你的预算——它核对商家的账本，并追他的应收账款。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta 在给人看的标签里改掉了这个概念，却把目录名留成内部那个。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这告诉你，这份目录的哪一半在被导向谁。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "shopping 有一个 features: 块，而它是整棵树里最高阶的元数据：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那是**子技能路由**。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "一个技能里装着三个可以各自寻址的能力，每个都带一句自然语言的触发短语，让代理拿来比对用户的消息。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这就是一个技能可以做三个技能的活，却不会让三个技能抢同一个查询。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "wearables-comms 是唯一带着 devices: 列表的技能：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta Quest、Ray-Ban Display、Neural Band。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "技能声明它需要哪些硬件，而代理大概会去确认。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "而有三个技能带着声明**连接器 CLI** 的 manifest.yaml ：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那些可执行文件就在 /opt/hatch/bin/ ——就是我去找权限分离时发现的那个有 410 个条目的目录。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "tts 、 flights 、 hotels 都是真的可执行文件，而技能是包在它们子命令外面、给代理用的那一层。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "有十一个技能会直接调用某个 CLI 可执行文件：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "facebook-cli 就在 shopping 里。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "所以那个帮你买东西的代理，驱动的是 Meta 自家的第一方商务工具。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "完整布局长这样：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "仔细看那些箭头。**代理并不会读那个目录。**它会搜索。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "59 个技能每一个都点名了 muse.skill_search ——全部 59 个，一个不漏——而其中 105 个点名了 muse.connector_search 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这份目录不是一段被贴进去的提示词。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "它是一份**代理会去查的索引**。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "整棵树的工具名普查：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| 工具 | 被点名次数 | 它是什么 |↵|---|---|---|↵| muse.connector_search | 105 | 为某个服务找连接器 |↵| muse.skill_search | 59 | 找技能 |↵| muse.create_options | 11 | 显示回复选项 |↵| muse.read | 4 | 读文件 |↵| muse.exec | 4 | 执行命令 |↵| muse.db | 3 | 查目录 |↵| muse.memory_search | 1 | 查记住的事实 |↵| muse.memory_explain | 1 | 解释某段记忆的来源 |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "再加上非 muse 的命名空间： browser.browse （60）、 browser.open （26）、 browser.search （18）、 cron.add （8）、 device.list （6）、 user_goal.* 、 artifact.* 、 shopping.* 、 forget.* 、 tracking.* 、 traveler_details.* 、 wearables.* 、 widget.* 、 media.* 、 device.* 、 workflow.* 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "只有一个技能会去碰那个延迟加载的机制：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "其他所有技能都假设自己的命名空间已经在位。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这个不对称是有意义的—— remember-products 是唯一一个必须与*别的*技能的工具接口协调的技能，所以它需要控制加载顺序。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "还有一个机制，是我直到把 59 个 skill.yaml 全部从头读到尾才发现的。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "description 字段不只是文档——它是**加载指令**。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "有几个说明会告诉代理该怎么、以及何时加载这个技能，有些则会告诉它*不要*做什么。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "两个技能直接宣称优先权：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "三个宣称排他性：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "还有一个技能会把自己*往外*路由：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "仔细读最后这一段，因为它指向一个**并不存在**的技能：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "目录里没有 social-competitor-analysis 这个技能。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "有一个技能的说明叫代理去找一个不在那儿的技能。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那可能是一个被移除的技能留下的过期说明，也可能是指向某个另外发出的东西——一个 /opt/muse/skills/ 之外的技能，或者由搜索工具自己提供。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "我只从文件里没办法分辨。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这值得一提，因为那正是接缝所在。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "在树里的技能，说明是写给人看的——店主、旅行者、想整理照片的人。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "而唯一一段写给*另一个代理*看的说明，就是那段指向同侪技能的，而它坏了。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "~/workspace/custom-skills/ 放着你写的技能，同样的格式，而且因为位于 ~ 之下，VM 被替换时它会留下。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "而 custom-connector-setup 同时为两棵树附上了模板：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "Meta 发货了一个可以同时生成**技能**与**连接器**的脚手架工具，外加 bin/dynamic_credentials.py 和 bin/scaffold-connector-docs 。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那个技能的说明写着它是做什么的：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "*“通过 API 或 MCP 接上 Muse 没有内置的服务，把它的凭证留在 Muse 的安全连接流程里，并存下连接器文档与任何可复用的技能。”*",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "这是 Meta 在告诉你怎么扩展它的代理，并且把模板直接交给你。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "---",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "muse_db 不是能力，也不是消费或商业流程。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "它是**Meta 自家生产环境数据库的文档**，而且它占了整棵技能树的 42.5%。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "189 个文件。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "其中 4 个是指令与参考：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "另外 **184** 个是一张表一个 markdown 文件：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "散布在 17 个 schema 里：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "| Schema | 数据表 | Schema | 数据表 |↵|---|---|---|---|↵| runtime | 36 | goals | 10 |↵| agent | 26 | spaces | 9 |↵| ideas | 24 | activity | 8 |↵| feed | 16 | health | 8 |↵| device | 13 | memory | 6 |↵| scheduler | 12 | media | 4 |↵| | | self_improvement | 4 |",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "184 张 Meta 控制平面的表，被渲染成 markdown 参考文档，装在一个代理可以加载的技能里。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "那个技能只有 23 行。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "它只用一个工具：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "而十二月的文章已经查过这个工具能做什么、不能做什么。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "来自可执行文件本身的字符串：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "*“accepts exactly one SELECT statement”*……*“data-changing statements are not allowed inside muse.db”*",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "所以代理有一个**通往 Meta 自家数据库的只读 SQL 窗口**，还有一张 184 张表的地图可以导航，而那份 schema 里包括：",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "再读一次那张清单，告诉我那是什么。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "**那是代理经济的索引。**每个会话花了多少 token。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "压缩程序对上下文做了什么。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "有没有技能被作废。prompt-scope 的裁决是什么。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "点子引擎挑中了哪一条 bandit 臂。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
-    },
-    {
-      "text": "自我改进子系统决定了什么。",
-      "sourceRef": {
-        "type": "post",
-        "id": "fifty-nine-skills-muse-agent-catalogue",
-        "title": "我让一个代理读懂了 Meta 的代理工厂",
-        "url": "/zh-CN/blog/fifty-nine-skills-muse-agent-catalogue/"
-      }
     }
   ],
   "hasMore": true,
-  "totalCount": 2246
+  "totalCount": 2203
 }

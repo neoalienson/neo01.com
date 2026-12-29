@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T07:58:45.779Z",
+  "generated": "2026-12-29T05:14:23.699Z",
   "default": "/og/default.jpg",
   "posts": [
     "2010/01/evolution-of-single-sign-on-from-kerberos-to-oidc",
@@ -215,7 +215,8 @@
     "2026/12/agents-are-the-new-supply-chain",
     "2026/12/fifty-nine-skills-muse-agent-catalogue",
     "2026/12/i-let-an-agent-read-metas-agent-factory",
-    "2026/12/the-defence-stack-slsa-sigstore-intoto"
+    "2026/12/the-defence-stack-slsa-sigstore-intoto",
+    "2026/12/the-first-thing-i-ask-ai-for-is-not-an-app"
   ],
   "tools": [
     "ascii-text-drawer",

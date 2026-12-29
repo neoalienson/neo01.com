@@ -9,7 +9,7 @@
       "locale": "en",
       "label": "Recent posts",
       "sentenceCount": 200,
-      "firstSentence": "↵There is a directory on the Muse VM with 59 subdirectories in it, and every one of them is a thing the agent knows how to do.",
+      "firstSentence": "↵The first thing I ask an AI for is not an app.",
       "bundleUrl": "/games/typing-trainer/sources/recent-en.json",
       "hasMore": true
     },
@@ -2705,6 +2705,19 @@
       "hasMore": true
     },
     {
+      "sourceId": "post-the-first-thing-i-ask-ai-for-is-not-an-app-en",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-first-thing-i-ask-ai-for-is-not-an-app"
+      },
+      "locale": "en",
+      "label": "The First Thing I Ask AI for Is Not an App",
+      "sentenceCount": 176,
+      "firstSentence": "↵The first thing I ask an AI for is not an app.",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-first-thing-i-ask-ai-for-is-not-an-app-en.json",
+      "hasMore": false
+    },
+    {
       "sourceId": "page-index-en",
       "source": {
         "kind": "single-page",
@@ -2971,7 +2984,7 @@
       "locale": "zh-CN",
       "label": "最新文章",
       "sentenceCount": 200,
-      "firstSentence": "↵Muse 的 VM 上有一个目录，里面有 59 个子目录，而每一个都是代理会做的一件事。",
+      "firstSentence": "↵我向 AI 要的第一样东西，不是 App。",
       "bundleUrl": "/games/typing-trainer/sources/recent-zh-CN.json",
       "hasMore": true
     },
@@ -6174,6 +6187,19 @@
       "hasMore": true
     },
     {
+      "sourceId": "post-the-first-thing-i-ask-ai-for-is-not-an-app-zh-CN",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-first-thing-i-ask-ai-for-is-not-an-app"
+      },
+      "locale": "zh-CN",
+      "label": "我向 AI 要的第一样东西，不是 App",
+      "sentenceCount": 160,
+      "firstSentence": "↵我向 AI 要的第一样东西，不是 App。",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-first-thing-i-ask-ai-for-is-not-an-app-zh-CN.json",
+      "hasMore": false
+    },
+    {
       "sourceId": "page-index-zh-CN",
       "source": {
         "kind": "single-page",
@@ -6427,7 +6453,7 @@
       "locale": "zh-TW",
       "label": "最新文章",
       "sentenceCount": 200,
-      "firstSentence": "↵Muse 的 VM 上有一個目錄，裡面有 59 個子目錄，而每一個都是代理會的一件事。",
+      "firstSentence": "↵我向 AI 要的第一樣東西，不是 App。",
       "bundleUrl": "/games/typing-trainer/sources/recent-zh-TW.json",
       "hasMore": true
     },
@@ -8874,6 +8900,19 @@
       "firstSentence": "↵在上一篇裡我走過了六個供應鏈攻擊面，並找到了一個共同點：每一種攻擊都找到了一個信任被**假定**而非被驗證的地方。",
       "bundleUrl": "/games/typing-trainer/sources/post-the-defence-stack-slsa-sigstore-intoto-zh-TW.json",
       "hasMore": true
+    },
+    {
+      "sourceId": "post-the-first-thing-i-ask-ai-for-is-not-an-app-zh-TW",
+      "source": {
+        "kind": "single-post",
+        "postId": "the-first-thing-i-ask-ai-for-is-not-an-app"
+      },
+      "locale": "zh-TW",
+      "label": "我向 AI 要的第一樣東西，不是 App",
+      "sentenceCount": 160,
+      "firstSentence": "↵我向 AI 要的第一樣東西，不是 App。",
+      "bundleUrl": "/games/typing-trainer/sources/post-the-first-thing-i-ask-ai-for-is-not-an-app-zh-TW.json",
+      "hasMore": false
     },
     {
       "sourceId": "page-index-zh-TW",

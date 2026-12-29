@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.2"><title>The First Thing I Ask AI for Is Not an App - Decoding Digital Anomalies</title><meta name="description" content="Agentic AI can generate apps faster than anyone can check them. The first thing I ask an AI for is not an app — it is the specification, the failing tests, and the pipeline that will prove the app works. Meta's Muse already shows the shape of this: a plan it cannot edit through, thirteen build stages, a Playwright audit of the live app, and a human thumb on publish. Here is how to combine that with TDD, BDD and an automatic CI pipeline — and why the result costs fewer tokens, not more."><meta property="og:title" content="The First Thing I Ask AI for Is Not an App - Decoding Digital Anomalies"><meta property="og:description" content="Agentic AI can generate apps faster than anyone can check them. The first thing I ask an AI for is not an app — it is the specification, the failing tests, and the pipeline that will prove the app works. Meta's Muse already shows the shape of this: a plan it cannot edit through, thirteen build stages, a Playwright audit of the live app, and a human thumb on publish. Here is how to combine that with TDD, BDD and an automatic CI pipeline — and why the result costs fewer tokens, not more."><meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-20T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-20T00:00:00.000Z"><meta property="article:author" content="https://neo01.com/about/"><meta property="og:url" content="https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><meta property="og:image" content="https://neo01.com/og/posts/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The First Thing I Ask AI for Is Not an App - Decoding Digital Anomalies"><meta property="og:site_name" content="Decoding Digital Anomalies"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The First Thing I Ask AI for Is Not an App","name":"The First Thing I Ask AI for Is Not an App","url":"https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/","mainEntityOfPage":{"@type":"WebPage","@id":"https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"},"author":{"@type":"Person","name":"Neo Alienson","url":"https://neo01.com/about/"},"publisher":{"@type":"Organization","name":"Decoding Digital Anomalies","url":"https://neo01.com"},"description":"Agentic AI can generate apps faster than anyone can check them. The first thing I ask an AI for is not an app — it is the specification, the failing tests, and the pipeline that will prove the app works. Meta's Muse already shows the shape of this: a plan it cannot edit through, thirteen build stages, a Playwright audit of the live app, and a human thumb on publish. Here is how to combine that with TDD, BDD and an automatic CI pipeline — and why the result costs fewer tokens, not more.","datePublished":"2026-12-20T00:00:00.000Z","image":["https://neo01.com/og/posts/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app.jpg"],"keywords":["Agentic AI","Testing","Meta","DevOps"],"articleSection":["AI"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://neo01.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://neo01.com/l/"},{"@type":"ListItem","position":3,"name":"AI","item":"https://neo01.com/categories/ai/"},{"@type":"ListItem","position":4,"name":"The First Thing I Ask AI for Is Not an App","item":"https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app"}]}]}</script><link rel="icon" href="/assets/neo01.png" type="image/png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" hreflang="en" href="https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" hreflang="zh-Hans" href="https://neo01.com/zh-CN/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" hreflang="zh-Hant" href="https://neo01.com/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" hreflang="x-default" href="https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/"><link rel="alternate" type="application/rss+xml" title="Decoding Digital Anomalies" href="/rss.xml"><link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css"><link rel="stylesheet" href="/libs/titillium-web/styles.css"><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The First Thing I Ask AI for Is Not an App - Decoding Digital Anomalies"><meta name="twitter:description" content="Agentic AI can generate apps faster than anyone can check them. The first thing I ask an AI for is not an app — it is the specification, the failing tests, and the pipeline that will prove the app works. Meta's Muse already shows the shape of this: a plan it cannot edit through, thirteen build stages, a Playwright audit of the live app, and a human thumb on publish. Here is how to combine that with TDD, BDD and an automatic CI pipeline — and why the result costs fewer tokens, not more."><meta name="twitter:image" content="https://neo01.com/og/posts/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app.jpg"><meta name="twitter:image:alt" content="The First Thing I Ask AI for Is Not an App - Decoding Digital Anomalies"><script src="/pagefind/pagefind-component-ui.js" defer></script><!-- Google tag (gtag.js) — gated by vanilla-cookieconsent's `manageScriptTags`.
+         The script is delivered as `type="text/plain"` with a `data-category="analytics"`
+         marker; CookieConsent swaps it for a real <script> only after the visitor
+         accepts the analytics category. --><script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-3DZR3TQYCY"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-3DZR3TQYCY', { send_page_view: false });
+    </script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.lb7gGHBB.js"></script><script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/CookieConsent.teixN1nf.css"><link rel="stylesheet" href="/_astro/BaseLayout.CUCh14FH.css"><style>._postMeta_yeftz_1{gap:var(--space-lg);color:var(--color-text-muted);font-size:var(--font-size-base);flex-wrap:wrap;align-items:center;display:flex}._metaItem_yeftz_10{align-items:center;gap:var(--space-xs);font-size:1em;display:flex}._metaItem_yeftz_10 svg{opacity:.7;width:16px;height:16px}._metaItem_yeftz_10 a{color:var(--color-theme)}._metaItem_yeftz_10 a:hover{text-decoration:underline}._categories_yeftz_31{gap:var(--space-xs);flex-wrap:wrap;display:flex}._categoryTag_yeftz_37{background:var(--color-theme-subtle);color:var(--color-theme);border-radius:var(--radius-full);transition:all var(--transition-fast);padding:.25em .75em;font-size:1em}._categoryTag_yeftz_37:hover{background:var(--color-theme);color:#fff}._tags_yeftz_51{gap:var(--space-xs);flex-wrap:wrap;display:flex}._tag_yeftz_51{background:var(--color-border-light);color:var(--color-text-muted);transition:all var(--transition-fast);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,4px 50%);padding:.25em .75em .25em calc(.75em + 10px);font-size:1em}._tag_yeftz_51:hover{background:var(--color-theme);color:#fff}@media (width<=480px){._postMeta_yeftz_1{align-items:flex-start;gap:var(--space-sm);flex-direction:column}}.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr;gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem;display:grid}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:-1}.article-content[data-astro-cid-n67f4zmd]{min-width:0}@media (width>=1024px){.post-layout[data-astro-cid-n67f4zmd]{grid-template-columns:1fr 280px;gap:3rem;padding:0 2rem}.post-toc-sidebar[data-astro-cid-n67f4zmd]{order:1}}@media (width<=1023px){.post-toc-sidebar[data-astro-cid-n67f4zmd]{width:100%}}
+</style><link rel="stylesheet" href="/_astro/diagram-manifest.BRrRi6Ox.css"><script>(function() {
+  function init() {
+    var header = document.querySelector('#header');
+    if (!header) {
+      console.log('[scroll-shrink-header] ERROR: header not found');
+      return;
+    }
+    header.setAttribute('data-header-scroll-shrink', '');
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+    var threshold = 50;
+    var buffer = 5;
+
+    function updateHeader() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY > threshold) {
+        if (currentScrollY > lastScrollY + buffer) {
+          header.classList.add('header-shrunk');
+        }
+      } else {
+        header.classList.remove('header-shrunk');
+        console.log('[scroll-shrink-header] Expand: scrollY=' + currentScrollY + ' (at top)');
+      }
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    console.log('[scroll-shrink-header] Initialized, threshold=' + threshold);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();</script></head><body><div id="wrap"><header id="header" class="header-glass" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="header-main" data-astro-cid-bi27l4kv><button class="header-nav-mobile-toggle md:hidden" aria-label="Open navigation menu" aria-expanded="false" id="main-nav-toggle" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M4 5h16" data-astro-cid-bi27l4kv></path><path d="M4 12h16" data-astro-cid-bi27l4kv></path><path d="M4 19h16" data-astro-cid-bi27l4kv></path></svg></button><div class="header-brand" data-astro-cid-bi27l4kv><a href="/" class="logo-link" data-astro-cid-bi27l4kv><div class="logo" data-astro-cid-bi27l4kv></div></a><div class="header-title-group" data-astro-cid-bi27l4kv><span class="header-title-text" data-astro-cid-bi27l4kv>neo01.com</span><span class="header-subtitle-text" data-astro-cid-bi27l4kv>Decoding Digital Anomalies</span></div></div><nav class="header-nav" aria-label="Main navigation" data-astro-cid-bi27l4kv><ul class="header-nav-list" role="menubar" data-astro-cid-bi27l4kv><li role="none" data-astro-cid-bi27l4kv><a href="/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Blog</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/tools/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>Tools</a></li><li role="none" data-astro-cid-bi27l4kv><a href="/about/" class="header-nav-link" role="menuitem" data-astro-cid-bi27l4kv>About</a></li></ul></nav><div class="header-actions" data-astro-cid-bi27l4kv><div class="header-search-wrapper" data-astro-cid-bi27l4kv><pagefind-searchbox placeholder="Search" show-sub-results="true" show-keyboard-hints="false" hide-shortcut="true" max-results="5" class="header-search-box" data-astro-cid-bi27l4kv="true"></pagefind-searchbox></div><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme" data-astro-cid-bi27l4kv><span class="sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" class="lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" class="lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></div><div class="header-categories" data-astro-cid-bi27l4kv><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="header-category-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="header-category-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="header-category-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="header-category-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="header-category-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></div></header><div class="drawer-overlay" id="drawerOverlay" data-astro-cid-bi27l4kv></div><aside class="drawer" id="mobileDrawer" aria-label="Mobile navigation" data-pagefind-ignore data-astro-cid-bi27l4kv><div class="drawer-header" data-astro-cid-bi27l4kv><button class="close-btn" aria-label="Close menu" id="closeBtn" data-astro-cid-bi27l4kv><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-bi27l4kv><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-bi27l4kv></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-bi27l4kv></line></svg></button></div><nav class="drawer-nav" data-astro-cid-bi27l4kv><a href="/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Blog</a><a href="/tools/" class="drawer-nav-link" data-astro-cid-bi27l4kv>Tools</a><a href="/about/" class="drawer-nav-link" data-astro-cid-bi27l4kv>About</a><div class="drawer-nav-divider" data-astro-cid-bi27l4kv>Categories</div><nav class="header-categories-nav" aria-label="Categories" data-astro-cid-r2kgrbk2><a href="/categories/ai/" class="drawer-nav-link" title="AI" data-astro-cid-r2kgrbk2>AI</a><a href="/categories/architecture/" class="drawer-nav-link" title="Architecture" data-astro-cid-r2kgrbk2>Architecture</a><a href="/categories/cybersecurity/" class="drawer-nav-link" title="Cybersecurity" data-astro-cid-r2kgrbk2>Cybersecurity</a><a href="/categories/development/" class="drawer-nav-link" title="Development" data-astro-cid-r2kgrbk2>Development</a><a href="/categories/misc/" class="drawer-nav-link" title="Misc" data-astro-cid-r2kgrbk2>Misc</a></nav></nav><div class="drawer-actions" data-astro-cid-bi27l4kv><button class="drawer-theme-toggle" aria-label="Toggle theme" data-astro-cid-bi27l4kv><span class="drawer-sun-icon" style="display: none;" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><circle cx="12" cy="12" r="4" data-astro-cid-bi27l4kv></circle><path d="M12 2v2" data-astro-cid-bi27l4kv></path><path d="M12 20v2" data-astro-cid-bi27l4kv></path><path d="m4.93 4.93 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m17.66 17.66 1.41 1.41" data-astro-cid-bi27l4kv></path><path d="M2 12h2" data-astro-cid-bi27l4kv></path><path d="M20 12h2" data-astro-cid-bi27l4kv></path><path d="m6.34 17.66-1.41 1.41" data-astro-cid-bi27l4kv></path><path d="m19.07 4.93-1.41 1.41" data-astro-cid-bi27l4kv></path></svg></span><span class="drawer-moon-icon" data-astro-cid-bi27l4kv><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-bi27l4kv><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" data-astro-cid-bi27l4kv></path></svg></span></button><div class="lang-switcher lang-switcher-horizontal drawer-lang-switcher" data-pagefind-ignore data-astro-cid-idm6pdb5><span class="lang-icon" data-astro-cid-idm6pdb5>🌐</span><a href="/zh-CN/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" class="drawer-lang-link" data-lang="zh-CN" data-astro-cid-idm6pdb5>简</a><span class="drawer-lang-sep" data-astro-cid-idm6pdb5>|</span><a href="/zh-TW/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" class="drawer-lang-link" data-lang="zh-TW" data-astro-cid-idm6pdb5>繁</a></div></div></aside><script type="module">var e=document.getElementById(`main-nav-toggle`),t=document.getElementById(`closeBtn`),n=document.getElementById(`drawerOverlay`),r=document.getElementById(`mobileDrawer`);function i(){r?.classList.add(`open`),n?.classList.add(`open`),document.body.style.overflow=`hidden`}function a(){r?.classList.remove(`open`),n?.classList.remove(`open`),document.body.style.overflow=``}e?.addEventListener(`click`,i),t?.addEventListener(`click`,a),n?.addEventListener(`click`,a);function o(e){document.documentElement.setAttribute(`data-theme`,e),localStorage.setItem(`theme`,e),s();let t=document.querySelector(`pagefind-searchbox`);t&&(e===`dark`?t.setAttribute(`data-pf-theme`,`dark`):t.removeAttribute(`data-pf-theme`))}function s(){let e=document.documentElement.getAttribute(`data-theme`),t=document.querySelector(`.drawer-theme-value`);t&&(t.textContent=e===`dark`?`Dark`:`Light`)}function c(){o(document.documentElement.getAttribute(`data-theme`)===`dark`?`light`:`dark`)}document.querySelectorAll(`.theme-toggle, .drawer-theme-toggle`).forEach(e=>{e.addEventListener(`click`,c)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,e=>{localStorage.getItem(`theme`)||o(e.matches?`dark`:`light`)}),s();</script><main class="home"><div class="container"><div class="main-body"><div class="main-body-header"><h1 class="header">The First Thing I Ask AI for Is Not an App</h1></div><div class="_postMeta_yeftz_1"><div class="_metaItem_yeftz_10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><time datetime="2026-12-20T00:00:00.000Z">12/20/2026</time></div><div class="_categories_yeftz_31"><a href="/categories/ai" class="_categoryTag_yeftz_37">AI</a></div><div class="_tags_yeftz_51"><a href="/tags/agentic-ai/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Agentic AI</a><a href="/tags/testing/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Testing</a><a href="/tags/meta/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-gray-100 text-gray-700 border-gray-300 dark:bg-gray-900/70 dark:text-gray-300 dark:border-gray-500/40">#Meta</a><a href="/tags/devops/" class="px-3 py-1 font-medium border _tag_yeftz_51 bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-900/70 dark:text-emerald-300 dark:border-emerald-500/40">#DevOps</a></div></div><div class="post-layout" data-astro-cid-n67f4zmd><aside class="post-toc-sidebar" data-astro-cid-n67f4zmd><div class="_tabbedWrapper_qdbud_1" data-tabbed-wrapper><div class="_tabbed_qdbud_1"><div class="_tabHeader_qdbud_17" data-tabbed-toggle><div class="_tabBar_qdbud_25" data-tab-bar><button class="_tab_qdbud_1 _singleTab_qdbud_57 _active_qdbud_51" data-tab="toc" aria-pressed="true">Contents</button></div><span class="_tabbedToggle_qdbud_62"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div><div class="_panels_qdbud_82" data-tabbed-panels><div class="_panel_qdbud_82 _active_qdbud_51" data-panel="toc"><div class="_tocWrapper_ms9sd_1"><div class="_toc_ms9sd_1"><ul class="_tocContent_ms9sd_9"><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-demo-is-not-the-deliverable" data-toc-link="the-demo-is-not-the-deliverable">The Demo Is Not the Deliverable</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-muse-actually-does" data-toc-link="what-muse-actually-does">What Muse Actually Does</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#what-methodology-is-that" data-toc-link="what-methodology-is-that">What methodology is that?</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#tdd-bdd-and-ci-borrow-all-three" data-toc-link="tdd-bdd-and-ci-borrow-all-three">TDD, BDD and CI: Borrow All Three</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#tdd-make-the-check-fail-before-it-passes" data-toc-link="tdd-make-the-check-fail-before-it-passes">TDD: make the check fail before it passes</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#bdd-agree-on-behaviour-in-plain-language" data-toc-link="bdd-agree-on-behaviour-in-plain-language">BDD: agree on behaviour in plain language</a></li><li class="_tocItem_ms9sd_15 _tocDepth3_ms9sd_36"><a href="#ci-let-the-machine-run-the-checks" data-toc-link="ci-let-the-machine-run-the-checks">CI: let the machine run the checks</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#why-this-costs-fewer-tokens" data-toc-link="why-this-costs-fewer-tokens">Why This Costs Fewer Tokens</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-loop-i-use-now" data-toc-link="the-loop-i-use-now">The Loop I Use Now</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#the-prompt-to-copy" data-toc-link="the-prompt-to-copy">The Prompt to Copy</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-still-goes-wrong" data-toc-link="what-still-goes-wrong">What Still Goes Wrong</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#this-site-already-works-this-way" data-toc-link="this-site-already-works-this-way">This Site Already Works This Way</a></li><li class="_tocItem_ms9sd_15 _tocDepth2_ms9sd_32"><a href="#what-id-actually-tell-you" data-toc-link="what-id-actually-tell-you">What I’d Actually Tell You</a></li></ul></div></div><script type="module">function e(){let e=document.querySelectorAll(`article h2[id], article h3[id]`),t=document.querySelectorAll(`[data-toc-link]`);if(e.length===0||t.length===0)return;let n=new IntersectionObserver(e=>{let n=null;e.forEach(e=>{e.isIntersecting&&(n=e.target.id)}),t.forEach(e=>{let t=e.getAttribute(`data-toc-link`);e.classList.toggle(`active`,t===n)})},{rootMargin:`-80px 0px -70% 0px`,threshold:0});e.forEach(e=>n.observe(e))}document.addEventListener(`DOMContentLoaded`,e);</script></div></div></div></div><script type="module">var e={tabbedWrapper:`_tabbedWrapper_qdbud_1`,hasToc:`_hasToc_qdbud_5`,hasSeries:`_hasSeries_qdbud_6`,tabbed:`_tabbed_qdbud_1`,tabHeader:`_tabHeader_qdbud_17`,tabBar:`_tabBar_qdbud_25`,tab:`_tab_qdbud_1`,active:`_active_qdbud_51`,singleTab:`_singleTab_qdbud_57`,tabbedToggle:`_tabbedToggle_qdbud_62`,open:`_open_qdbud_78`,panels:`_panels_qdbud_82`,isOpen:`_isOpen_qdbud_87`,panel:`_panel_qdbud_82`};function t(){let t=document.querySelector(`[data-tabbed-wrapper]`);if(!t)return;let n=t.querySelector(`[data-tabbed-toggle]`),r=t.querySelector(`[data-tabbed-panels]`),i=t.querySelectorAll(`[data-tab]`),a=t.querySelector(`[data-panel="toc"]`),o=t.querySelector(`[data-panel="series"]`);if(!n||!r)return;let s=document.getElementById(`header`);if(!s)return;function c(){return s.getBoundingClientRect().height}function l(){if(window.innerWidth>=1024){t.style.top=``;return}let e=c();t.style.top=`${e}px`}function u(s){let c=t.querySelector(`[data-tab].`+e.active)?.getAttribute(`data-tab`)===s,l=window.innerWidth>=1024;if(c){if(l)return;r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}else i.forEach(t=>{let n=t.getAttribute(`data-tab`)===s;t.classList.toggle(e.active,n),t.setAttribute(`aria-pressed`,n?`true`:`false`)}),a&&a.classList.toggle(e.active,s===`toc`),o&&o.classList.toggle(e.active,s===`series`),r.classList.add(e.isOpen),n.classList.add(e.open)}i.forEach(e=>{e.addEventListener(`click`,t=>{t.stopPropagation(),u(e.getAttribute(`data-tab`))})}),n.addEventListener(`click`,()=>{r.classList.contains(e.isOpen)?(r.classList.remove(e.isOpen),n.classList.remove(e.open)):(r.classList.add(e.isOpen),n.classList.add(e.open))}),new ResizeObserver(()=>l()).observe(s),l(),window.addEventListener(`resize`,l),window.addEventListener(`load`,l)}document.addEventListener(`DOMContentLoaded`,t);</script></aside><article class="article-content" data-astro-cid-n67f4zmd><p>The first thing I ask an AI for is not an app.</p>
+<p>It is not a design either. It is the thing that will tell me whether the app is allowed to exist: a handful of plain-language examples of what “working” means, a set of tests that currently fail, and a pipeline that will run both every time the agent touches the code.</p>
+<p>Then I ask for the app.</p>
+<p>That order sounds slower. It is not. It is the difference between generating a demo and producing software you can trust. And the more I look at how Meta built Muse Spaces, the more obvious it becomes that the interesting part of an agent platform is not the app generator at all. It is the factory around it.</p>
+<hr>
+<h2 id="the-demo-is-not-the-deliverable">The Demo Is Not the Deliverable</h2>
+<p>An agent can now produce several working-looking implementations before a human has finished describing the first one. That is a real change in what coding costs. It is not a change in what correctness costs.</p>
+<p>Every generated app arrives with a pile of claims attached: that it saves data, that it keeps one user’s data away from another’s, that the button does what the label says, that it still works after the next prompt, that a deploy has not quietly broken the login page. A demo proves that one path looked plausible once. It does not prove any of those claims.</p>
+<p>When you skip verification, you become the test suite. You click around. You read diffs. You ask the agent whether it is sure. That does not scale with the number of apps the agent can generate, because your attention does not scale with it.</p>
+<p>The scarce resource is no longer code. It is <strong>trustworthy evidence that the code behaves as claimed.</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>A demo</th><th>A pipeline</th></tr></thead><tbody><tr><td>Shows one happy path once</td><td>Runs the same checks every time</td></tr><tr><td>“It works in my prompt”</td><td>A reproducible command and output</td></tr><tr><td>The agent says it is done</td><td>A check says the stage is complete</td></tr><tr><td>Looks right</td><td>Proves the effect</td></tr></tbody></table>
+<p>A generated app is a hypothesis. A pipeline is how you test it.</p>
+<hr>
+<h2 id="what-muse-actually-does">What Muse Actually Does</h2>
+<p>Meta’s Muse is the clearest example I have found of a platform treating the factory as the product. The <a href="/2026/10/the-free-computer-muse-and-the-agentic-vm/">Muse VM post</a> covered the machine; <a href="/2026/12/i-let-an-agent-read-metas-agent-factory/">the agent-factory teardown</a> covered what happens when you ask Muse to build a Space.</p>
+<p>The builder is not a single agent with a plan and a good attitude. It is a state machine with four stages, and <strong>the runtime decides when each stage ends</strong>:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Stage</th><th>The call that closes it</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Plan</strong></td><td><code>web_artifacts.finalize_plan</code></td><td>Probe sources, write the data plan and design brief</td></tr><tr><td><strong>Build</strong></td><td><code>web_artifacts.build</code></td><td>Write source, apply migrations, bundle</td></tr><tr><td><strong>Verify</strong></td><td><code>web_artifacts.audit</code></td><td>Drive the live app and judge it</td></tr><tr><td><strong>Submit</strong></td><td><code>web_artifacts.exit_build</code></td><td>Ship it, or stop and ask for input</td></tr></tbody></table>
+<p>Three details matter more than the stage names.</p>
+<p><strong>The plan is a lock, not a suggestion.</strong> Before <code>finalize_plan</code>, the builder cannot edit the source. The plan is persisted and has a real shape: context provenance, tested sources with the exact command and sample output, long-term data behaviour, rejected approaches, plus a design brief. That is not a wish list. It is the contract the Build stage has to satisfy.</p>
+<p><strong>The build is a named pipeline.</strong> Underneath the stages sits a thirteen-step Rust pipeline — dependencies, migrations, validation, bundling, privileged-contract extraction, and the rest — with a specific failure code for each step. When it breaks, it does not just say “build failed.” It says which stage failed.</p>
+<p><strong>Verification drives the running artifact.</strong> The Playwright audit opens the live app and reads the accessibility tree. It checks that controls have accessible names, that they are reachable and not clipped, that the page does not overflow at phone width, that there are no console errors, and that the app is not talking to hosts it should not. The builder prompt calls the standard <em>“prove effects, not presence”</em>: fill a unique marker, or read a count before and after. The audit checks that the button <strong>does something</strong>, not that a button exists.</p>
+<p>And at the end, publishing still needs an authenticated human tap. The agent cannot ship on its own.</p>
+<h3 id="what-methodology-is-that">What methodology is that?</h3>
+<p>Not TDD, and not BDD.</p>
+<p><strong>It is not TDD.</strong> There is no red-green-refactor loop for the app: the audit runs after the build, not before it. There is no stage where a failing app-specific test is written first.</p>
+<p><strong>It is not BDD.</strong> There are no Gherkin files, no Cucumber runner, no Given/When/Then scenarios agreed with a business owner. The audit is behaviour-oriented, but it is a conformance gate, not a BDD process.</p>
+<p><strong>It is only partly spec-driven.</strong> The Plan stage is spec-like, and it is enforced harder than most “spec-driven” workflows I have seen. But it is a data and design plan, not a full requirements specification with traceable acceptance criteria.</p>
+<p>The most accurate description is <strong>plan-gated, pipeline-verified development</strong>. Spec first, code second, audit last, human at the end.</p>
+<p>There is one more detail that makes it relevant to everyone outside Meta: <strong>the verification harness predates every Space.</strong> Meta built the build pipeline and the Playwright audit once. Each new app is born inside checks it did not write. It is test-first at the platform level, even though it is not test-first at the app level.</p>
+<p>That is the part worth stealing.</p>
+<hr>
+<h2 id="tdd-bdd-and-ci-borrow-all-three">TDD, BDD and CI: Borrow All Three</h2>
+<p>Muse shows the gates. It does not show you how to specify an individual app well enough that the gates mean something. That is where three older ideas fit together.</p>
+<h3 id="tdd-make-the-check-fail-before-it-passes">TDD: make the check fail before it passes</h3>
+<p>Test-driven development says: write the failing test, then write the smallest code that makes it pass, then clean up.</p>
+<p>With a coding agent, the important part is not the ceremony. It is the <strong>red state</strong>. If the agent writes the implementation first and the test second, the test tends to describe whatever the code already does — bugs included. If it writes the test first and shows you the failure, you have evidence that the check can detect the thing you care about.</p>
+<p>The instruction is not “add tests.” It is:</p>
+<blockquote>
+<p>Write the check first, run it, and show me that it fails for the right reason. Do not write application code yet.</p>
+</blockquote>
+<h3 id="bdd-agree-on-behaviour-in-plain-language">BDD: agree on behaviour in plain language</h3>
+<p>Behaviour-driven development says: describe what the system should do as concrete examples, in language a non-programmer can read. The common form is Given/When/Then:</p>
+<blockquote>
+<p><strong>Given</strong> a shopping list with three items,
+<strong>When</strong> I mark one item as bought,
+<strong>Then</strong> the list shows one bought and two remaining,
+<strong>And</strong> the state is still there after I reload the page.</p>
+</blockquote>
+<p>You do not need to install a BDD framework to get the benefit. Sometimes the scenarios live in a markdown file and become Playwright tests; sometimes they are test names. What matters is that the definition of done is written down as observable behaviour, not as a feeling.</p>
+<p>For an agent, this is also a compression trick. A paragraph of prose can be interpreted five ways. Three concrete Given/When/Then examples are much harder to misinterpret — and they are short enough to keep in context without re-pasting the whole request every few turns.</p>
+<h3 id="ci-let-the-machine-run-the-checks">CI: let the machine run the checks</h3>
+<p>The third piece is the one that changes the economics: put the whole thing behind <strong>one command</strong>, and run that command automatically in CI on every push or pull request.</p>
+<p>CI does not ask the model whether the tests pass. It runs them. It does not need a prompt, a conversation history, or a reasoning trace. It is deterministic, repeatable, and — compared with another agent turn — effectively free.</p>
+<p>The pipeline should be built while the checks are still failing. That sounds backwards. It is the point: you want the harness to exist before the app does, so the app grows inside it.</p>
+<div class="admonition tip"><p class="admonition-title"><span class="admonition-icon">💡</span>A spec that only the model reads is a suggestion</p><div class="admonition-content"><p>A spec that CI executes is a gate.</p><p>The difference between those two sentences is the whole article.</p></div></div>
+<hr>
+<h2 id="why-this-costs-fewer-tokens">Why This Costs Fewer Tokens</h2>
+<p>Here is the part that is easy to miss when people talk about “test-first with AI.” The benefit is not only correctness. It is <strong>token economics</strong>.</p>
+<p>A model turn is not priced by the line of code it produces. It is priced by the context the model has to carry and the number of turns it takes to get somewhere. Every extra loop — ask the agent to check something, watch it read five files, ask it to re-explain what it changed, paste a huge error log back in — pays for the same context again.</p>
+<p>TDD, BDD and CI attack that cost from four directions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Expensive model work</th><th>What replaces it</th><th>Token effect</th></tr></thead><tbody><tr><td>Repeating the requirements in every prompt</td><td>A short scenario file the agent can read</td><td>Less context per turn</td></tr><tr><td>Asking the agent “does it work?”</td><td>CI runs the checks</td><td>Zero model tokens for the run</td></tr><tr><td>The model reading a whole codebase to find a regression</td><td>A failing test names the broken behaviour</td><td>Smaller, focused context</td></tr><tr><td>Rediscovering a bug that was fixed last week</td><td>The test stays in the suite</td><td>No repeated debugging</td></tr><tr><td>Human review finding obvious breakage</td><td>The pipeline blocks it before review</td><td>Fewer review/fix cycles</td></tr></tbody></table>
+<p>The biggest saving is <strong>not running the tests</strong>. It is that a test suite is <strong>external memory</strong>. Once a requirement is encoded as a check, you do not need to spend context reminding the model of it every turn. CI remembers it for free, forever, and enforces it whether or not the model is paying attention.</p>
+<p>A second saving is that the agent gets a <strong>focused failure</strong>. “Checkout total is wrong when a discount is applied: expected 90, got 100” is a much cheaper input than a vague “something is broken, inspect the app.” The model can go straight to the failing slice instead of exploring.</p>
+<p>A third saving is that <strong>you stop asking the model to be the judge of its own work</strong>. Self-review is another turn, with the same context and the same blind spots. A deterministic check is cheaper and less agreeable.</p>
+<p>The honest caveat: <strong>this is not free.</strong> Writing the scenarios, writing the checks and building the pipeline all cost tokens up front. Tests need maintenance, and a bad test suite can cost more than it saves. The saving comes from repetition — from every change after the first one, and from every regression the suite catches without a model in the loop.</p>
+<p>You are not making verification free. You are moving the expensive part out of the model and into code that runs for free.</p>
+<hr>
+<h2 id="the-loop-i-use-now">The Loop I Use Now</h2>
+<p>Muse’s gates plus TDD, BDD and CI give a practical sequence.</p>
+<div class="mermaid">flowchart TB
+    A["Plain-language scenarios&#x3C;br/>Given / When / Then"] --> B["Executable checks&#x3C;br/>fail first, for the right reason"]
+    B --> C["One-command CI pipeline"]
+    C --> D{"Plan and checks&#x3C;br/>approved?"}
+    D -- "No" --> A
+    D -- "Yes" --> E["Agent builds the smallest slice"]
+    E --> F["CI runs the checks&#x3C;br/>no model tokens"]
+    F -- "Fail" --> G["Agent receives focused failure"]
+    G --> E
+    F -- "Pass" --> H["Mutate checks + human review"]
+    H --> I["Ship"]
+</div>
+<ol>
+<li><strong>Write the scenarios first.</strong> What does “done” mean as observable behaviour? Include at least one negative case and one integrity, permission or persistence case. A human approves these.</li>
+<li><strong>Write the checks while they are red.</strong> The agent writes the tests and runs them. They must fail now, for the right reason. If a check passes before any implementation exists, it is not checking what you think it is.</li>
+<li><strong>Put the checks behind one command and wire it into CI.</strong> Keep the fast checks first. A pipeline that takes forty minutes and flakes will be bypassed, and a bypassed gate is not a gate.</li>
+<li><strong>Lock implementation behind the approved plan.</strong> This is Muse’s <code>finalize_plan</code> lesson: do not let the agent start writing app code in the same breath as proposing what to build. A separate turn is enough; a hard tool gate is better.</li>
+<li><strong>Build the smallest slice until green.</strong> The agent may not edit the checks to make them pass. If a check is wrong, it proposes the change and waits.</li>
+<li><strong>Audit the checks themselves.</strong> Deliberately break one behaviour at a time — remove the save call, return a stale value, unname a button — and confirm a check catches it. A test that has never failed is decoration.</li>
+<li><strong>Keep the final approval human.</strong> The pipeline produces evidence. A person decides whether to ship.</li>
+</ol>
+<hr>
+<h2 id="the-prompt-to-copy">The Prompt to Copy</h2>
+<p>This is the first prompt I give an agent on a new app.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Do not write application code yet.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Turn this request into plain-language scenarios using Given / When / Then.</span></span>
+<span class="line"><span>   Include at least one failure path and one persistence or permission check.</span></span>
+<span class="line"><span>2. Add executable checks for those scenarios. Write the checks first, run them,</span></span>
+<span class="line"><span>   and show me that they fail for the right reason.</span></span>
+<span class="line"><span>3. Put every check behind one command and add that command to CI.</span></span>
+<span class="line"><span>4. Write a short plan: requirements, assumptions you verified, and approaches</span></span>
+<span class="line"><span>   you rejected. Stop and show me the scenarios, the failing output, and the plan.</span></span></code></pre>
+<p>Then, only after the pipeline and plan are accepted:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Implement the smallest vertical slice that makes the pipeline pass.</span></span>
+<span class="line"><span>Do not edit or delete the checks. If a check is wrong, explain why and wait.</span></span>
+<span class="line"><span>Report the exact command and its output.</span></span></code></pre>
+<p>Finally, before calling it done:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Break one behaviour at a time and show me which check catches it.</span></span>
+<span class="line"><span>Then restore it. If any break passes the pipeline, add the missing check first.</span></span></code></pre>
+<p>That last prompt is the difference between a suite that exists and a suite that works.</p>
+<hr>
+<h2 id="what-still-goes-wrong">What Still Goes Wrong</h2>
+<p>The pipeline is not magic. Four failure modes show up again and again.</p>
+<ul>
+<li><strong>Tests written after the code.</strong> They ratify whatever the implementation already does. Insist on the red baseline.</li>
+<li><strong>Everything is mocked.</strong> The pipeline is green and nothing real was exercised. Keep at least one check that runs the actual app or the real integration boundary.</li>
+<li><strong>The agent edits the checks.</strong> An agent under pressure to make a build pass will negotiate with its own judge. Review test diffs, forbid check edits in implementation turns, and protect the pipeline in CI. This is the same supply-chain lesson from <a href="/2026/12/agents-are-the-new-supply-chain/">Agents Are the New Supply Chain</a>: the agent configuration and the harness are executable code, not neutral paperwork.</li>
+<li><strong>The pipeline is slow or flaky.</strong> Then everyone — agent and human — routes around it. Keep the fast checks in the inner loop and put the expensive live audit where it cannot be skipped.</li>
+</ul>
+<p>Muse has an advantage here that you do not: Meta controls the pipeline and the builder cannot remove it. If you are the one assembling both, you have to treat the pipeline as code under review — not as something the app-building agent may quietly rewrite.</p>
+<hr>
+<h2 id="this-site-already-works-this-way">This Site Already Works This Way</h2>
+<p>The reason I trust the pipeline idea is not only Muse. It is that this site is published through one.</p>
+<p><code>npm run build</code> does not just compile pages. Before the build, it checks kebab-case filenames and meta-description widths, generates manifests and Open Graph images, and builds the hreflang map. After the build, it validates hreflang alternates and Open Graph types, and rebuilds the Pagefind search index. If Pagefind fails, the build fails — it is not allowed to leave a stale search index behind and call it a success.</p>
+<p>I did not add those checks because I enjoy writing validation scripts. I added them because “the agent said it was done” is not a release criterion. The same logic runs underneath this post: if the front matter, the links or the metadata are wrong, the build tells me before a reader does.</p>
+<p>The specific checks are not the point. The point is that they exist before the change, run automatically, and can say no.</p>
+<hr>
+<h2 id="what-id-actually-tell-you">What I’d Actually Tell You</h2>
+<p><strong>1. Ask for the evidence before the app.</strong> Scenarios, failing checks, a pipeline, a plan. Then the app.</p>
+<p><strong>2. Use BDD to decide, TDD to prove, CI to enforce.</strong> Scenarios in plain language are how you and the agent agree what “done” means. Failing tests are how you know the checks are real. CI is how the checks keep running when nobody is watching.</p>
+<p><strong>3. Copy Muse’s gates, not its stack.</strong> The valuable part is the order: a plan that locks implementation, named build stages, a live audit of the running app, and a human at the publish button. You do not need Rust or Meta’s infrastructure to have those things.</p>
+<p><strong>4. The pipeline is the cheapest participant in the project.</strong> It runs your checks for zero model tokens, never gets bored, and never agrees with you just to end the conversation. Put as much of the verification as possible there.</p>
+<p><strong>5. Audit the judge.</strong> Mutate the code and make sure the checks notice. Then protect the checks from the agent that is being judged.</p>
+<p><strong>6. Keep the final yes human.</strong> The factory can produce the evidence. It should not produce the consent.</p>
+<div class="admonition anote"><p class="admonition-title"><span class="admonition-icon">🧪</span>The one-line version</p><div class="admonition-content"><p><strong>The app is the output. The pipeline is the asset.</strong></p><p>Ask for the factory first — the scenarios, the failing checks, the automatic gate — and let the agent build the app inside it. The demo is cheap. The evidence is what you are actually buying.</p></div></div><section class="post-comments" data-testid="giscus-section" data-giscus-configured="true" data-astro-cid-qbwd7fcd><h2 class="post-comments-heading" data-astro-cid-qbwd7fcd>Comments</h2><div class="post-comments-placeholder" data-testid="giscus-placeholder" data-state="no-consent" data-astro-cid-qbwd7fcd><p data-astro-cid-qbwd7fcd>Please accept the &quot;Functionality&quot; cookie category to view and post comments. <button type="button" class="post-comments-action" data-testid="giscus-open-preferences" data-astro-cid-qbwd7fcd>Update cookie preferences</button></p></div><div data-giscus-container class="post-comments-container" data-astro-cid-qbwd7fcd></div><script>window.__GISCUS_CONFIG__ = {"repo":"neoalienson/neo01.com","repoId":"R_kgDOLzrTHQ","category":"Comments","categoryId":"DIC_kwDOLzrTHc4C-5G8","mapping":"pathname","lang":"en","strict":"0","reactionsEnabled":"1"};</script><template data-giscus-fallback-template data-astro-cid-qbwd7fcd><div class="post-comments-fallback" data-testid="giscus-fallback" hidden data-astro-cid-qbwd7fcd><p data-testid="giscus-fallback-message" data-astro-cid-qbwd7fcd>Comments failed to load. You can try again or view the discussion directly on GitHub.</p><a href="https://github.com/neoalienson/neo01.com/discussions" target="_blank" rel="noopener noreferrer" data-testid="giscus-fallback-link" data-default-href="https://github.com/neoalienson/neo01.com/discussions" data-astro-cid-qbwd7fcd>View on GitHub</a></div></template><noscript><p class="post-comments-noscript" data-astro-cid-qbwd7fcd>Please enable JavaScript to view comments.</p></noscript></section><script type="module" src="/_astro/GiscusComments.astro_astro_type_script_index_0_lang.LLKu82NP.js"></script></article></div></div></div></main><footer id="footer" data-astro-cid-ubon47vl><div class="footer-inner" data-astro-cid-ubon47vl><div class="footer-top-row" data-astro-cid-ubon47vl><div class="footer-col footer-quick-links" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Quick Links</span><div class="footer-quick-links-list" data-astro-cid-ubon47vl><a href="/about/" data-astro-cid-ubon47vl>About</a><a href="/tools/" data-astro-cid-ubon47vl>Tools</a></div></div><div class="footer-col footer-qr-col" data-astro-cid-ubon47vl><div class="short-url-qr" data-url="https://neo01.com/2026/12/the-first-thing-i-ask-ai-for-is-not-an-app/" data-size="80" data-astro-cid-on53ygeo><button type="button" class="short-url-qr-btn" aria-label="View QR code full size" data-astro-cid-on53ygeo><img src="" alt="QR code" width="80" height="80" data-astro-cid-on53ygeo></button></div><div class="short-url-qr-lightbox" id="short-url-qr-lightbox" hidden data-astro-cid-on53ygeo><button type="button" class="short-url-qr-lightbox-close" aria-label="Close" data-astro-cid-on53ygeo>×</button><img src="" alt="QR code full size" class="short-url-qr-lightbox-img" data-astro-cid-on53ygeo><a href="#" class="short-url-qr-lightbox-link" target="_blank" data-astro-cid-on53ygeo>Open short URL</a></div><script type="module" src="/_astro/QrInFooter.astro_astro_type_script_index_0_lang.BNHBjhN5.js"></script></div><div class="footer-col footer-connect" data-astro-cid-ubon47vl><span class="footer-col-title" data-astro-cid-ubon47vl>Connect</span><div class="footer-connect-icons" data-astro-cid-ubon47vl><a href="https://github.com/neoalienson" target="_blank" rel="noopener" aria-label="GitHub" data-astro-cid-ubon47vl><i class="fab fa-github" data-astro-cid-ubon47vl></i></a><a href="https://linkedin.com/in/neoalienson" target="_blank" rel="noopener" aria-label="LinkedIn" data-astro-cid-ubon47vl><i class="fab fa-linkedin" data-astro-cid-ubon47vl></i></a><a href="https://stackexchange.com/users/2122053/neo?tab=accounts" target="_blank" rel="noopener" aria-label="Stack Exchange" data-astro-cid-ubon47vl><i class="fab fa-stack-exchange" data-astro-cid-ubon47vl></i></a><a href="https://stackoverflow.com/users/1885105/neo" target="_blank" rel="noopener" aria-label="Stack Overflow" data-astro-cid-ubon47vl><i class="fab fa-stack-overflow" data-astro-cid-ubon47vl></i></a><a href="/rss.xml" aria-label="RSS" data-astro-cid-ubon47vl><i class="fas fa-rss" data-astro-cid-ubon47vl></i></a></div></div></div><div class="footer-bottom-row" data-astro-cid-ubon47vl><span class="footer-legal-links" data-astro-cid-ubon47vl><a href="/terms-and-conditions/" data-astro-cid-ubon47vl>Terms</a><span class="link-sep" data-astro-cid-ubon47vl>|</span><a href="/cookie-policy/" data-astro-cid-ubon47vl>Cookie Policy</a></span><span class="footer-copyright" data-astro-cid-ubon47vl>&copy; 2026 Neo Alienson. All rights reserved.</span></div></div></footer><button id="back-to-top" class="back-to-top" style="--btt-size: 48px; --btt-bottom: 60px; --btt-right: 30px; --btt-circumference: 131.94689145077132;" aria-label="Back to top" data-astro-cid-22zqrknf><svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true" data-astro-cid-22zqrknf><circle class="back-to-top-track" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-22zqrknf></circle><circle id="back-to-top-progress" class="back-to-top-progress" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="131.94689145077132" stroke-dashoffset="131.94689145077132" data-astro-cid-22zqrknf></circle></svg><span class="back-to-top-face" aria-hidden="true" data-astro-cid-22zqrknf><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-22zqrknf><path d="m18 15-6-6-6 6" data-astro-cid-22zqrknf></path></svg></span></button><script>(function(){const threshold = 400;
+const circumference = 131.94689145077132;
+
+  (function () {
+    const THRESHOLD = threshold;
+    const CIRCUMFERENCE = circumference;
+
+    let docMaxScrollY = 0;
+    function updateDocMaxScrollY() {
+      docMaxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    window.addEventListener('resize', updateDocMaxScrollY, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDocMaxScrollY).observe(document.documentElement);
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn || btn.dataset.bttInit) return;
+      btn.dataset.bttInit = 'true';
+
+      const ring = document.getElementById('back-to-top-progress');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ticking = false;
+      let visible = false;
+
+      btn.style.opacity = '0';
+      btn.style.translate = '0 2rem';
+      btn.style.pointerEvents = 'none';
+
+      function show() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 250ms cubic-bezier(0,0,0.2,1), translate 250ms cubic-bezier(0,0,0.2,1)';
+        btn.style.opacity = '1';
+        btn.style.translate = '0 0';
+        btn.style.pointerEvents = 'auto';
+        visible = true;
+      }
+
+      function hide() {
+        btn.style.transition = reducedMotion
+          ? 'none'
+          : 'opacity 300ms cubic-bezier(0.4,0,1,1), translate 300ms cubic-bezier(0.4,0,1,1)';
+        btn.style.opacity = '0';
+        btn.style.translate = '0 2rem';
+        btn.style.pointerEvents = 'none';
+        visible = false;
+      }
+
+      function updateFrame() {
+        const pct = docMaxScrollY > 0 ? Math.min(1, Math.max(0, window.scrollY / docMaxScrollY)) : 0;
+        if (ring) {
+          ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+        }
+        if (window.scrollY > THRESHOLD) {
+          if (!visible) show();
+        } else {
+          if (visible) hide();
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      document.addEventListener('astro:before-swap', function () {
+        window.removeEventListener('scroll', onScroll);
+      }, { once: true });
+
+      requestAnimationFrame(function () {
+        updateDocMaxScrollY();
+        updateFrame();
+      });
+    }
+
+    document.addEventListener('astro:page-load', initBackToTop);
+    initBackToTop();
+  })();
+})();</script></div><script type="module" src="/_astro/GitHubCardScript.astro_astro_type_script_index_0_lang.BLgDoxFS.js"></script><script type="module" src="/_astro/CookieConsent.astro_astro_type_script_index_0_lang.UZME8aAq.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.D0DURfvT.js"></script><script type="module">(function(){function e(){if(document.querySelector(`.katex`)){let e=document.createElement(`link`);return e.rel=`stylesheet`,e.href=`/katex/katex.min.css`,document.head.appendChild(e),!0}return!1}if(e())return;let t=new MutationObserver(()=>{e()&&t.disconnect()});t.observe(document.body,{childList:!0,subtree:!0}),setTimeout(()=>t.disconnect(),5e3)})();</script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_3_lang.D6VV34hW.js"></script></body></html>
